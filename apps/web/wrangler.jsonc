@@ -1,0 +1,36 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "unitpace",
+	"main": "@tanstack/react-start/server-entry",
+	"compatibility_date": "2026-09-16",
+	"compatibility_flags": ["nodejs_compat"],
+	"workers_dev": false,
+	// one custom domain only (bare hostname; BETTER_AUTH_URL must be the matching https:// origin with no trailing slash):
+	// "routes": [{ "pattern": "pru.example.com", "custom_domain": true }],
+	"assets": {
+		// the vite plugin sets the directory to the client build.
+		// start ssr-renders any request that reaches the worker, so navigations must stay on assets:
+		// unmatched paths get index.html (the spa shell) and only server functions, auth, setup and photos run the worker
+		"not_found_handling": "single-page-application",
+		// /_serverFn is serverFns.base in vite.config.ts; change both together
+		"run_worker_first": [
+			"/_serverFn/*",
+			"/api/auth/*",
+			"/api/setup/*",
+			"/api/photos/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "unitpace",
+			"database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+			"migrations_dir": "migrations"
+		}
+	],
+	"r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "unitpace-photos" }],
+	"observability": {
+		"enabled": true,
+		"traces": { "enabled": true }
+	}
+}

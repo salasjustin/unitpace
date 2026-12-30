@@ -1,0 +1,48 @@
+name: deploy
+
+# every push to main runs the gate; when Cloudflare credentials are configured,
+# it also applies D1 migrations and deploys apps/web. a red gate deploys nothing.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# one deploy at a time; a newer push waits rather than racing the migration
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      # builds the app and copies the brand into apps/web/public/
+      - run: pnpm exec turbo run build
+        env:
+          VITE_UNIT_NAME: ${{ vars.UNIT_NAME }}
+      # build regenerates the route tree; a diff means the committed one was stale
+      - run: git diff --exit-code -- apps/web/src/routeTree.gen.ts
+      # wrangler runs directly, not through turbo: turbo's strict env mode would strip the token.
+      # the token is set per wrangler step so install scripts, biome, tests and the build never see it.
+      # skipped when secrets are unset (for example on the public template repo before self-hosting).
+      - if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: pnpm --filter web exec wrangler d1 migrations apply DB --remote
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: pnpm --filter web exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

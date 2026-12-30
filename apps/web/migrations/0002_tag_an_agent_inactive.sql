@@ -1,0 +1,1 @@
+ALTER TABLE `agent` ADD `inactive_on` text;

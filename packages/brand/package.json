@@ -1,0 +1,17 @@
+{
+	"name": "brand",
+	"private": true,
+	"description": "Design tokens and default icon set for unitpace",
+	"type": "module",
+	"exports": {
+		"./tokens.css": "./tokens.css",
+		"./icons/*": "./icons/*"
+	},
+	"bin": {
+		"brand-sync": "./sync.mjs"
+	},
+	"scripts": {
+		"lint": "biome check .",
+		"format": "biome check --write ."
+	}
+}

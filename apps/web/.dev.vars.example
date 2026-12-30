@@ -1,0 +1,18 @@
+# copy to .dev.vars for local dev; production values are worker secrets (wrangler secret put)
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=http://localhost:5128
+
+# leave unset to hide the Google sign-in button
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# leave SMTP_HOST unset to log emails instead of sending; port 587 (STARTTLS) or 465 (TLS) only
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM=
+SMTP_FROM_NAME=
+
+# pnpm first-um sends this; unset, /api/setup/first-um answers 404. remove the secret once the UM seat exists
+SETUP_TOKEN=

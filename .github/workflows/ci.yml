@@ -1,0 +1,25 @@
+name: ci
+
+# runs on request for a branch (gh workflow run ci.yml --ref <branch>);
+# main's own checks run in deploy.yml before every deploy
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm exec turbo run build
+      # build regenerates the route tree; a diff means the committed one was stale
+      - run: git diff --exit-code -- apps/web/src/routeTree.gen.ts

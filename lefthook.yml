@@ -1,0 +1,21 @@
+pre-commit:
+  commands:
+    check:
+      stage_fixed: true
+      glob: "*.{ts,tsx,css,json,mjs,jsonc,md,yml,yaml}"
+      run: pnpm biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+    type-check-web:
+      glob: "apps/web/**/*.{ts,tsx}"
+      # anchor on web's tsconfig (jsx, path aliases, worker types); root has
+      # no tsconfig.json to auto-detect, only the extended tsconfig.base.json.
+      run: pnpm tsc-files -p apps/web/tsconfig.json {staged_files}
+    type-check-emails:
+      glob: "packages/emails/**/*.{ts,tsx}"
+      # anchor on emails' tsconfig (jsx=react-jsx, dom lib); separate from
+      # web since each member has its own tsconfig.
+      run: pnpm tsc-files -p packages/emails/tsconfig.json {staged_files}
+    type-check-emails-preview:
+      glob: "apps/emails-preview/**/*.{ts,tsx}"
+      # anchor on emails-preview's own tsconfig; separate from web and
+      # emails since each member has its own tsconfig.
+      run: pnpm tsc-files -p apps/emails-preview/tsconfig.json {staged_files}

@@ -1,0 +1,359 @@
+/*
+ * transcribed verbatim from design/_ds/shadcn-ui-design-system-591fc9cc-8b2d-436a-a84b-777a6a822312/tokens/,
+ * then from the drawn screens in design/canvas/*.dc.html wherever they differ: the canvas wins.
+ * the closed set: a value not here is a named gap, not a new line.
+ * neither authors a dark set.
+ */
+
+/* colors.css */
+:root {
+	--slate-50: #f8fafc;
+	--slate-100: #f1f5f9;
+	--slate-200: #e2e8f0;
+	--slate-300: #cbd5e1;
+	--slate-400: #94a3b8;
+	--slate-500: #64748b;
+	--slate-600: #475569;
+	--slate-700: #334155;
+	--slate-800: #1e293b;
+	--slate-900: #0f172a;
+	--white: #ffffff;
+	--black: #000000;
+	--gray-200: #e5e7eb;
+	--neutral-placeholder: #d9d9d9;
+	--red-500: #ef4444;
+	/* canvas: met — a gate or target reached, and persistency at its pass mark */
+	--green-700: #15803d;
+	/* canvas: short — persistency below its pass mark */
+	--orange-700: #c2410c;
+	/* canvas: notice — a soft (!) that something is waiting, not an alarm. tailwind's amber-100,
+	   amber-200 and amber-700 as the canvas draws them: fill, ring, mark */
+	--amber-100: #fef3c7;
+	--amber-200: #fde68a;
+	--amber-700: #b45309;
+	/* canvas: the monthly api chart's this-year line, and the key beside it. the one hue outside
+	   the slate ramp, and on no scale of its own, so it is named for what it draws */
+	--chart-this-year: #1877f2;
+
+	--text-primary: var(--slate-900);
+	--text-ink: var(--black);
+	--text-muted: var(--slate-500);
+	--text-subtle: var(--slate-700);
+	--text-placeholder: var(--slate-400);
+	--text-on-solid: var(--white);
+	--text-shortcut: var(--slate-500);
+	--surface-page: var(--white);
+	--surface-card: var(--white);
+	--surface-solid: var(--slate-900);
+	--surface-subtle: var(--slate-100);
+	--surface-muted: var(--slate-50);
+	--surface-destructive: var(--red-500);
+	--surface-track: var(--neutral-placeholder);
+	--surface-track-alt: var(--slate-100);
+	--surface-thumb: var(--white);
+	--border-default: var(--slate-200);
+	--border-strong: var(--slate-300);
+	--border-hairline: var(--gray-200);
+	--border-focus: var(--black);
+	--focus-ring: var(--black);
+	--overlay-disabled: 0.5;
+}
+
+/* typography.css */
+:root {
+	/* canvas: page and section headings, headline numbers */
+	/* Manrope draws ₱ only: red hat display and text have no U+20B1, and apps/web loads that one glyph */
+	--font-display:
+		"Red Hat Display", Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI",
+		Roboto, "Helvetica Neue", Arial, sans-serif;
+	/* canvas: everything else */
+	--font-sans:
+		"Red Hat Text", Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI",
+		Roboto, "Helvetica Neue", Arial, sans-serif;
+	/* canvas: agent codes, policy numbers, file names, entered codes, count deltas */
+	--font-mono:
+		"Red Hat Mono", Menlo, ui-monospace, "SF Mono", Consolas, monospace;
+	--fw-regular: 400;
+	--fw-medium: 500;
+	--fw-semibold: 600;
+	--fw-bold: 700;
+	--fw-extrabold: 800;
+
+	--text-h1-size: 48px;
+	--text-h1-line: 48px;
+	--text-h1-weight: 800;
+	--text-h1-tracking: -0.02em;
+	--text-h2-size: 30px;
+	--text-h2-line: 36px;
+	--text-h2-weight: 600;
+	--text-h2-tracking: -0.007em;
+	--text-h3-size: 24px;
+	--text-h3-line: 32px;
+	--text-h3-weight: 600;
+	--text-h4-size: 20px;
+	--text-h4-line: 28px;
+	--text-h4-weight: 600;
+	--text-p-size: 16px;
+	--text-p-line: 28px;
+	--text-p-weight: 400;
+	--text-blockquote-size: 16px;
+	--text-blockquote-line: 24px;
+	--text-blockquote-weight: 400;
+	--text-lead-size: 20px;
+	--text-lead-line: 28px;
+	--text-lead-weight: 400;
+	--text-large-size: 18px;
+	--text-large-line: 28px;
+	--text-large-weight: 600;
+	--text-small-size: 14px;
+	--text-small-line: 14px;
+	--text-small-weight: 500;
+	--text-subtle-size: 14px;
+	--text-subtle-line: 20px;
+	--text-subtle-weight: 400;
+	--text-label-size: 14px;
+	--text-label-line: 20px;
+	--text-label-weight: 500;
+	--text-ui-size: 14px;
+	--text-ui-line: 20px;
+	--text-ui-weight: 500;
+	--text-control-size: 14px;
+	--text-control-line: 24px;
+	--text-control-weight: 500;
+	--text-shortcut-size: 12px;
+	--text-shortcut-line: 20px;
+	--text-shortcut-weight: 500;
+	--text-code-size: 14px;
+	--text-code-line: 20px;
+	--text-code-weight: 700;
+	--text-table-size: 16px;
+	--text-table-line: 24px;
+}
+
+/* spacing.css */
+:root {
+	--space-2: 2px;
+	--space-4: 4px;
+	--space-5: 5px;
+	--space-6: 6px;
+	--space-8: 8px;
+	--space-10: 10px;
+	--space-12: 12px;
+	--space-16: 16px;
+	--space-17: 17px;
+	--space-18: 18px;
+	--space-24: 24px;
+	--space-30: 30px;
+	--space-32: 32px;
+	--space-45: 45px;
+	--space-56: 56px;
+	--space-64: 64px;
+	--indent-menu: 32px;
+	--control-h-sm: 36px;
+	--control-icon: 16px;
+	--avatar-size: 40px;
+	--switch-w: 44px;
+	--switch-h: 24px;
+	--switch-thumb: 20px;
+	--checkbox-size: 14px;
+	--radio-size: 16px;
+	--radio-dot: 8px;
+	--slider-h: 8px;
+	--slider-thumb: 20px;
+	--progress-h: 16px;
+	--menu-w: 236px;
+	--dropdown-w: 246px;
+	--select-w: 204px;
+	--textarea-w: 530px;
+	--textarea-h: 80px;
+	--accordion-w: 450px;
+	--table-col-w: 315px;
+	--field-w: 384px;
+}
+
+/* radii.css */
+:root {
+	--radius-xs: 2px;
+	--radius-sm: 3px;
+	--radius-4: 4px;
+	--radius-5: 5px;
+	--radius-md: 6px;
+	--radius-lg: 8px;
+	--radius-track: 40px;
+	--radius-switch: 50px;
+	--radius-pill: 96px;
+	--radius-full: 50%;
+}
+
+/* shadows.css */
+:root {
+	--ring-default: inset 0 0 0 1px var(--border-default);
+	--ring-strong: inset 0 0 0 1px var(--border-strong);
+	--ring-hairline: inset 0 0 0 1px var(--border-hairline);
+	--ring-outer-strong: 0 0 0 1px var(--border-strong);
+	--ring-focus: 0 0 0 2px var(--focus-ring);
+	--ring-table:
+		inset 0 0 0 0.5px var(--border-default), 0 0 0 0.5px var(--border-default);
+	--shadow-dropdown:
+		inset 0 0 0 1px var(--border-strong), 0 2px 4px 0 rgba(15, 23, 42, 0.15);
+	--shadow-popover:
+		inset 0 0 0 1px var(--border-default), 0 4px 6px 0 rgba(0, 0, 0, 0.09);
+	--shadow-command:
+		0 0 0 1px var(--border-default), 0 4px 6px 0 rgba(0, 0, 0, 0.09);
+	--shadow-hovercard:
+		inset 0 0 0 1px var(--border-hairline),
+		0 4px 4px 0 rgba(174, 174, 174, 0.25);
+	--shadow-tooltip: 0 2px 4px 0 rgba(30, 41, 59, 0.25);
+	--divider-bottom: inset 0 -1px 0 0 var(--border-default);
+}
+
+/* design/canvas/*.dc.html shell: header, sidebar, tab bar, admin banner */
+:root {
+	--space-3: 3px;
+	--space-9: 9px;
+	--space-20: 20px;
+	--space-36: 36px;
+	--space-48: 48px;
+	--tab-h: 52px;
+
+	--text-mark-size: 15px;
+	--text-mark-line: 1;
+	--text-mark-weight: 700;
+	--text-brand-size: 14px;
+	--text-brand-line: 18px;
+	--text-brand-weight: 600;
+	--text-brand-tracking: 0.01em;
+	--text-caption-size: 12px;
+	--text-caption-line: 16px;
+	--text-caption-weight: 500;
+	--text-tab-size: 11px;
+	--text-tab-line: 16px;
+	--text-tab-weight: 500;
+	/* avatar initials, sized to the avatar they sit in */
+	--text-initials-line: 1;
+	--text-initials-weight: 600;
+	--text-initials-tracking: 0.02em;
+	--text-initials-20-size: 9px;
+	--text-initials-24-size: 10px;
+	--text-initials-32-size: 12px;
+	--text-initials-40-size: 15px;
+}
+
+/* design/canvas/*.dc.html sign-in, sign-in code, claim, invite, agent sign-in card, edge states */
+:root {
+	--space-14: 14px;
+	--space-22: 22px;
+	--space-28: 28px;
+	--auth-w: 420px;
+	--claim-w: 940px;
+	--dialog-w: 480px;
+	/* the four dialogs that carry a table; every other dialog stays at --dialog-w */
+	--dialog-w-wide: 720px;
+	/* svh, so a phone's collapsing browser chrome cannot push the footer press off */
+	--dialog-max-h: 80svh;
+	--detail-label-w: 132px;
+	--control-h: 40px;
+	--control-h-phone: 52px;
+
+	--text-note-size: 13px;
+	--text-note-line: 18px;
+	--text-note-weight: 400;
+	--text-brand-lg-size: 16px;
+	--text-brand-lg-line: 22px;
+	--text-brand-lg-weight: 600;
+	--text-mark-lg-size: 18px;
+	--text-mark-lg-line: 1;
+	--text-mark-lg-weight: 700;
+	/* the sign-in code as typed */
+	--text-code-entry-size: 16px;
+	--text-code-entry-line: 24px;
+	--text-code-entry-weight: 500;
+	--text-code-entry-tracking: 0.12em;
+	/* phone sign-in buttons */
+	--text-button-lg-size: 16px;
+	--text-button-lg-line: 22px;
+	--text-button-lg-weight: 500;
+
+	--ring-destructive: inset 0 0 0 1px var(--red-500);
+	--ring-invalid: inset 0 0 0 2px var(--red-500);
+}
+
+/* the focus ring drawn inside: a full-width row in a clipped scroll region cannot paint an outer one */
+:root {
+	--ring-focus-inset: inset 0 0 0 2px var(--focus-ring);
+}
+
+/* design/canvas/LogPhone.dc.html agent home: today's counters, daily points, activity breakdown */
+:root {
+	/* a counter's name in its row */
+	--text-row-title-size: 15px;
+	--text-row-title-line: 20px;
+	--text-row-title-weight: 600;
+	/* the counter's standing tally */
+	--text-count-size: 28px;
+	--text-count-line: 32px;
+	--text-count-weight: 800;
+}
+
+/* design/canvas/Settings.dc.html: the rate box's width, which persistency entry holds to */
+:root {
+	--rate-field-w: 296px;
+}
+
+/*
+ * decisions.md §Points & ranking, PM 2026-09-20: the top three on issued API are told apart
+ * rather than wearing one identical crown (spec/metrics.md §Where you rank — agent Home).
+ * three metals on no scale of their own, so — like --chart-this-year — each is named for what
+ * it draws: the crown beside a place on Where you rank, and nothing else.
+ * drawn apart by lightness and chroma, not hue alone, so they survive a 14px crown:
+ * gold is the light saturated one, bronze the dark muted one, silver the near-neutral one.
+ * silver carries a quarter of slate's blue so it cannot settle into --text-muted beside it.
+ */
+:root {
+	--rank-gold: #b8900f;
+	--rank-silver: #707782;
+	--rank-bronze: #8c5a2b;
+}
+
+/*
+ * design/canvas pass 3, activity record: a clipped scroll region fades an edge only while more
+ * content lies past it, and the edge row keeps this much opacity, so it softens rather than hides.
+ * the fade band is --space-32, and --space-16 where the short height caps the scrollport.
+ */
+:root {
+	--scroll-fade-min: 35%;
+}
+
+/*
+ * design/canvas pass 3, activity record: the phone's bottom sheets round their two top corners this
+ * much — log activity, post, schedule an appointment, presented, practice meeting, client. no dialog
+ * and no card does: --radius-md is the drawn dialog and --radius-lg the drawn card.
+ */
+:root {
+	--radius-sheet: 16px;
+}
+
+/*
+ * design/canvas Recruits (the agent's side): the sign-up link card is the solid surface, and what
+ * sits on it is white let through — the link's own ground, and the ring of its second press.
+ */
+:root {
+	--surface-on-solid: rgba(255, 255, 255, 0.12);
+	--ring-on-solid: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+/*
+ * design/canvas AdminRecruit and AdminRecruitAll: a recruit's page holds its card to this width,
+ * the one page column the set had no width for
+ */
+:root {
+	--recruit-page-w: 720px;
+}
+
+/*
+ * ticket 250, PM 2026-09-24 (delegated to the lead; no board draws it): the agent's join QR is
+ * this square on white, its quiet zone inside, and narrows with its container below this width
+ */
+:root {
+	--qr-size: 240px;
+}

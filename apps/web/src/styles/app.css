@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "brand/tokens.css";
+
+/* no dark set is authored; no .dark class is ever applied, so dark: variants in vendored components never match */
+@custom-variant dark (&:is(.dark *));
+
+/* a viewport too short for a bottom sheet to hold a scroller inside its own scrolling body:
+   phone landscape, and a 1280x800 laptop at 200%. the sm breakpoint on the height axis */
+/* biome-ignore lint/correctness/noUnknownFunction: tailwind's theme(), which is how a theme
+   value is read where var() cannot reach */
+@custom-variant short (@media (height <= theme(--breakpoint-sm)));
+
+/* stock palettes, faces, weights and radii have no rule: only the token file's values reach a utility */
+@theme {
+	--color-*: initial;
+	--font-*: initial;
+	--font-weight-*: initial;
+	--radius-*: initial;
+}
+
+@theme inline {
+	--font-display: var(--font-display);
+	--font-sans: var(--font-sans);
+	/* vendored components title with font-heading; the canvas sets headings in the display face */
+	--font-heading: var(--font-display);
+	--font-mono: var(--font-mono);
+
+	--font-weight-regular: var(--fw-regular);
+	--font-weight-medium: var(--fw-medium);
+	--font-weight-semibold: var(--fw-semibold);
+	--font-weight-bold: var(--fw-bold);
+	--font-weight-extrabold: var(--fw-extrabold);
+	/* vendored field descriptions write font-normal */
+	--font-weight-normal: var(--fw-regular);
+
+	--radius-xs: var(--radius-xs);
+	--radius-sm: var(--radius-sm);
+	--radius-md: var(--radius-md);
+	--radius-lg: var(--radius-lg);
+	/* vendored dialog rounds with rounded-xl; the canvas draws its dialog at 6px */
+	--radius-xl: var(--radius-md);
+	--radius-pill: var(--radius-pill);
+	--radius-full: var(--radius-full);
+
+	/* type roles: size, line and weight travel together */
+	--text-h1: var(--text-h1-size);
+	--text-h1--line-height: var(--text-h1-line);
+	--text-h1--font-weight: var(--text-h1-weight);
+	--text-h1--letter-spacing: var(--text-h1-tracking);
+	--text-h2: var(--text-h2-size);
+	--text-h2--line-height: var(--text-h2-line);
+	--text-h2--font-weight: var(--text-h2-weight);
+	--text-h2--letter-spacing: var(--text-h2-tracking);
+	--text-h3: var(--text-h3-size);
+	--text-h3--line-height: var(--text-h3-line);
+	--text-h3--font-weight: var(--text-h3-weight);
+	--text-h4: var(--text-h4-size);
+	--text-h4--line-height: var(--text-h4-line);
+	--text-h4--font-weight: var(--text-h4-weight);
+	--text-p: var(--text-p-size);
+	--text-p--line-height: var(--text-p-line);
+	--text-p--font-weight: var(--text-p-weight);
+	--text-lead: var(--text-lead-size);
+	--text-lead--line-height: var(--text-lead-line);
+	--text-lead--font-weight: var(--text-lead-weight);
+	--text-large: var(--text-large-size);
+	--text-large--line-height: var(--text-large-line);
+	--text-large--font-weight: var(--text-large-weight);
+	--text-small: var(--text-small-size);
+	--text-small--line-height: var(--text-small-line);
+	--text-small--font-weight: var(--text-small-weight);
+	--text-subtle: var(--text-subtle-size);
+	--text-subtle--line-height: var(--text-subtle-line);
+	--text-subtle--font-weight: var(--text-subtle-weight);
+	--text-label: var(--text-label-size);
+	--text-label--line-height: var(--text-label-line);
+	--text-label--font-weight: var(--text-label-weight);
+	--text-ui: var(--text-ui-size);
+	--text-ui--line-height: var(--text-ui-line);
+	--text-ui--font-weight: var(--text-ui-weight);
+	--text-control: var(--text-control-size);
+	--text-control--line-height: var(--text-control-line);
+	--text-control--font-weight: var(--text-control-weight);
+	--text-shortcut: var(--text-shortcut-size);
+	--text-shortcut--line-height: var(--text-shortcut-line);
+	--text-shortcut--font-weight: var(--text-shortcut-weight);
+	--text-code: var(--text-code-size);
+	--text-code--line-height: var(--text-code-line);
+	--text-code--font-weight: var(--text-code-weight);
+	--text-mark: var(--text-mark-size);
+	--text-mark--line-height: var(--text-mark-line);
+	--text-mark--font-weight: var(--text-mark-weight);
+	--text-brand: var(--text-brand-size);
+	--text-brand--line-height: var(--text-brand-line);
+	--text-brand--font-weight: var(--text-brand-weight);
+	--text-brand--letter-spacing: var(--text-brand-tracking);
+	--text-caption: var(--text-caption-size);
+	--text-caption--line-height: var(--text-caption-line);
+	--text-caption--font-weight: var(--text-caption-weight);
+	--text-note: var(--text-note-size);
+	--text-note--line-height: var(--text-note-line);
+	--text-note--font-weight: var(--text-note-weight);
+	--text-brand-lg: var(--text-brand-lg-size);
+	--text-brand-lg--line-height: var(--text-brand-lg-line);
+	--text-brand-lg--font-weight: var(--text-brand-lg-weight);
+	--text-mark-lg: var(--text-mark-lg-size);
+	--text-mark-lg--line-height: var(--text-mark-lg-line);
+	--text-mark-lg--font-weight: var(--text-mark-lg-weight);
+	--text-code-entry: var(--text-code-entry-size);
+	--text-code-entry--line-height: var(--text-code-entry-line);
+	--text-code-entry--font-weight: var(--text-code-entry-weight);
+	--text-code-entry--letter-spacing: var(--text-code-entry-tracking);
+	--text-button-lg: var(--text-button-lg-size);
+	--text-button-lg--line-height: var(--text-button-lg-line);
+	--text-button-lg--font-weight: var(--text-button-lg-weight);
+	--text-tab: var(--text-tab-size);
+	--text-tab--line-height: var(--text-tab-line);
+	--text-tab--font-weight: var(--text-tab-weight);
+	--text-row-title: var(--text-row-title-size);
+	--text-row-title--line-height: var(--text-row-title-line);
+	--text-row-title--font-weight: var(--text-row-title-weight);
+	--text-count: var(--text-count-size);
+	--text-count--line-height: var(--text-count-line);
+	--text-count--font-weight: var(--text-count-weight);
+	--text-initials-20: var(--text-initials-20-size);
+	--text-initials-20--line-height: var(--text-initials-line);
+	--text-initials-20--font-weight: var(--text-initials-weight);
+	--text-initials-20--letter-spacing: var(--text-initials-tracking);
+	--text-initials-24: var(--text-initials-24-size);
+	--text-initials-24--line-height: var(--text-initials-line);
+	--text-initials-24--font-weight: var(--text-initials-weight);
+	--text-initials-24--letter-spacing: var(--text-initials-tracking);
+	--text-initials-32: var(--text-initials-32-size);
+	--text-initials-32--line-height: var(--text-initials-line);
+	--text-initials-32--font-weight: var(--text-initials-weight);
+	--text-initials-32--letter-spacing: var(--text-initials-tracking);
+	--text-initials-40: var(--text-initials-40-size);
+	--text-initials-40--line-height: var(--text-initials-line);
+	--text-initials-40--font-weight: var(--text-initials-weight);
+	--text-initials-40--letter-spacing: var(--text-initials-tracking);
+
+	--color-black: var(--black);
+	--color-white: var(--white);
+	--color-met: var(--green-700);
+	--color-short: var(--orange-700);
+	--color-notice-fill: var(--amber-100);
+	--color-notice-ring: var(--amber-200);
+	--color-notice-mark: var(--amber-700);
+	/* the crowned places; fill-* and text-* both come off the --color-* namespace */
+	--color-rank-gold: var(--rank-gold);
+	--color-rank-silver: var(--rank-silver);
+	--color-rank-bronze: var(--rank-bronze);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+}
+
+/* shadcn's semantic names, each pointing at the bundle token it plays */
+:root {
+	--background: var(--surface-page);
+	--foreground: var(--text-primary);
+	--card: var(--surface-card);
+	--card-foreground: var(--text-primary);
+	--popover: var(--surface-card);
+	--popover-foreground: var(--text-primary);
+	--primary: var(--surface-solid);
+	--primary-foreground: var(--text-on-solid);
+	--secondary: var(--surface-subtle);
+	--secondary-foreground: var(--text-primary);
+	--muted: var(--surface-subtle);
+	--muted-foreground: var(--text-muted);
+	--accent: var(--surface-subtle);
+	--accent-foreground: var(--text-primary);
+	--destructive: var(--surface-destructive);
+	--border: var(--border-default);
+	--input: var(--border-strong);
+	--ring: var(--focus-ring);
+}
+
+/*
+ * a clipped scroll region's fading edges: components/scroll-fade.tsx sets data-fade-start / data-fade-end
+ * from its scroll metrics, plus one axis utility. not shadcn/tailwind.css's scroll-fade: that fades to
+ * transparent, rides a scroll-driven animation, and without animation-timeline fades both edges always.
+ */
+@utility edge-fade {
+	--edge-fade-color: color-mix(
+		in srgb,
+		var(--black) var(--scroll-fade-min),
+		transparent
+	);
+	--edge-fade-start: var(--black);
+	--edge-fade-end: var(--black);
+	&[data-fade-start] {
+		--edge-fade-start: var(--edge-fade-color);
+	}
+	&[data-fade-end] {
+		--edge-fade-end: var(--edge-fade-color);
+	}
+	&:is([data-fade-start], [data-fade-end]) {
+		mask-image: linear-gradient(
+			var(--edge-fade-to),
+			var(--edge-fade-start),
+			var(--black) var(--space-32),
+			var(--black) calc(100% - var(--space-32)),
+			var(--edge-fade-end)
+		);
+		/* --space-32 is a quarter of the 127-185px scrollport `short` leaves, and a row wholly
+		   inside the band reads as unreachable. the gradient is re-declared rather than
+		   parameterised over a band property: that keeps every byte a taller viewport paints */
+		@variant short {
+			mask-image: linear-gradient(
+				var(--edge-fade-to),
+				var(--edge-fade-start),
+				var(--black) var(--space-16),
+				var(--black) calc(100% - var(--space-16)),
+				var(--edge-fade-end)
+			);
+		}
+	}
+}
+
+@utility edge-fade-y {
+	--edge-fade-to: to bottom;
+}
+
+@utility edge-fade-x {
+	--edge-fade-to: to right;
+}
+
+/*
+ * a card's 1px frame, drawn over its children. an inset box-shadow paints beneath them, so a filled
+ * head row or side panel reaching the edge covers the frame there. frame-strong swaps the ring.
+ */
+@utility frame {
+	position: relative;
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		box-shadow: var(--frame-ring, var(--ring-default));
+		pointer-events: none;
+	}
+}
+
+@utility frame-strong {
+	--frame-ring: var(--ring-strong);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background font-sans text-foreground;
+	}
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+	::placeholder {
+		color: var(--text-placeholder);
+	}
+	/* tokens/base.css */
+	a {
+		color: var(--text-primary);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+	a:hover {
+		color: var(--slate-600);
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"mcpServers": {
+		"context7": { "type": "http", "url": "https://mcp.context7.com/mcp" },
+		"better-auth": { "type": "http", "url": "https://mcp.better-auth.com/mcp" },
+		"tippa": {
+			"command": "node",
+			"args": ["apps/web/node_modules/tippa/dist/channel/bin.mjs"]
+		}
+	}
+}

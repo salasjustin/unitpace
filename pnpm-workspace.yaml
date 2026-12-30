@@ -1,0 +1,21 @@
+packages:
+  - apps/*
+  - packages/*
+
+catalog:
+  typescript: 6.0.3
+  wrangler: ^4.133.0
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  "@types/react": ^19.3.4
+  "@types/react-dom": ^19.3.0
+  vitest: ^5.1.2
+  # pinned exact: apps/emails-preview must render with the same version
+  # that generates packages/emails/src/prerendered.gen.ts.
+  react-email: 6.11.23
+
+onlyBuiltDependencies:
+  - "@biomejs/biome"
+  - "@tailwindcss/oxide"
+  - esbuild
+  - lefthook

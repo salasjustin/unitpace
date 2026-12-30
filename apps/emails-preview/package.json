@@ -1,0 +1,25 @@
+{
+	"name": "emails-preview",
+	"private": true,
+	"description": "React Email preview site for the emails package",
+	"type": "module",
+	"scripts": {
+		"dev": "email dev --dir emails --port 3001",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome check .",
+		"format": "biome check --write ."
+	},
+	"dependencies": {
+		"emails": "workspace:*"
+	},
+	"devDependencies": {
+		"@react-email/ui": "6.11.23",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"next": "16.5.0",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"react-email": "catalog:",
+		"typescript": "catalog:"
+	}
+}

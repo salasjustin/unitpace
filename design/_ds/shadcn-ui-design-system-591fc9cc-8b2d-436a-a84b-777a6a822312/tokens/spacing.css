@@ -1,0 +1,6 @@
+:root{
+--space-2:2px;--space-4:4px;--space-5:5px;--space-6:6px;--space-8:8px;--space-10:10px;--space-12:12px;--space-16:16px;--space-17:17px;--space-18:18px;--space-24:24px;--space-30:30px;--space-32:32px;--space-45:45px;--space-56:56px;--space-64:64px;
+--indent-menu:32px;
+--control-h-sm:36px;--control-icon:16px;--avatar-size:40px;--switch-w:44px;--switch-h:24px;--switch-thumb:20px;--checkbox-size:14px;--radio-size:16px;--radio-dot:8px;--slider-h:8px;--slider-thumb:20px;--progress-h:16px;
+--menu-w:236px;--dropdown-w:246px;--select-w:204px;--textarea-w:530px;--textarea-h:80px;--accordion-w:450px;--table-col-w:315px;--field-w:384px;
+}
