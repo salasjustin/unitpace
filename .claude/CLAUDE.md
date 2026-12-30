@@ -91,12 +91,7 @@ drop to 7.
   nothing in the summary counts a file that contributed no tests, so it reads as green. `grep` the
   route's imports for `.functions` and check each is mocked when a route gains a dependency.
 - **`pnpm check` typechecks a stale `routeTree.gen.ts`.** Only `pnpm build` regenerates it, so a slice that adds or renames a route passes the gate against the *old* tree and then fails — or silently misses an error — until the build has run. Run the build, then typecheck again. Related: a flat leaf route gains a `$param` sibling and must become `<name>.index.tsx`, or it turns into a layout wanting an `<Outlet />` (`_um/team.index.tsx` is the precedent); `to="/agent/clients"` keeps typechecking across that rename.
-- **The pre-commit hook typechecks STAGED FILES ONLY**, so passing it is not evidence the repo
-  typechecks. lefthook runs `tsc-files` over what is staged, which cannot see a *consumer* the staged
-  change broke — a read whose shape changes commits green while the screen reading it does not
-  compile. t14's server leg committed with 12 errors in a component it was told not to touch, and only
-  a repo-wide `tsc --noEmit` found them. Run that, not the hook, before claiming a green tree; and note
-  the suites can all pass alongside it, because a component's tests supply their own fixtures.
+- **The pre-commit hook checks only workspaces with staged files** (`pnpm --filter <pkg> exec tsc --noEmit`) and skips `wrangler types --check`, so a change in `packages/emails` commits without checking `apps/web`. Run `pnpm typecheck` before claiming a green tree.
 - **The IDE diagnostics feed goes stale in this repo** — unresolvable `@/` aliases, a missing
   `toBeInTheDocument`, phantom implicit `any`, fixtures reported as missing fields they carry. It has
   contradicted a clean `tsc --noEmit` every time so far, once reporting ten errors in a file that does
