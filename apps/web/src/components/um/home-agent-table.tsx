@@ -27,7 +27,7 @@ interface AgentTableColumn<K extends string> {
 // the caption role sits on the TableHeader row: TableHead re-merges with the plain cn,
 // which reads an unregistered role as a colour and drops it against text-muted-foreground
 const headCell = cn("px-5 text-muted-foreground");
-const numberCell = cn("px-5 py-3 text-right text-ui font-regular");
+const numberCell = cn("px-5 py-3 text-right text-ui font-regular tabular-nums");
 // the agent column holds its place while the columns scroll past it on a phone. a row header, so
 // the type role sits on a child: TableHead's own text-foreground would meet it in the plain cn
 const agentCell = cn("sticky left-0 px-5 py-3");

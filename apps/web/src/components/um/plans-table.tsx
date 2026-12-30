@@ -1,4 +1,4 @@
-import { PlusIcon, RotateCcwIcon } from "lucide-react";
+import { PencilIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 import { useState } from "react";
 import { FieldMessage } from "@/components/form/field-message";
 import { Button } from "@/components/ui/button";
@@ -103,21 +103,11 @@ export function PlansTable({
 
 	return (
 		<div className={cn("flex flex-col gap-6", className)}>
-			{/* justify-end stands in for the heading's mr-auto: sr-only takes it out of the row */}
-			<div className="flex flex-wrap items-center justify-end gap-4">
-				{/* the drawn screens carry no page title; the sidebar names the screen */}
-				<h1 className="sr-only">Plans</h1>
-				<Button
-					onClick={() => setEditing({ mode: "add", handover: false })}
-					type="button"
-				>
-					<PlusIcon aria-hidden="true" data-icon="inline-start" />
-					Add a plan
-				</Button>
-			</div>
+			{/* the drawn screens carry no page title; the sidebar names the screen */}
+			<h1 className="sr-only">Plans</h1>
 
 			{plans.length === 0 ? (
-				<Empty className="rounded-md bg-card shadow-(--ring-default)">
+				<Empty>
 					<EmptyHeader>
 						<EmptyTitle>
 							{/* the role sits on a child: the vendored title's cn would drop it */}
@@ -130,41 +120,61 @@ export function PlansTable({
 							</span>
 						</EmptyDescription>
 					</EmptyHeader>
+					<Button
+						onClick={() => setEditing({ mode: "add", handover: false })}
+						type="button"
+					>
+						<PlusIcon aria-hidden="true" data-icon="inline-start" />
+						Add a plan
+					</Button>
 				</Empty>
 			) : (
-				<div className="overflow-hidden rounded-md bg-card frame">
-					<Table aria-label="Plans">
-						<TableHeader className="bg-(--surface-muted) text-caption">
-							<TableRow>
-								<TableHead className={headCell}>Plan</TableHead>
-								<TableHead className={headCell}>Product code</TableHead>
-								<TableHead className={headCell}>Type</TableHead>
-								<TableHead className={headCell}>Currency</TableHead>
-								<TableHead className={headCell}>Status</TableHead>
-								<TableHead className={headCell}>
-									<span className="sr-only">Actions</span>
-								</TableHead>
-							</TableRow>
-						</TableHeader>
-						<TableBody>
-							{plans.map((plan) => (
-								<PlanTableRow
-									key={plan.napCode}
-									onEdit={() =>
-										setEditing({ mode: "edit", plan, handover: false })
-									}
-									onRestore={() =>
-										void claim(plan.napCode, () => onRestorePlan(plan.napCode))
-									}
-									plan={plan}
-									refusal={
-										refused?.napCode === plan.napCode ? refused.message : null
-									}
-								/>
-							))}
-						</TableBody>
-					</Table>
-				</div>
+				<>
+					<div className="flex flex-wrap items-center justify-end gap-4">
+						<Button
+							onClick={() => setEditing({ mode: "add", handover: false })}
+							type="button"
+						>
+							<PlusIcon aria-hidden="true" data-icon="inline-start" />
+							Add a plan
+						</Button>
+					</div>
+					<div className="overflow-hidden rounded-md bg-card frame">
+						<Table aria-label="Plans">
+							<TableHeader className="bg-(--surface-muted) text-caption">
+								<TableRow>
+									<TableHead className={headCell}>Plan</TableHead>
+									<TableHead className={headCell}>Product code</TableHead>
+									<TableHead className={headCell}>Type</TableHead>
+									<TableHead className={headCell}>Currency</TableHead>
+									<TableHead className={headCell}>Status</TableHead>
+									<TableHead className={headCell}>
+										<span className="sr-only">Actions</span>
+									</TableHead>
+								</TableRow>
+							</TableHeader>
+							<TableBody>
+								{plans.map((plan) => (
+									<PlanTableRow
+										key={plan.napCode}
+										onEdit={() =>
+											setEditing({ mode: "edit", plan, handover: false })
+										}
+										onRestore={() =>
+											void claim(plan.napCode, () =>
+												onRestorePlan(plan.napCode),
+											)
+										}
+										plan={plan}
+										refusal={
+											refused?.napCode === plan.napCode ? refused.message : null
+										}
+									/>
+								))}
+							</TableBody>
+						</Table>
+					</div>
+				</>
 			)}
 
 			{editing === null ? null : (
@@ -209,7 +219,9 @@ function openingFor(opening: PlanSeed, plans: PlanRow[]): Editing {
 // which reads an unregistered role as a colour and drops it against text-muted-foreground
 const headCell = cn("px-5 text-muted-foreground");
 const cell = cn("px-5 py-3");
-const rowAction = cn("text-note font-medium text-muted-foreground underline");
+const rowAction = cn(
+	"inline-flex items-center gap-1.5 rounded-sm text-note font-medium text-foreground outline-none hover:text-(--slate-600) focus-visible:shadow-(--ring-focus)",
+);
 const chip = cn("rounded-pill px-(--space-9) py-(--space-3) text-tab");
 
 function PlanTableRow({
@@ -277,11 +289,14 @@ function PlanTableRow({
 					<button
 						aria-describedby={refusal ? errorId : undefined}
 						aria-label={`Restore ${plan.fullName}`}
-						className={cn(rowAction, "inline-flex items-center gap-1.5")}
+						className={rowAction}
 						onClick={onRestore}
 						type="button"
 					>
-						<RotateCcwIcon aria-hidden="true" className="size-3.5" />
+						<RotateCcwIcon
+							aria-hidden="true"
+							className="size-3.5 shrink-0 text-muted-foreground"
+						/>
 						Restore
 					</button>
 				) : (
@@ -292,6 +307,10 @@ function PlanTableRow({
 						onClick={onEdit}
 						type="button"
 					>
+						<PencilIcon
+							aria-hidden="true"
+							className="size-3.5 shrink-0 text-muted-foreground"
+						/>
 						Edit
 					</button>
 				)}

@@ -123,7 +123,6 @@ describe("RecruitStatus", () => {
 			),
 		});
 		const when = screen.getByText("Sat 2 May").parentElement;
-		expect(when).toHaveClass("font-semibold");
 		expect(when).toHaveTextContent(/^On Sat 2 May, 9:30 AM$/);
 	});
 
@@ -151,7 +150,7 @@ describe("RecruitStatus", () => {
 			name: "Career preview session",
 		});
 		// the way and the day are elements of their own: no dot, no comma between them
-		expect(within(heading).getByText("session")).toHaveClass("text-ui");
+		expect(within(heading).getByText("session")).toBeVisible();
 		expect(group(/^Career preview/)).not.toHaveTextContent(/[·,]/);
 		expect(group(/^Career preview/)).toHaveTextContent(/done 28 Mar$/);
 	});

@@ -187,7 +187,7 @@ export function RowDetailsDialog({
 						) : null}
 					</div>
 					<DialogFooter className="flex-none flex-row flex-wrap items-center justify-end gap-2 px-6 pt-4.5 pb-6 shadow-[inset_0_1px_0_0_var(--border-default)] sm:justify-end">
-						<div className="mr-auto empty:hidden" role="alert">
+						<div className="mr-auto empty:sr-only" role="alert">
 							{errors.root?.message ? (
 								<FieldMessage id={rootId}>{errors.root.message}</FieldMessage>
 							) : null}

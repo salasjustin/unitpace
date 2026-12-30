@@ -636,7 +636,7 @@ function Refusal({
 	className?: string;
 }) {
 	return (
-		<div className={cn("empty:hidden", className)} role="alert">
+		<div className={cn("empty:sr-only", className)} role="alert">
 			{text === null ? null : <FieldMessage id={id}>{text}</FieldMessage>}
 		</div>
 	);

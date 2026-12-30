@@ -564,22 +564,24 @@ function CorrectionForm({
 					/>
 				))
 			)}
-			<Button
-				aria-busy={saving}
-				aria-describedby={refusal === null ? undefined : refusalId}
-				aria-disabled={held}
-				className="h-12 w-full rounded-lg aria-disabled:opacity-(--overlay-disabled)"
-				type="submit"
-			>
-				<span className="text-button-lg font-semibold">
-					{saving ? "Saving…" : "Save the correction"}
-				</span>
-			</Button>
-			{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
-			<div className="empty:hidden" role="alert">
-				{refusal === null ? null : (
-					<FieldMessage id={refusalId}>{refusal}</FieldMessage>
-				)}
+			<div>
+				<Button
+					aria-busy={saving}
+					aria-describedby={refusal === null ? undefined : refusalId}
+					aria-disabled={held}
+					className="h-12 w-full rounded-lg aria-disabled:opacity-(--overlay-disabled)"
+					type="submit"
+				>
+					<span className="text-button-lg font-semibold">
+						{saving ? "Saving…" : "Save the correction"}
+					</span>
+				</Button>
+				{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
+				<div className="not-empty:pt-2" role="alert">
+					{refusal === null ? null : (
+						<FieldMessage id={refusalId}>{refusal}</FieldMessage>
+					)}
+				</div>
 			</div>
 		</form>
 	);
@@ -732,8 +734,8 @@ function EarlierPress({ onShowEarlier }: { onShowEarlier(): Promise<void> }) {
 	};
 
 	return (
-		<div className="flex flex-col gap-2">
-			<div aria-live="polite" className="empty:hidden" role="status">
+		<div className="flex flex-col">
+			<div aria-live="polite" className="not-empty:pb-2" role="status">
 				{failed ? (
 					<FieldMessage id={failureId}>{NOT_LOADED}</FieldMessage>
 				) : null}

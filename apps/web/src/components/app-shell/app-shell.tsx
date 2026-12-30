@@ -145,7 +145,7 @@ export function AppShell(props: AppShellProps) {
 							? "page"
 							: undefined,
 						className: cn(
-							"grid size-11 place-items-center rounded-full",
+							"grid size-11 place-items-center rounded-full no-underline",
 							focusRing,
 						),
 						children: <UserAvatar user={user} size={32} />,
@@ -490,9 +490,9 @@ function UmPhoneHeader({
 							<span className="truncate">{user.displayName}</span>
 						</span>
 						<Button
-							variant="link"
+							variant="ghost"
 							size="sm"
-							className="px-0"
+							className="-ml-2.5 px-2.5 text-muted-foreground"
 							onClick={onSignOut}
 						>
 							<LogOutIcon data-icon="inline-start" />

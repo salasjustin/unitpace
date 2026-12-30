@@ -47,7 +47,7 @@ type Arrival = "name" | "email" | "sent";
 const refusals = {
 	unknown_agent:
 		"This link no longer works. Ask whoever sent it for a new one.",
-	unavailable: "Too many tries — wait a minute and try again.",
+	unavailable: "Too many tries. Wait a minute and try again.",
 	failed: "Sign-up didn't work. Try again.",
 } as const;
 type Refusal = keyof typeof refusals;
@@ -150,7 +150,7 @@ export function JoinLanding({
 					</p>
 				</div>
 				<button
-					className="flex min-h-11 items-center self-start rounded-md text-ui underline underline-offset-2 outline-none focus-visible:shadow-(--ring-focus)"
+					className="flex min-h-11 items-center self-start rounded-md text-ui font-medium text-foreground outline-none hover:text-(--slate-600) focus-visible:shadow-(--ring-focus)"
 					onClick={() => arrive("form", "email")}
 					type="button"
 				>

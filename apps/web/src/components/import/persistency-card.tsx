@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SearchIcon, XIcon } from "lucide-react";
 import {
+	Fragment,
 	type RefObject,
 	useEffect,
 	useId,
@@ -230,8 +231,13 @@ function MonthCard({
 								</EmptyHeader>
 							</Empty>
 						</div>
-						<p className="px-5 text-caption text-muted-foreground">
-							{caption(month)}
+						<p className="flex flex-wrap gap-x-2.5 px-5 text-caption text-muted-foreground">
+							{captionParts(month).map((part, index) => (
+								<Fragment key={part}>
+									{index > 0 ? " " : null}
+									<span>{part}</span>
+								</Fragment>
+							))}
 						</p>
 					</div>
 				</>
@@ -246,11 +252,11 @@ function MonthCard({
 					    or a sort must never take the press out of reach. phone: the press sits at the title's
 					    right with the day under the title */}
 					<div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 md:flex md:flex-wrap md:gap-x-4">
-						<h2 className="font-display text-h4" id={titleId}>
+						<h2 className="font-display text-h4 md:mr-auto" id={titleId}>
 							Persistency
 						</h2>
 						{month.lastEdit ? (
-							<span className="col-start-1 row-start-2 text-note text-(--slate-600) md:ml-auto">
+							<span className="col-start-1 row-start-2 text-note text-(--slate-600)">
 								Last edited {shortDayLabel(month.lastEdit.at)}
 							</span>
 						) : null}
@@ -273,10 +279,10 @@ function MonthCard({
 								aria-hidden="true"
 								className="pointer-events-none absolute left-3 size-4 text-muted-foreground"
 							/>
-							{/* the role as !important: the vendored input's own text-base md:text-sm sort after it in the sheet and would win */}
+							{/* md: keeps phones at 16px against iOS focus zoom; ! beats the vendored input's md:text-sm */}
 							<Input
 								aria-label="Search agents"
-								className="h-9 px-9 text-subtle!"
+								className="h-9 pl-9 pr-10 md:text-subtle!"
 								onChange={(event) => setQuery(event.target.value)}
 								// Enter in a search is not a save
 								onKeyDown={(event) => {
@@ -289,7 +295,7 @@ function MonthCard({
 							{searching ? (
 								<button
 									aria-label="Clear search"
-									className="absolute right-1.5 grid size-6 place-items-center rounded-sm outline-none focus-visible:shadow-(--ring-focus)"
+									className="absolute right-1.5 grid size-6 place-items-center rounded-sm outline-none after:absolute after:-inset-2.5 focus-visible:shadow-(--ring-focus)"
 									// the press goes with the query it clears, so focus goes where the next one is typed
 									onClick={() => {
 										setQuery("");
@@ -367,8 +373,13 @@ function MonthCard({
 								)}
 							</TableBody>
 						</Table>
-						<p className="px-5 text-caption text-muted-foreground">
-							{caption(month)}
+						<p className="flex flex-wrap gap-x-2.5 px-5 text-caption text-muted-foreground">
+							{captionParts(month).map((part, index) => (
+								<Fragment key={part}>
+									{index > 0 ? " " : null}
+									<span>{part}</span>
+								</Fragment>
+							))}
 						</p>
 					</div>
 				</SaveForm>
@@ -637,9 +648,9 @@ function changedEntries(
  * which a rate typed but not saved is not part of. a month nobody has typed carries no edit clause;
  * the day of the last edit is drawn at the head of the screen, beside *Save rates*
  */
-function caption({ entries, entered }: PersistencyMonth): string {
+function captionParts({ entries, entered }: PersistencyMonth): string[] {
 	const parts =
 		entries.length === 0 ? [] : [`${entered} of ${entries.length} entered`];
 	parts.push(FROM_PRU);
-	return parts.join(" · ");
+	return parts;
 }

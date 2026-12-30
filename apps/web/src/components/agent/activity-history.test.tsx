@@ -450,6 +450,26 @@ describe("ActivityHistory", () => {
 		);
 		expect(onShowEarlier).toHaveBeenCalledTimes(1);
 	});
+
+	it("announces when loading earlier days fails in an already-mounted live region", async () => {
+		mount({
+			hasEarlier: true,
+			onShowEarlier: vi.fn(async () => {
+				throw new Error("network down");
+			}),
+		});
+		const status = screen.getByRole("status");
+		expect(status).toBeEmptyDOMElement();
+
+		await userEvent.click(
+			screen.getByRole("button", { name: "Show earlier days" }),
+		);
+
+		expect(
+			await screen.findByText("That didn't load. Try again."),
+		).toBeVisible();
+		expect(status).toHaveTextContent("That didn't load. Try again.");
+	});
 });
 
 describe("ActivityHistory, a line on a client", () => {

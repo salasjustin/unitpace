@@ -120,7 +120,13 @@ export function TeamBoard({
 					<TableHeader className="bg-(--surface-muted) text-caption">
 						<TableRow>
 							<TableHead className={headCell}>Agent</TableHead>
-							<TableHead className={cn(headCell, "w-2/5 max-md:text-right")}>
+							<TableHead
+								className={cn(
+									headCell,
+									level ? "w-24 md:w-2/5" : "w-2/5",
+									"max-md:text-right",
+								)}
+							>
 								Issued sales
 							</TableHead>
 							<TableHead className={cn(headCell, casesColumn, "w-14")}>
@@ -258,14 +264,16 @@ function BoardRow({
 					<span
 						className={cn(
 							aside,
+							"inline-flex items-baseline gap-2",
 							share?.faint && "md:text-(--text-placeholder)",
 						)}
 					>
-						{share?.label}
-						<span className="md:hidden">
-							{share === null ? "" : " · "}
-							{caseCount(row.cases)}
-						</span>
+						{share === null ? null : (
+							<>
+								<span>{share.label}</span>{" "}
+							</>
+						)}
+						<span className="md:hidden">{caseCount(row.cases)}</span>
 					</span>
 				</span>
 			</TableCell>

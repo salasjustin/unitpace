@@ -87,7 +87,7 @@ export function UplinePicker(props: UplinePickerProps) {
 						isChoosing(agentCode) ? "Moving…" : agentCode
 					}
 				/>
-				<div className="px-2 pb-2 empty:hidden" role="alert">
+				<div className="not-empty:px-2 not-empty:pb-2" role="alert">
 					{picking.kind === "refused" ? (
 						<FieldMessage id={errorId}>{picking.message}</FieldMessage>
 					) : null}

@@ -118,7 +118,7 @@ describe("TeamTable", () => {
 			"DEDivina Grace Espino",
 			"70105843",
 			"Active",
-			"5 Aug 20233yr",
+			"5 Aug 2023 3yr",
 			"0",
 		]);
 		expect(
@@ -135,7 +135,7 @@ describe("TeamTable", () => {
 			"ICImelda Cruz",
 			"70106355",
 			"No invite yet",
-			"4 Mar 20251yr",
+			"4 Mar 2025 1yr",
 			"0",
 		]);
 
@@ -218,7 +218,7 @@ describe("TeamTable", () => {
 			"CRChona Ramirez",
 			"70106879",
 			"Invite not openedInvited 12 Sep",
-			"1 Sep 20262wk",
+			"1 Sep 2026 2wk",
 			"0",
 		]);
 	});
@@ -275,30 +275,22 @@ describe("TeamTable", () => {
 		expect(screen.getByText("No one matches that search.")).toBeVisible();
 	});
 
-	it("heads the rows it reveals with an accent and indents none of them", async () => {
+	it("toggles a leader's downline open and shut from the manpower press", async () => {
 		const user = userEvent.setup();
 		mount();
-
-		const nameCellOf = (name: RegExp) =>
-			within(screen.getByRole("row", { name })).getAllByRole("cell")[0];
-		const paddingOf = (cell: HTMLElement | undefined) =>
-			[...(cell?.classList ?? [])].filter((c) => /^p[a-z]?-/.test(c)).sort();
 
 		const open = screen.getByRole("button", {
 			name: "Show the 2 in Teresita Fajardo's downline",
 		});
+		expect(open).toHaveAttribute("aria-expanded", "false");
 		await user.click(open);
 
-		const head = nameCellOf(/Teresita Fajardo/);
-		expect(head).toHaveClass("bg-accent", "font-semibold");
-		// every level starts at the same left offset; the head is what says who they belong to
-		expect(paddingOf(nameCellOf(/Karina Villamor/))).toEqual(paddingOf(head));
-		expect(paddingOf(nameCellOf(/Divina Grace Espino/))).toEqual(
-			paddingOf(head),
-		);
+		expect(open).toHaveAttribute("aria-expanded", "true");
+		expect(screen.getByRole("row", { name: /Karina Villamor/ })).toBeVisible();
 
 		await user.click(open);
-		expect(nameCellOf(/Teresita Fajardo/)).not.toHaveClass("bg-accent");
+		expect(open).toHaveAttribute("aria-expanded", "false");
+		expect(screen.queryByRole("row", { name: /Karina Villamor/ })).toBeNull();
 	});
 
 	it("keeps the search in force on the way to the tree", async () => {

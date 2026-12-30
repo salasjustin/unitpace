@@ -27,8 +27,9 @@ export function PromotionCards({ promotion, className }: PromotionCardsProps) {
 		<section className={cn("flex flex-col gap-2", className)}>
 			<div className="flex items-baseline justify-between gap-2">
 				<h2 className="font-display text-h4">Promotion</h2>
-				<p className="text-subtle text-muted-foreground">
-					{windowLabel(promotion)} &middot; {promotion.met} of 4 met
+				<p className="flex flex-wrap items-baseline gap-x-2.5 text-subtle text-muted-foreground">
+					<span>{windowLabel(promotion)}</span>{" "}
+					<span>{promotion.met} of 4 met</span>
 				</p>
 			</div>
 			<div className="grid grid-cols-1 gap-2.5 @md/production:grid-cols-2 @md/production:gap-3 @5xl/production:grid-cols-4">
@@ -65,7 +66,7 @@ function GateCard({
 				className={cn(
 					unread
 						? "text-large text-muted-foreground"
-						: "font-display text-h2 font-bold",
+						: "font-display text-h2 font-bold tabular-nums",
 					met && "text-met",
 				)}
 			>
@@ -146,7 +147,7 @@ function GateRow({
 					<Link
 						className={cn(
 							gateLabel,
-							"-my-1 inline-flex items-center gap-1 self-start py-1 hover:underline focus-visible:outline-2 focus-visible:outline-(--focus-ring)",
+							"-my-1 inline-flex items-center gap-1 self-start py-1 no-underline hover:underline focus-visible:outline-2 focus-visible:outline-(--focus-ring)",
 						)}
 						to="/agent/my-team"
 					>

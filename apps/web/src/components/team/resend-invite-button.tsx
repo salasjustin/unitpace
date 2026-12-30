@@ -28,7 +28,7 @@ export function ResendInviteButton({
 	className,
 }: {
 	onResend: () => Promise<ResendOutcome>;
-	/** the card's full-width outline button, or a muted underlined press set in a line of text */
+	/** the card's full-width outline button, or a compact text press set in a line of text */
 	look?: "button" | "text";
 	className?: string;
 }) {
@@ -72,7 +72,7 @@ export function ResendInviteButton({
 			<div className={cn("flex flex-wrap items-baseline gap-x-3", className)}>
 				<button
 					{...press}
-					className="rounded-md text-caption text-muted-foreground underline outline-none focus-visible:shadow-(--ring-focus)"
+					className="rounded-md text-caption font-medium text-foreground outline-none hover:text-(--slate-600) focus-visible:shadow-(--ring-focus)"
 				/>
 				{refused}
 			</div>

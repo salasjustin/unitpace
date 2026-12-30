@@ -192,7 +192,7 @@ export function RecruitList<Row extends RecruitRow>({
 				<div
 					className={cn(
 						subgridRow,
-						"hidden bg-(--surface-muted) px-5 py-2.5 text-tab font-semibold text-muted-foreground uppercase shadow-(--divider-bottom)",
+						"hidden bg-(--surface-muted) px-5 py-2.5 text-caption text-muted-foreground shadow-(--divider-bottom)",
 					)}
 				>
 					<span aria-hidden="true">Recruit</span>
@@ -234,7 +234,7 @@ function SortButton({ order, onPress }: { order: Order; onPress: () => void }) {
 		<button
 			aria-label={SORT_NAME[order]}
 			aria-pressed={order !== "arrival"}
-			className="-my-1 inline-flex size-6 items-center justify-center rounded-md outline-none focus-visible:shadow-(--ring-focus)"
+			className="relative -my-1 inline-flex size-6 items-center justify-center rounded-md outline-none after:absolute after:-inset-2.5 focus-visible:shadow-(--ring-focus)"
 			onClick={onPress}
 			type="button"
 		>
@@ -382,7 +382,7 @@ function RecruitRowItem({
 			</span>
 
 			<span className="flex flex-col gap-1">
-				<span className="text-note font-medium">
+				<span className="text-note font-medium tabular-nums">
 					{recruit.done} of {recruit.total}
 					<span className="sr-only"> done</span>
 				</span>

@@ -77,7 +77,7 @@ export function TargetReading({
 	return (
 		<>
 			<div className={cn("flex flex-wrap items-baseline", drawn.headline)}>
-				<span className={cn("font-display", drawn.figure)}>
+				<span className={cn("font-display tabular-nums", drawn.figure)}>
 					{compactPesoLabel(issued)}
 				</span>
 				<span
@@ -90,7 +90,7 @@ export function TargetReading({
 				</span>
 				<span
 					className={cn(
-						"ml-auto font-display",
+						"ml-auto font-display tabular-nums",
 						drawn.share,
 						reached === null && faint,
 					)}
@@ -124,9 +124,14 @@ export function TargetReading({
 				</div>
 				{target === 0 ? null : (
 					<div className="flex flex-wrap justify-between gap-x-3 text-caption font-regular text-muted-foreground">
-						<span>
-							{compactPesoLabel(toGo)} to go
-							{onPace === null ? null : ` · ${daysLeftLabel(onPace.daysLeft)}`}
+						<span className="flex flex-wrap gap-x-3">
+							<span>{compactPesoLabel(toGo)} to go</span>
+							{onPace === null ? null : (
+								<>
+									{" "}
+									<span>{daysLeftLabel(onPace.daysLeft)}</span>
+								</>
+							)}
 						</span>
 						{onPace === null ? null : (
 							<span className="text-(--text-subtle)">
@@ -143,7 +148,7 @@ export function TargetReading({
 /** issued sales alone, where the period is read against no target: a custom range */
 export function IssuedFigure({ issued }: { issued: number }) {
 	return (
-		<span className={cn("font-display", sizes.page.figure)}>
+		<span className={cn("font-display tabular-nums", sizes.page.figure)}>
 			{compactPesoLabel(issued)}
 		</span>
 	);
@@ -197,7 +202,7 @@ export function StripFigure({
 			</dt>
 			<dd
 				className={cn(
-					"font-display text-large sm:text-h4",
+					"font-display text-large tabular-nums sm:text-h4",
 					value === null && faint,
 				)}
 			>
@@ -205,7 +210,7 @@ export function StripFigure({
 				{aside === undefined ? null : (
 					<>
 						{" "}
-						<span className="font-sans text-caption font-regular text-muted-foreground">
+						<span className="whitespace-nowrap font-sans text-caption font-regular text-muted-foreground">
 							{aside}
 						</span>
 					</>

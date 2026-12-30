@@ -74,7 +74,7 @@ export function NewProductsDialog({
 									{product.contractTypeCode}
 								</TableCell>
 								<TableCell className={listCell}>{product.fullName}</TableCell>
-								<TableCell className={cn(listCell, "text-right")}>
+								<TableCell className={cn(listCell, "text-right tabular-nums")}>
 									<span className="text-note text-muted-foreground">
 										{pullRowCount(product.rowsInPull)}
 									</span>

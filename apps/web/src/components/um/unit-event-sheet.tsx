@@ -471,7 +471,7 @@ function LogBody({
 					</Field>
 				</div>
 				{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
-				<div className="shrink-0 empty:hidden" role="alert">
+				<div className="shrink-0 empty:sr-only" role="alert">
 					{refusal?.at === "date" ? (
 						<FieldMessage id={refusalId}>{refusal.message}</FieldMessage>
 					) : null}
@@ -532,9 +532,9 @@ function LogBody({
 					ticked={ticked}
 				/>
 			</ScrollFade>
-			<div className="flex shrink-0 flex-col gap-1.5 border-border border-t px-4 pt-3">
+			<div className="flex shrink-0 flex-col border-border border-t px-4 pt-3">
 				{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
-				<div className="empty:hidden" role="alert">
+				<div className="not-empty:pb-1.5" role="alert">
 					{refusal?.at === "press" ? (
 						<FieldMessage id={refusalId}>{refusal.message}</FieldMessage>
 					) : null}
@@ -661,7 +661,7 @@ function RecordedBody({
 								)}
 								{/* mounted and never hidden: a region that appears holding its text is
 								    read by nobody */}
-								<span className="empty:hidden" role="alert">
+								<span role="alert">
 									{refusal?.at === tick.agentCode ? (
 										<FieldMessage id={rowId}>{refusal.message}</FieldMessage>
 									) : null}
@@ -701,9 +701,9 @@ function RecordedBody({
 					);
 				})}
 			</ScrollFade>
-			<div className="flex shrink-0 flex-col gap-1.5 border-border border-t px-4 pt-3">
+			<div className="flex shrink-0 flex-col border-border border-t px-4 pt-3">
 				{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
-				<div className="empty:hidden" role="alert">
+				<div className="not-empty:pb-1.5" role="alert">
 					{refusal?.at === THE_EVENT ? (
 						<FieldMessage id={eventRefusalId}>{refusal.message}</FieldMessage>
 					) : null}
@@ -734,7 +734,7 @@ function RecordedBody({
 					type="button"
 					variant="destructive"
 				>
-					<span className="text-ui font-medium underline underline-offset-2">
+					<span className="text-ui font-medium">
 						{running === THE_EVENT ? "Removing…" : "Remove for everyone"}
 					</span>
 				</Button>

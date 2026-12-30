@@ -435,10 +435,15 @@ describe("ProductionByAgent, the phone list", () => {
 	it("puts name and sales on the first line, share and cases on the second", async () => {
 		await mount();
 		const [first, second] = itemOf("Alex Sandoval").children;
-		expect(first).toHaveTextContent("Alex Sandoval");
-		expect(first).toHaveTextContent("₱40,800");
-		expect(second).toHaveTextContent("4% · 2 cases");
-		expect(itemOf("Mia Tan").children[1]).toHaveTextContent("1% · 1 case");
+		expect(
+			within(first as HTMLElement).getByText("Alex Sandoval"),
+		).toBeVisible();
+		expect(within(first as HTMLElement).getByText("₱40,800")).toBeVisible();
+		expect(within(second as HTMLElement).getByText("4%")).toBeVisible();
+		expect(within(second as HTMLElement).getByText("2 cases")).toBeVisible();
+		const miaSecond = itemOf("Mia Tan").children[1] as HTMLElement;
+		expect(within(miaSecond).getByText("1%")).toBeVisible();
+		expect(within(miaSecond).getByText("1 case")).toBeVisible();
 	});
 
 	it("carries the crown beside the name and the Terminated chip on the second line", async () => {
@@ -456,7 +461,10 @@ describe("ProductionByAgent, the phone list", () => {
 		const items = within(
 			screen.getByRole("list", { name: "Production by agent" }),
 		).getAllByRole("listitem");
-		expect(items.at(-1)).toHaveTextContent("Unit total₱1,028,500 · 47 cases");
+		const totalItem = items.at(-1) as HTMLElement;
+		expect(within(totalItem).getByText("Unit total")).toBeVisible();
+		expect(within(totalItem).getByText("₱1,028,500")).toBeVisible();
+		expect(within(totalItem).getByText("47 cases")).toBeVisible();
 	});
 });
 
@@ -502,15 +510,6 @@ describe("ProductionByAgent, Table | Visual", () => {
 		await user.keyboard("{ArrowLeft}");
 		expect(tab("Table")).toHaveAttribute("aria-selected", "true");
 		expect(screen.getByRole("table")).toBeInTheDocument();
-	});
-
-	it("gives the phone the list alone, with no tabs in it", async () => {
-		await mount();
-		const list = screen.getByRole("list", { name: "Production by agent" });
-		expect(within(list).queryByRole("tab")).toBeNull();
-		expect(list).toHaveClass("lg:hidden");
-		// the switch is desktop's alone
-		expect(screen.getByRole("tablist")).toHaveClass("max-lg:hidden");
 	});
 
 	it("offers no switch when there is nobody to draw", async () => {

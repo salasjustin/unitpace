@@ -976,13 +976,17 @@ function DiscardDialog({
 						</span>
 					</DialogDescription>
 				</DialogHeader>
-				<ul className="flex flex-col gap-1.5">
+				<dl className="grid grid-cols-[minmax(0,max-content)_1fr] gap-x-4 gap-y-1.5 text-ui">
 					{reports.map((report) => (
-						<li className="text-ui" key={report}>
-							{REPORT_NAME[report]} · Taken off
-						</li>
+						<div
+							className="col-span-full grid grid-cols-subgrid items-baseline"
+							key={report}
+						>
+							<dt className="font-medium">{REPORT_NAME[report]}</dt>
+							<dd className="text-note text-muted-foreground">Taken off</dd>
+						</div>
 					))}
-				</ul>
+				</dl>
 				<DialogFooter className="flex-row justify-end pt-1">
 					<DialogClose asChild>
 						<Button

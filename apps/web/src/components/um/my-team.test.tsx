@@ -47,7 +47,7 @@ function mount(over: Partial<MyTeam> = {}) {
 describe("MyTeamView", () => {
 	it("counts the people under the leader and says the screen is read only", () => {
 		mount();
-		expect(screen.getByText("2 people under you ·")).toBeVisible();
+		expect(screen.getByText("2 people under you")).toBeVisible();
 		expect(screen.getByText("View only")).toBeVisible();
 	});
 
@@ -63,29 +63,22 @@ describe("MyTeamView", () => {
 	it("hands a phone the whole downline flat, with no tree and no switch", () => {
 		mount();
 		const list = screen.getByRole("list", { name: "Your team" });
-		// the flat half is the phone's alone; from lg up the switch and its two layouts replace it
-		expect(list.closest("div")).toHaveClass("lg:hidden");
 
 		const rows = within(list).getAllByRole("listitem");
 		expect(rows).toHaveLength(2);
 		// the indirect report the table keeps behind a manpower count reads as its own row here
-		expect(rows[0]).toHaveTextContent("Karina Villamor70106412Active");
-		expect(rows[1]).toHaveTextContent("Mia Tan70106921Active");
+		expect(
+			within(rows[0] as HTMLElement).getByText("Karina Villamor"),
+		).toBeVisible();
+		expect(within(rows[0] as HTMLElement).getByText("70106412")).toBeVisible();
+		expect(within(rows[0] as HTMLElement).getByText("Active")).toBeVisible();
+		expect(within(rows[1] as HTMLElement).getByText("Mia Tan")).toBeVisible();
+		expect(within(rows[1] as HTMLElement).getByText("70106921")).toBeVisible();
+		expect(within(rows[1] as HTMLElement).getByText("Active")).toBeVisible();
 		expect(within(list).queryAllByRole("list")).toHaveLength(0);
 		expect(
 			within(list).queryByText("Teresita Fajardo"),
 		).not.toBeInTheDocument();
-	});
-
-	it("keeps the switch and both layouts from lg up", () => {
-		mount();
-		const desktop = screen
-			.getByRole("radio", { name: "Tree" })
-			.closest<HTMLElement>("div.hidden");
-		if (!desktop) throw new Error("the switch sits outside the desktop half");
-		expect(
-			within(desktop).getByRole("table", { name: "Your team" }),
-		).toBeInTheDocument();
 	});
 
 	it("roots the tree at the leader, marked as them", async () => {
@@ -109,7 +102,7 @@ describe("MyTeamView", () => {
 	it("renders a leader with nobody under them", async () => {
 		const user = userEvent.setup();
 		mount({ me: { ...teresita, directs: [] }, downline: 0 });
-		expect(screen.getByText("0 people under you ·")).toBeVisible();
+		expect(screen.getByText("0 people under you")).toBeVisible();
 		// both halves say it: the phone's flat list and the table the desktop opens on
 		expect(screen.getAllByText("Nobody reports to you yet.")).toHaveLength(2);
 

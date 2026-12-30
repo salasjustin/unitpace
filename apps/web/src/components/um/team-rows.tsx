@@ -338,7 +338,7 @@ function MemberRow({
 		>
 			<TableCell
 				// the sticky name cell scrolls over the other cells, so it carries the row's own ground
-				className={cn(nameCell, ground, expanded && "font-semibold")}
+				className={cn(nameCell, ground)}
 			>
 				<span className="flex items-center gap-2 max-md:items-start">
 					<MemberAvatar name={member.name} />
@@ -347,7 +347,7 @@ function MemberRow({
 					    code is the exception: the detail read refuses it */}
 					{delistedOn === null ? (
 						<button
-							className="text-left hover:underline max-md:whitespace-normal"
+							className="text-left hover:text-(--slate-600) max-md:whitespace-normal"
 							onClick={(event) => {
 								// the row toggles under the pointer; opening the agent is not that
 								event.stopPropagation();
@@ -398,21 +398,21 @@ function MemberRow({
 					"No date"
 				) : (
 					<span className="flex items-baseline gap-2 max-md:flex-col max-md:items-start max-md:gap-0">
-						{longDayLabel(member.joined)}
+						{longDayLabel(member.joined)}{" "}
 						<span className="text-caption text-(--text-placeholder)">
 							{tenureLabel(member.joined, today)}
 						</span>
 					</span>
 				)}
 			</TableCell>
-			<TableCell className={cn(cell, "text-right")}>
+			<TableCell className={cn(cell, "text-right tabular-nums")}>
 				{below === 0 ? (
 					<span className="text-subtle text-(--text-placeholder)">0</span>
 				) : (
 					<button
 						aria-expanded={expanded}
 						aria-label={`${expanded ? "Hide" : "Show"} the ${below} in ${member.name}'s downline`}
-						className="font-mono text-note font-medium text-muted-foreground"
+						className="font-mono text-note font-medium text-muted-foreground hover:text-foreground"
 						onClick={(event) => {
 							// the row carries the same toggle; twice is back where it started
 							event.stopPropagation();

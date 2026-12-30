@@ -172,14 +172,8 @@ function OpenGroup({
 					{group.name}
 					{route === null ? null : (
 						<>
-							<span
-								aria-hidden="true"
-								className="text-ui font-regular text-muted-foreground"
-							>
-								·
-							</span>
 							<span className="sr-only">,</span>{" "}
-							<span className="text-ui">{route}</span>
+							<span className="text-ui text-muted-foreground">{route}</span>
 						</>
 					)}
 				</h2>

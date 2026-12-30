@@ -442,7 +442,7 @@ function RequirementRow({
 			className="flex flex-wrap items-center gap-2 px-4 py-3.5 not-last:shadow-(--divider-bottom)"
 			sortable={sortable}
 		>
-			<span className="w-6 shrink-0 text-note leading-5 font-semibold text-muted-foreground">
+			<span className="w-6 shrink-0 text-ui font-semibold text-muted-foreground tabular-nums">
 				{number}
 			</span>
 			<div className="flex min-w-0 flex-1 flex-col gap-0.5">

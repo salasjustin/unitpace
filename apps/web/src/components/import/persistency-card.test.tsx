@@ -72,13 +72,14 @@ describe("PersistencyCard", () => {
 	it("counts what the read says, not what is typed, and dates the last edit", async () => {
 		const user = userEvent.setup();
 		mount();
-		const caption = screen.getByText(/entered/, { selector: "p" });
-		expect(caption).toHaveTextContent("2 of 3 entered · From Pru");
+		const caption = screen.getByText(/entered/).closest("p") as HTMLElement;
+		expect(within(caption).getByText("2 of 3 entered")).toBeVisible();
+		expect(within(caption).getByText("From Pru")).toBeVisible();
 		// the day of the last edit heads the card, beside Save rates, not in the caption
 		expect(screen.getByText("Last edited 12 Sep")).toBeVisible();
 
 		await user.type(box("Rowena Lim"), "77");
-		expect(caption).toHaveTextContent("2 of 3 entered");
+		expect(within(caption).getByText("2 of 3 entered")).toBeVisible();
 	});
 
 	it("puts Save rates and the last edit above the table, and keeps them through a search", async () => {
@@ -255,7 +256,11 @@ describe("PersistencyCard", () => {
 				lastEdit: null,
 			},
 		});
-		expect(screen.getByText("0 of 3 entered · From Pru")).toBeVisible();
+		const caption = screen
+			.getByText("0 of 3 entered")
+			.closest("p") as HTMLElement;
+		expect(within(caption).getByText("0 of 3 entered")).toBeVisible();
+		expect(within(caption).getByText("From Pru")).toBeVisible();
 		expect(screen.queryByText(/Last edited/)).toBeNull();
 	});
 

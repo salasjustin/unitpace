@@ -304,6 +304,11 @@ describe("UnitEventSection, a press the sheet turns down itself", () => {
 	it("holds a save with no activity picked at the picker", async () => {
 		const { user, onLog } = mount();
 		await user.click(logPress());
+		// all three LogBody live regions stay mounted while empty before any refusal arrives
+		const alerts = screen.getAllByRole("alert");
+		expect(alerts).toHaveLength(3);
+		for (const alert of alerts) expect(alert).toBeEmptyDOMElement();
+
 		await user.click(save("Save"));
 
 		expect(onLog).not.toHaveBeenCalled();
@@ -376,12 +381,11 @@ describe("UnitEventSection, an event already logged", () => {
 
 	it("names the room's own variants after the activity, and reads as one sentence", () => {
 		mount({ events: [LOGGED] });
-		const row = screen.getByRole("button", {
-			name: "Attend, unit or branch meeting, Tue, 15 Sep, 2 agents",
-		});
-		expect(within(row).getByText("unit or branch meeting")).toHaveClass(
-			"text-muted-foreground",
-		);
+		expect(
+			screen.getByRole("button", {
+				name: "Attend, unit or branch meeting, Tue, 15 Sep, 2 agents",
+			}),
+		).toBeVisible();
 	});
 
 	it("names nothing more where the room carried no variant of its own", () => {

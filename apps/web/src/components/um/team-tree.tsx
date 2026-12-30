@@ -104,7 +104,7 @@ function Branch({
 	const below = countBelow(member);
 	const name = (
 		<span className="flex flex-col items-center gap-0.5">
-			<span className="text-note font-semibold text-balance group-hover:underline">
+			<span className="text-note font-semibold text-balance group-hover:text-(--slate-600)">
 				{member.name}
 			</span>
 			{below === 0 ? null : (

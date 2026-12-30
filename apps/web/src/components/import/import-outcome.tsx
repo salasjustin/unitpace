@@ -1,4 +1,4 @@
-import { TriangleAlertIcon } from "lucide-react";
+import { ArrowRightIcon, TriangleAlertIcon } from "lucide-react";
 import type {
 	AgentListImportResult,
 	NapImportResult,
@@ -105,7 +105,7 @@ const cell = cn("px-5 py-3 text-ui font-regular");
 const codeCell = cn(cell, "font-mono");
 // a figure column carries no weight of its own: `font-regular` is not a weight tailwind-merge knows,
 // so two of them on one cell would both survive and the stylesheet's order would decide it
-const figureCell = cn("px-5 py-3 text-ui text-right");
+const figureCell = cn("px-5 py-3 text-right text-ui tabular-nums");
 const card = cn(
 	"flex flex-col gap-4 rounded-md bg-card p-5 shadow-(--ring-default)",
 );
@@ -243,9 +243,10 @@ function NapApplied({
 	return (
 		<section className={card}>
 			<Heading detail={coverageLabel(result.coverage)} title="NAP imported" />
-			<p className="text-note text-muted-foreground">
-				{policyCount(added.length)} added · {updated.length} changed ·{" "}
-				{removed.length} removed
+			<p className="flex flex-wrap gap-x-3 text-note text-muted-foreground tabular-nums">
+				<span>{policyCount(added.length)} added</span>{" "}
+				<span>{updated.length} changed</span>{" "}
+				<span>{removed.length} removed</span>
 			</p>
 			<PolicyGroups
 				groups={[
@@ -602,11 +603,14 @@ function AgentListApplied({
 function DateMove({ move }: { move: SeatDatesChanged["terminationDate"] }) {
 	if (!move) return <span className="text-muted-foreground">unchanged</span>;
 	return (
-		<>
-			<span className="text-muted-foreground">{dateText(move.from)}</span>
-			{" → "}
-			{dateText(move.to)}
-		</>
+		<span className="inline-flex items-center gap-1.5">
+			<span className="text-muted-foreground">{dateText(move.from)}</span>{" "}
+			<ArrowRightIcon
+				aria-hidden="true"
+				className="size-3.5 shrink-0 text-muted-foreground"
+			/>
+			<span className="sr-only">to</span> <span>{dateText(move.to)}</span>
+		</span>
 	);
 }
 

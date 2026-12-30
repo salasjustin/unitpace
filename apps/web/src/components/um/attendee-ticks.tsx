@@ -123,7 +123,7 @@ export function AttendeeTicks({
 				</span>
 			</div>
 			{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
-			<div className="empty:hidden" role="alert">
+			<div className="empty:sr-only" role="alert">
 				{heldId === undefined ? null : (
 					<FieldMessage id={heldId}>{NOBODY_TICKED}</FieldMessage>
 				)}

@@ -84,7 +84,7 @@ export function promotionGates({
 			note:
 				persistency.month === null
 					? FROM_PRU
-					: `${FROM_PRU} · ${monthYearLabel(persistency.month)}`,
+					: `${FROM_PRU}, ${monthYearLabel(persistency.month)}`,
 			unread: persistency.rate === null,
 		},
 	];

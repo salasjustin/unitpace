@@ -312,12 +312,11 @@ describe("ClientDetail", () => {
 
 		const line = screen.getByText("Presented").parentElement as HTMLElement;
 		const correcting = within(line).getByRole("button", {
-			name: /^Correct Presented/,
+			name: "Correct Presented, Thu, 9 Apr",
 		});
 		within(correcting).getByText("Thu, 9 Apr");
 		screen.getByText("with Katrina Uy");
 		expect(within(line).queryByText("with Katrina Uy")).toBeNull();
-		expect(line.textContent).not.toMatch(/·/);
 	});
 
 	it("keeps the day on the step's line when the month has closed on it", () => {

@@ -30,7 +30,7 @@ const SAVE_FAILED = "The photo didn't save. Try again.";
 
 // an outline, not the focus shadow: the crop area's own box-shadow is the dimmed surround
 const cropAreaFocus = cn(
-	"outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--focus-ring)",
+	"outline-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-(--focus-ring)",
 );
 
 const MIN_ZOOM = 1;

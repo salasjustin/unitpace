@@ -234,9 +234,12 @@ export function ProductionByAgent({
 									total={total}
 								/>
 							))}
-							<li className="flex gap-2 bg-(--surface-muted) px-4 py-3 text-ui font-semibold tabular-nums">
-								<span className="mr-auto">Unit total</span>
-								{wholePesoLabel(total.api)} · {casesLabel(total.cases)}
+							<li className="flex items-baseline gap-2.5 bg-(--surface-muted) px-4 py-3 text-ui font-semibold tabular-nums">
+								<span className="mr-auto">Unit total</span>{" "}
+								<span>{wholePesoLabel(total.api)}</span>{" "}
+								<span className="text-caption font-regular text-muted-foreground">
+									{casesLabel(total.cases)}
+								</span>
 							</li>
 						</ul>
 					</div>
@@ -275,7 +278,7 @@ function SortHead({
 			className={cn(
 				headCell,
 				align === "right" && "text-right",
-				sorted && "font-semibold text-foreground",
+				sorted && "text-foreground",
 				className,
 			)}
 		>
@@ -388,8 +391,14 @@ function AgentItem({
 					<span className={terminatedChip}>Terminated</span>
 				) : null}
 				<ShareBar className="h-1" part={own.api} total={total.api} />
-				<span className={cn(shareLabel, "whitespace-nowrap")}>
-					{shareOf(own.api, total.api).label} · {casesLabel(own.cases)}
+				<span
+					className={cn(
+						shareLabel,
+						"inline-flex items-baseline gap-2 whitespace-nowrap",
+					)}
+				>
+					<span>{shareOf(own.api, total.api).label}</span>{" "}
+					<span>{casesLabel(own.cases)}</span>
 				</span>
 			</span>
 		</li>

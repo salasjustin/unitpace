@@ -252,12 +252,25 @@ describe("PlansTable", () => {
 		expect(onOpeningHandled).not.toHaveBeenCalled();
 	});
 
-	it("says where plans come from while the catalogue is empty", () => {
-		mount([]);
+	it("says where plans come from while the catalogue is empty and lets the um add one", async () => {
+		const user = userEvent.setup();
+		const { onAddPlan } = mount([]);
 		expect(screen.getByText("No plans yet")).toBeVisible();
 		expect(screen.getByText(/add one by hand/)).toBeVisible();
 		expect(screen.queryByRole("table")).not.toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "Add a plan" })).toBeVisible();
+
+		await user.click(screen.getByRole("button", { name: "Add a plan" }));
+		await user.type(await screen.findByLabelText("Plan name"), "PRUTerm 20");
+		await user.type(screen.getByLabelText("Product code"), "T20");
+		await user.click(screen.getByRole("button", { name: "Add plan" }));
+
+		expect(onAddPlan).toHaveBeenCalledExactlyOnceWith({
+			fullName: "PRUTerm 20",
+			shortName: null,
+			napCode: "T20",
+			type: null,
+			currency: null,
+		});
 	});
 });
 

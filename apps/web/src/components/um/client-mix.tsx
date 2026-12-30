@@ -32,7 +32,7 @@ export interface ClientMixCardsProps {
 export function ClientMixCards({ clients, className }: ClientMixCardsProps) {
 	// a step under the gap between the page's own sections, so the pair reads as one
 	return (
-		<div className={cn("grid gap-4 lg:grid-cols-2", className)}>
+		<div className={cn("grid items-start gap-4 lg:grid-cols-2", className)}>
 			<WarmthCard noWarmth={clients.noWarmth} warmth={clients.warmth} />
 			<OccupationCard occupations={clients.occupations} />
 		</div>
@@ -108,7 +108,12 @@ function WarmthReading({ row }: { row: WarmthRow }) {
 		<div className="flex flex-col gap-1.5">
 			<p className="flex items-baseline justify-between gap-2 text-ui">
 				<span>{WARMTH_LABEL[row.warmth]}</span>
-				<span className={cn((reading === null || reading.faint) && faint)}>
+				<span
+					className={cn(
+						"tabular-nums",
+						(reading === null || reading.faint) && faint,
+					)}
+				>
 					{reading === null ? <NoReading /> : reading.label}
 				</span>
 			</p>
@@ -126,7 +131,7 @@ function WarmthReading({ row }: { row: WarmthRow }) {
 // the caption role sits on the TableHeader row: TableHead re-merges with the plain cn,
 // which reads an unregistered role as a colour and drops it against text-muted-foreground
 const headCell = cn("px-5 text-muted-foreground");
-const numberCell = cn("px-5 py-3 text-right text-ui font-regular");
+const numberCell = cn("px-5 py-3 text-right text-ui font-regular tabular-nums");
 // the word wraps rather than widening the row: a long occupation is the one thing here that could
 // push a phone into a sideways scroll
 const wordCell = cn("px-5 py-3 whitespace-normal");

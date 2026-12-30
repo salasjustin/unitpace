@@ -1,5 +1,11 @@
 import { PencilIcon, Trash2Icon } from "lucide-react";
-import { type ReactElement, type ReactNode, useId, useState } from "react";
+import {
+	Fragment,
+	type ReactElement,
+	type ReactNode,
+	useId,
+	useState,
+} from "react";
 import type { Occupation } from "@/activity/catalogue.server";
 import type { RowClientCount } from "@/challenge/challenge-clients.server";
 import type {
@@ -330,18 +336,27 @@ function ByActivity({
 							return (
 								<TableRow className={activityRow} key={row.id}>
 									<TableCell className={cn(bodyCell, "whitespace-normal")}>
-										{name}
-										{details.length === 0 ? null : (
-											<span className="text-muted-foreground">
-												, {details.join(" · ")}
-											</span>
-										)}
+										<span className="inline-flex flex-wrap items-baseline gap-x-2">
+											<span>{name}</span>
+											{details.map((detail) => (
+												<Fragment key={detail}>
+													<span className="sr-only">,</span>{" "}
+													<span className="text-muted-foreground">
+														{detail}
+													</span>
+												</Fragment>
+											))}
+										</span>
 										{matched ? <ClientMatches count={matched} /> : null}
 									</TableCell>
-									<TableCell className={cn(bodyCell, "text-right")}>
+									<TableCell
+										className={cn(bodyCell, "text-right tabular-nums")}
+									>
 										{formatPoints(take?.count ?? 0)}
 									</TableCell>
-									<TableCell className={cn(bodyCell, "text-right")}>
+									<TableCell
+										className={cn(bodyCell, "text-right tabular-nums")}
+									>
 										{formatPoints(take?.points ?? 0)}
 									</TableCell>
 								</TableRow>

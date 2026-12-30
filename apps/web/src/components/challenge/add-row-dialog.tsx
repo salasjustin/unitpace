@@ -516,7 +516,7 @@ export function AddRowDialog({
 							<span className="sr-only" id={baseHeadId}>
 								What the row pays for
 							</span>
-							<div className="empty:hidden" role="alert">
+							<div role="alert">
 								{missingBase ? (
 									<div className="px-2.5 pt-3">
 										<FieldMessage id={missingId}>{NO_BASE}</FieldMessage>
@@ -728,7 +728,7 @@ export function AddRowDialog({
 					</div>
 
 					<DialogFooter className="flex-none flex-row flex-wrap items-center justify-end gap-2 px-6 pt-4.5 pb-6 shadow-[inset_0_1px_0_0_var(--border-default)] sm:justify-end">
-						<div className="mr-auto empty:hidden" role="alert">
+						<div className="mr-auto empty:sr-only" role="alert">
 							{unplaced ? (
 								<FieldMessage id={rootId}>{unplaced}</FieldMessage>
 							) : errors.root?.message ? (

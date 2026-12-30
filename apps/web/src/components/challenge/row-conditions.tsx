@@ -135,7 +135,7 @@ export function RowConditions({
 						);
 					})}
 					{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
-					<div className="empty:hidden" role="alert">
+					<div className="empty:sr-only" role="alert">
 						{detailsRefusal ? (
 							<FieldMessage id={id("details-refusal")}>
 								{detailsRefusal}

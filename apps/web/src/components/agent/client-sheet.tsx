@@ -16,8 +16,8 @@ import {
 } from "./client-form-fields";
 
 /**
- * a press drawn as the line it acts on, the way the board draws both of them: 44px of target under
- * prose-sized text, and a resting affordance of its own, since touch has no hover to offer
+ * a press drawn as the line it acts on: 44px of target under prose-sized text; callers pair it
+ * with an icon or verb label so touch users see it is interactive without hover
  */
 export const textPress = cn(
 	"-mx-1.5 flex min-h-11 items-center self-start rounded-md px-1.5 text-left outline-none",
@@ -72,7 +72,7 @@ export function RefusalSlot({
 	id: string;
 }) {
 	return (
-		<div className="empty:hidden" role="alert">
+		<div className="empty:sr-only" role="alert">
 			{refusal?.at === at ? (
 				<FieldMessage id={id}>{refusal.message}</FieldMessage>
 			) : null}

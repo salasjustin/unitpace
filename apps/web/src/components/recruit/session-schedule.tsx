@@ -249,16 +249,17 @@ function SessionRow({
 		<li className="flex flex-wrap items-start gap-x-3 gap-y-2.5 px-4 py-3.5 not-last:shadow-(--divider-bottom)">
 			<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 				<h3 className="text-ui font-semibold">{session.item.name}</h3>
-				<p className="text-note text-(--text-subtle)">
-					<time dateTime={session.heldOn}>{day}</time>
-					{session.startsAt === null ? null : (
-						<>, {clockLabel(session.startsAt)}</>
-					)}
+				<p className="flex flex-wrap items-baseline gap-x-2.5 text-note text-(--text-subtle)">
+					<span>
+						<time dateTime={session.heldOn}>{day}</time>
+						{session.startsAt === null ? null : (
+							<>, {clockLabel(session.startsAt)}</>
+						)}
+					</span>
 					{session.place === null ? null : (
 						<>
-							<span aria-hidden="true"> · </span>
-							<span className="sr-only">, </span>
-							{session.place}
+							<span className="sr-only">,</span>{" "}
+							<span className="text-muted-foreground">{session.place}</span>
 						</>
 					)}
 				</p>

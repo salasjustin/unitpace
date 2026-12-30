@@ -389,7 +389,7 @@ describe("ChallengePage, a row on client history", () => {
 				.map((item) => item.textContent),
 		).toEqual(["Doctor 45", "No occupation 2"]);
 		expect(row).toHaveTextContent(
-			"Doctor · presented, never closed · quiet 60+ days",
+			"Submitted, Doctor, presented, never closed, quiet 60+ days",
 		);
 	});
 

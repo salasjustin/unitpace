@@ -65,9 +65,10 @@ it("splits nothing on a day that counted nothing", () => {
 it("offers the plain approach and the three purposes, in the board's order", () => {
 	mount();
 
-	expect(
-		screen.getAllByRole("button").map((button) => button.textContent),
-	).toEqual(["Approach", "+Sell", "+Hire", "+Invite", "Undo"]);
+	const order = ["Approach", "Sell", "Hire", "Invite", "Undo"];
+	expect(screen.getAllByRole("button")).toEqual(
+		order.map((name) => screen.getByRole("button", { name })),
+	);
 });
 
 describe("one tap", () => {

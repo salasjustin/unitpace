@@ -56,7 +56,12 @@ export function SalesActivityScreen({
 				</div>
 			)}
 			<FunnelSection
-				caption={`${spanLabel(sales.activity.span)} · ${agentName ?? "all agents"}`}
+				caption={
+					<span className="inline-flex flex-wrap items-baseline justify-end gap-x-2.5">
+						<span>{spanLabel(sales.activity.span)}</span>{" "}
+						<span>{agentName ?? "all agents"}</span>
+					</span>
+				}
 				hideTitle
 				title="Sales funnel"
 			>

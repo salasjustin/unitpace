@@ -618,7 +618,7 @@ function MembersDialog({
 					ownVariants={[]}
 					ticked={ticked}
 				/>
-				<div className="empty:hidden" role="alert">
+				<div className="empty:sr-only" role="alert">
 					{refusal ? <FieldMessage id={errorId}>{refusal}</FieldMessage> : null}
 				</div>
 				<DialogFooter className="flex-row justify-end">
@@ -799,7 +799,7 @@ function RowsCard({
 				</Button>
 			</div>
 			{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
-			<div className="empty:hidden" id={statusId} role="status">
+			<div className="empty:sr-only" id={statusId} role="status">
 				{refusal ? (
 					<FieldMessage id={`${statusId}-message`}>{refusal}</FieldMessage>
 				) : null}
@@ -1297,7 +1297,11 @@ function RowEditor({
 					onPress={() => setRemoving(true)}
 				/>
 				{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
-				<div className="col-span-full empty:hidden" id={statusId} role="status">
+				<div
+					className="col-span-full empty:sr-only"
+					id={statusId}
+					role="status"
+				>
 					{problem ? (
 						<FieldMessage id={`${statusId}-message`}>{problem}</FieldMessage>
 					) : isSubmitting ? (
@@ -1318,7 +1322,7 @@ function RowEditor({
 					description={null}
 					onAct={async () => refusalLine(await onRemove(row.id))}
 					onOpenChange={setRemoving}
-					title={`Remove ${details.length === 0 ? name : `${name}, ${details.join(" · ")}`}?`}
+					title={`Remove ${details.length === 0 ? name : `${name}, ${details.join(", ")}`}?`}
 				/>
 			) : null}
 			{detailing ? (

@@ -1,4 +1,5 @@
-import { type ReactNode, useState } from "react";
+import { PencilIcon } from "lucide-react";
+import { Fragment, type ReactNode, useState } from "react";
 import type { RecentSalesPage } from "@/carrier/issued-sales.server";
 import type {
 	ActiveAgents,
@@ -62,7 +63,9 @@ const figureLabel = cn("text-caption text-muted-foreground");
 const panelFigure = cn(
 	"flex flex-col gap-0.5 px-4 py-3.5 max-lg:rounded-md max-lg:bg-card max-lg:shadow-(--ring-default) lg:gap-1 lg:p-0",
 );
-const panelValue = cn("font-display text-h3 font-bold lg:text-h2 lg:font-bold");
+const panelValue = cn(
+	"font-display text-h3 font-bold tabular-nums lg:text-h2 lg:font-bold",
+);
 
 /** the unit's own production over the period the toggle picked (spec/product.md §5, Production) */
 export function ProductionScreen({
@@ -118,7 +121,7 @@ export function ProductionScreen({
 				</div>
 				<section
 					aria-label={custom ? "Issued sales total" : "Against target"}
-					className="grid gap-3 lg:grid-cols-4 lg:gap-0 lg:rounded-md lg:bg-card lg:frame"
+					className="grid gap-3 lg:grid-cols-4 lg:gap-0 lg:overflow-clip lg:rounded-md lg:bg-card lg:frame"
 				>
 					<div className="flex flex-col gap-3.5 p-5 max-lg:rounded-md max-lg:bg-card max-lg:shadow-(--ring-default) lg:col-span-3 lg:gap-4.5 lg:px-8 lg:py-7">
 						<div className="flex items-baseline gap-3">
@@ -134,9 +137,13 @@ export function ProductionScreen({
 								trigger={
 									// the padding lifts the hit area to the 24px floor; the margin hands the row its line back
 									<button
-										className="-my-1 whitespace-nowrap py-1 text-caption font-regular underline underline-offset-2"
+										className="-my-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm py-1 text-caption font-medium text-foreground outline-none hover:text-(--slate-600) focus-visible:shadow-(--ring-focus)"
 										type="button"
 									>
+										<PencilIcon
+											aria-hidden="true"
+											className="size-3 shrink-0 text-muted-foreground"
+										/>
 										Edit targets
 									</button>
 								}
@@ -174,7 +181,7 @@ export function ProductionScreen({
 
 					{/* the figures the toggle doesn't move: a twelve-month count and the month persistency was
 					    entered for, like the january-to-december chart below (decisions.md, Period rule) */}
-					<div className="grid grid-cols-2 gap-3 lg:flex lg:flex-col lg:gap-5.5 lg:rounded-r-md lg:border-border lg:border-l lg:bg-(--surface-muted) lg:p-7">
+					<div className="grid grid-cols-2 gap-3 lg:flex lg:flex-col lg:gap-5.5 lg:border-border lg:border-l lg:bg-(--surface-muted) lg:p-7">
 						<PersistencyFigure persistency={persistency} />
 						<div
 							className={cn(
@@ -234,7 +241,9 @@ function PersistencyFigure({
 				<span className={cn(panelValue, faint)}>
 					<NoReading />
 				</span>
-				<span className={figureNote}>Not entered · {source}</span>
+				<span className={cn(figureNote, "flex flex-wrap gap-x-2")}>
+					<span>Not entered</span> <span>{source}</span>
+				</span>
 			</div>
 		);
 	}
@@ -249,7 +258,14 @@ function PersistencyFigure({
 				Persistency, {monthLabel(persistency.month)}
 			</span>
 			<span className={panelValue}>{printedPercent(persistency.rate)}%</span>
-			<span className={figureNote}>{notes.join(" · ")}</span>
+			<span className={cn(figureNote, "flex flex-wrap gap-x-2")}>
+				{notes.map((note, index) => (
+					<Fragment key={note}>
+						{index > 0 ? " " : null}
+						<span>{note}</span>
+					</Fragment>
+				))}
+			</span>
 		</div>
 	);
 }

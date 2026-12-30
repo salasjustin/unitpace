@@ -176,7 +176,7 @@ function ChoiceRow<V extends string | number>({
 				))}
 			</ToggleGroup.Root>
 			{/* mounted and never hidden: a region that appears holding its text is read by nobody */}
-			<div className="empty:hidden" role="alert">
+			<div className="empty:sr-only" role="alert">
 				{error ? <FieldMessage id={`${id}-error`}>{error}</FieldMessage> : null}
 			</div>
 		</div>
@@ -276,7 +276,7 @@ export function ClientHistoryFields({
 				onChange={(idleDays) => onChange({ ...client, idleDays })}
 				value={client.idleDays}
 			/>
-			<div className="empty:hidden" role="alert">
+			<div className="empty:sr-only" role="alert">
 				{refusal ? (
 					<FieldMessage id={id("refusal")}>{refusal}</FieldMessage>
 				) : null}

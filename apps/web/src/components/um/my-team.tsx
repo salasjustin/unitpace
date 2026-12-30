@@ -32,7 +32,7 @@ export function MyTeamView({
 				    nav parks on Profile, and the agent nav has no My team item at all */}
 				<h1 className="font-display text-h2">My team</h1>
 				<p className="flex flex-wrap items-center gap-2.5 text-subtle text-muted-foreground">
-					<span>{peopleUnderYou(downline)} ·</span>
+					<span>{peopleUnderYou(downline)}</span>{" "}
 					<span className="flex items-center gap-1.5 text-caption">
 						<EyeIcon aria-hidden="true" className="size-3.5" />
 						View only

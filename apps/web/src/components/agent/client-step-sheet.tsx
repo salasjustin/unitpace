@@ -1,3 +1,4 @@
+import { PencilIcon } from "lucide-react";
 import { type FormEvent, type ReactNode, useId, useRef, useState } from "react";
 import type { ClientStep } from "@/activity/funnels";
 import type { ClientPage, ClientPageMove } from "@/clients/clients.server";
@@ -51,7 +52,7 @@ const STEP_PRESS = cn(
 
 // the press sits on its step's title line: the negative block margin keeps the 44px target from
 // growing that line past the title's own height, and it joins the line's baseline
-const CORRECTION_PRESS = cn(textPress, "-my-3 self-baseline");
+const CORRECTION_PRESS = cn(textPress, "group -my-3 gap-1.5 self-baseline");
 
 export interface ClientStepSheetProps {
 	step: ClientStep;
@@ -103,10 +104,14 @@ export function ClientStepSheet({
 				) : (
 					<button className={CORRECTION_PRESS} type="button">
 						{/* the visible line is the date, so the name has to carry the act and contain it */}
-						<span className="sr-only">Correct {STEP_DONE[step]} — </span>
+						<span className="sr-only">Correct {STEP_DONE[step]},</span>{" "}
 						<MoveDate
-							className="underline underline-offset-2"
+							className="text-foreground group-hover:text-(--slate-600)"
 							date={move.date}
+						/>
+						<PencilIcon
+							aria-hidden="true"
+							className="size-3 shrink-0 text-muted-foreground"
 						/>
 					</button>
 				)}
@@ -172,7 +177,7 @@ export function MoveDate({
 	className,
 }: {
 	date: string;
-	/** the correction press carries its own resting affordance, which touch has no hover for */
+	/** tint override when rendered inside the correction press */
 	className?: string;
 }) {
 	return (
@@ -455,7 +460,7 @@ function CorrectBody({
 					type="button"
 					variant="destructive"
 				>
-					<span className="text-ui font-medium underline underline-offset-2">
+					<span className="text-ui font-medium">
 						{running === "remove"
 							? "Removing…"
 							: `Remove ${STEP_DONE[step].toLowerCase()}`}

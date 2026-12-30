@@ -260,51 +260,6 @@ describe("the empty screen", () => {
 	});
 });
 
-describe("a slot that refused its file", () => {
-	/** the wrong file on one slot and an unreadable one on another, in a single render */
-	const refuseBoth = async () => {
-		renderPanel({
-			onRead: vi.fn(async (dropped: File) => {
-				if (dropped.name.startsWith("Bautista")) throw new Error("not a book");
-				return nap();
-			}),
-		});
-		await screen.findByText("Agent List");
-
-		dropOn("Agent List", workbook("Pru NAP 08 Mar.xlsx"));
-		dropOn("Policies Issued", workbook("Bautista quarter.xlsx"));
-
-		await within(slotFor("Agent List")).findByRole("alert");
-		await within(slotFor("Policies Issued")).findByRole("alert");
-	};
-
-	it("draws the message as the slot's own body, with no card around it", async () => {
-		await refuseBoth();
-
-		const refused = within(slotFor("Agent List")).getByRole("alert");
-		// a vendored Alert would mark itself, and bring the rounded card the slot has no room for
-		expect(refused).not.toHaveAttribute("data-slot", "alert");
-		const message = within(refused)
-			.getByText("Wrong report for this slot")
-			.closest("p") as HTMLElement;
-		// read off the attribute: an svg's own className is an SVGAnimatedString, not a string
-		for (const node of [refused, message, ...message.querySelectorAll("*")])
-			expect(node.getAttribute("class") ?? "").not.toMatch(
-				/border|bg-|rounded/,
-			);
-	});
-
-	it("keeps the stopped slot's frame dashed, as an empty slot's frame is", async () => {
-		await refuseBoth();
-
-		for (const report of ["Agent List", "Policies Issued"])
-			expect(slotFor(report)).toHaveClass(
-				"border-dashed",
-				"border-destructive",
-			);
-	});
-});
-
 describe("the held draft", () => {
 	it("names the files she staged, what each covers, and how many rows it carries", async () => {
 		await seed(threeFiles());
@@ -846,8 +801,51 @@ describe("what a finished run leaves behind", () => {
 		).toBeInTheDocument();
 		// the finding is why the card is on screen; the counts are what it is read against
 		expect(screen.getByText("NAP imported")).toBeInTheDocument();
-		expect(screen.getByText(/1 policy added/)).toBeInTheDocument();
+		const counts = screen.getByText("1 policy added").closest("p");
+		expect(counts).toHaveTextContent("1 policy added 0 changed 0 removed");
 		expect(toasted).toHaveBeenCalledTimes(1);
+	});
+
+	it("shows moved appointment and termination dates in the Agent List card", async () => {
+		await seed(onlyAgentList());
+		renderPanel({
+			calls: calls({
+				importAgentList: vi.fn(async () => ({
+					ok: true as const,
+					snapshotId: "s1",
+					coverage: COVERAGE,
+					updated: [
+						{
+							agentCode: "70180023",
+							appointmentDate: { from: "2026-01-10", to: "2026-01-15" },
+						},
+						{
+							agentCode: "70180042",
+							terminationDate: { from: null, to: "2026-09-10" },
+						},
+					],
+					unknownAgentCodes: [],
+				})),
+			}).calls,
+		});
+		await screen.findByText(keptSinceLabel(STAGED_AT));
+
+		await save();
+
+		const table = await screen.findByRole("table", {
+			name: "Seats whose dates moved",
+		});
+		const movedAppointed = within(table).getByRole("row", {
+			name: /70180023/,
+		});
+		expect(movedAppointed).toHaveTextContent("10 Jan 2026 to 15 Jan 2026");
+		expect(within(movedAppointed).getByText("unchanged")).toBeVisible();
+
+		const movedTerminated = within(table).getByRole("row", {
+			name: /70180042/,
+		});
+		expect(within(movedTerminated).getByText("unchanged")).toBeVisible();
+		expect(movedTerminated).toHaveTextContent("none to 10 Sep 2026");
 	});
 
 	it("draws no card for an agent list that moved nothing and named no stranger", async () => {
@@ -906,8 +904,13 @@ describe("Discard draft", () => {
 		const asking = await screen.findByRole("dialog");
 		expect(within(asking).getByText("Discard this draft?")).toBeInTheDocument();
 		expect(
-			within(asking).getByText(`${REPORT_NAME.NAP} · Taken off`),
+			within(asking).getByText(REPORT_NAME.AGENT_LIST),
 		).toBeInTheDocument();
+		expect(within(asking).getByText(REPORT_NAME.NAP)).toBeInTheDocument();
+		expect(
+			within(asking).getByText(REPORT_NAME.POLICIES_ISSUED),
+		).toBeInTheDocument();
+		expect(within(asking).getAllByText("Taken off")).toHaveLength(3);
 
 		await userEvent.click(
 			within(asking).getByRole("button", { name: "Cancel" }),

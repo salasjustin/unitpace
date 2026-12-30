@@ -207,9 +207,8 @@ describe("AgentProduction", () => {
 					name: "Issued sales against your target",
 				}),
 			).toBeInTheDocument();
-			expect(
-				headline().getByText("₱9.63k to go · 12 days left"),
-			).toBeInTheDocument();
+			expect(headline().getByText("₱9.63k to go")).toBeInTheDocument();
+			expect(headline().getByText("12 days left")).toBeInTheDocument();
 			expect(headline().getByText("On pace: ₱60k")).toBeInTheDocument();
 		});
 
@@ -471,7 +470,7 @@ describe("AgentProduction", () => {
 			const first = screen.getByRole("row", { name: /Alex Sandoval/ });
 			// 100,000 of 550,000
 			expect(within(first).getByText("18%")).toBeInTheDocument();
-			expect(within(first).getByText("· 1 case")).toHaveClass("md:hidden");
+			expect(within(first).getByText("1 case")).toBeInTheDocument();
 		});
 
 		it.each([

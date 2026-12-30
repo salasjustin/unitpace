@@ -127,62 +127,76 @@ export function CatalogueComposer({
 		<div className={cn("flex flex-col gap-6", className)}>
 			<h1 className="font-display text-h3">Activities</h1>
 
-			{categories.length === 0 ? null : (
-				<div className="flex flex-wrap items-center gap-1.5">
-					<ToggleGroup.Root
-						aria-label="Category"
-						className="flex flex-wrap gap-1.5"
-						// radix clears a single group when its checked chip is pressed again; the pick stays put
-						onValueChange={(next) => {
-							if (next !== "") setPickedId(next === ALL ? null : next);
-						}}
-						type="single"
-						value={picked?.id ?? ALL}
+			{categories.length === 0 ? (
+				<div className="flex flex-col gap-3">
+					<Button
+						className="h-10 self-end border-input px-3.5"
+						onClick={() => setOpened({ kind: "add-activity" })}
+						type="button"
+						variant="outline"
 					>
-						<ToggleGroup.Item className={choicePill} value={ALL}>
-							All
-						</ToggleGroup.Item>
-						{categories.map((each) => (
-							<ToggleGroup.Item
-								className={choicePill}
-								key={each.id}
-								value={each.id}
-							>
-								{each.name}
-							</ToggleGroup.Item>
-						))}
-					</ToggleGroup.Root>
-					{/* beside the group, not in it: a radiogroup owns radios only */}
-					{categoriesLink?.({
-						className: editPill,
-						children: (
-							<>
-								<PencilIcon aria-hidden="true" className="size-4" />
-								<span className="sr-only">Edit categories</span>
-							</>
-						),
-					})}
-				</div>
-			)}
-
-			<div className="flex flex-col gap-3">
-				<Button
-					className="h-10 self-end border-input px-3.5"
-					onClick={() => setOpened({ kind: "add-activity" })}
-					type="button"
-					variant="outline"
-				>
-					<PlusIcon data-icon="inline-start" />
-					Add activity
-				</Button>
-				{categories.length === 0 ? (
+						<PlusIcon data-icon="inline-start" />
+						Add activity
+					</Button>
 					<p className="text-subtle text-muted-foreground">
 						No activities yet.
 					</p>
-				) : (
+				</div>
+			) : (
+				<div className="flex flex-col gap-4">
+					<div className="flex flex-wrap items-center gap-2">
+						<div className="flex flex-wrap items-center gap-1.5">
+							<ToggleGroup.Root
+								aria-label="Category"
+								className="flex flex-wrap gap-1.5"
+								// radix clears a single group when its checked chip is pressed again; the pick stays put
+								onValueChange={(next) => {
+									if (next !== "") setPickedId(next === ALL ? null : next);
+								}}
+								type="single"
+								value={picked?.id ?? ALL}
+							>
+								<ToggleGroup.Item className={choicePill} value={ALL}>
+									All
+								</ToggleGroup.Item>
+								{categories.map((each) => (
+									<ToggleGroup.Item
+										className={choicePill}
+										key={each.id}
+										value={each.id}
+									>
+										{each.name}
+									</ToggleGroup.Item>
+								))}
+							</ToggleGroup.Root>
+							{/* beside the group, not in it: a radiogroup owns radios only */}
+							{categoriesLink?.({
+								className: editPill,
+								children: (
+									<>
+										<PencilIcon aria-hidden="true" className="size-4" />
+										<span className="sr-only">Edit categories</span>
+									</>
+								),
+							})}
+						</div>
+						<Button
+							className="ml-auto h-10 border-input px-3.5"
+							onClick={() => setOpened({ kind: "add-activity" })}
+							type="button"
+							variant="outline"
+						>
+							<PlusIcon data-icon="inline-start" />
+							Add activity
+						</Button>
+					</div>
+
 					<section
 						aria-labelledby={listId}
-						className="overflow-hidden rounded-md bg-card frame"
+						className={cn(
+							activityGrid,
+							"overflow-hidden rounded-md bg-card frame",
+						)}
 					>
 						<h2 className="sr-only" id={listId}>
 							{picked ? `${picked.name} activities` : "All activities"}
@@ -191,8 +205,8 @@ export function CatalogueComposer({
 						<div
 							aria-hidden="true"
 							className={cn(
-								activityGrid,
-								"hidden bg-(--surface-muted) py-2 text-caption text-muted-foreground shadow-(--divider-bottom) md:grid",
+								activitySubgrid,
+								"hidden bg-(--surface-muted) px-5 py-2 text-caption text-muted-foreground shadow-(--divider-bottom) md:grid",
 							)}
 						>
 							<span>Activity</span>
@@ -201,13 +215,13 @@ export function CatalogueComposer({
 							<span />
 						</div>
 						{listed.length === 0 ? (
-							<p className="px-5 py-4 text-subtle text-muted-foreground">
+							<p className="col-span-full px-5 py-4 text-subtle text-muted-foreground">
 								{picked
 									? `No activities in ${picked.name} yet.`
 									: "No activities yet."}
 							</p>
 						) : (
-							<ul>
+							<ul className="md:col-span-full md:grid md:grid-cols-subgrid">
 								{listed.map(({ activity, categoryName }) => (
 									<ActivityRow
 										activity={activity}
@@ -227,8 +241,8 @@ export function CatalogueComposer({
 							</ul>
 						)}
 					</section>
-				)}
-			</div>
+				</div>
+			)}
 
 			{below}
 
@@ -310,8 +324,8 @@ function ActivityRow({
 	return (
 		<li
 			className={cn(
-				activityGrid,
-				"min-h-16 items-start py-3.5 not-last:shadow-(--divider-bottom)",
+				activitySubgrid,
+				"grid min-h-16 grid-cols-[minmax(0,1fr)] items-start gap-y-2 px-5 py-3.5 not-last:shadow-(--divider-bottom)",
 			)}
 		>
 			<span className="flex min-w-0 flex-col gap-0.5">
@@ -372,12 +386,13 @@ function ActivityRow({
 	);
 }
 
-// four columns from 768 up; on a phone the name, its category, the variants and the presses take a
-// line each. through cn so the conformance gate sees these class names; a bare string const is
-// invisible to it
+// one track list on the section, which the head and every row take as a subgrid so the trailing
+// auto track sizes once to the Edit pill and columns never drift. through cn so the conformance
+// gate sees these class names; a bare string const is invisible to it
 const activityGrid = cn(
-	"grid grid-cols-[minmax(0,1fr)] gap-x-4 gap-y-2 px-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)_auto]",
+	"md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)_auto] md:gap-x-4",
 );
+const activitySubgrid = cn("md:col-span-full md:grid-cols-subgrid");
 
 const pillBox = cn("rounded-pill px-2 py-0.5 text-caption");
 

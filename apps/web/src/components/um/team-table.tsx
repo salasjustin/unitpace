@@ -133,10 +133,10 @@ export function TeamTable({
 						aria-hidden="true"
 						className="pointer-events-none absolute left-3 size-4 text-muted-foreground"
 					/>
-					{/* the role as !important: the vendored input's own text-base md:text-sm sort after it in the sheet and would win */}
+					{/* md: keeps phones at 16px against iOS focus zoom; ! beats the vendored input's md:text-sm */}
 					<Input
 						aria-label="Search the team"
-						className="h-9 px-9 text-subtle!"
+						className="h-9 pl-9 pr-10 md:text-subtle!"
 						onChange={(event) => setQuery(event.target.value)}
 						placeholder="Name or agent code"
 						ref={searchBox}
@@ -145,7 +145,7 @@ export function TeamTable({
 					{searching ? (
 						<button
 							aria-label="Clear search"
-							className="absolute right-1.5 grid size-6 place-items-center rounded-sm"
+							className="absolute right-1.5 grid size-6 place-items-center rounded-sm outline-none after:absolute after:-inset-2.5 focus-visible:shadow-(--ring-focus)"
 							onClick={() => setQuery("")}
 							type="button"
 						>

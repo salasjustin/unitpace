@@ -51,7 +51,7 @@ const item = cn(
 	toggleVariants(),
 	segmentHeight,
 	"shrink-0 rounded-sm px-3 font-medium text-(--slate-600)",
-	"data-[state=checked]:bg-card data-[state=checked]:font-semibold data-[state=checked]:text-foreground data-[state=checked]:shadow-(--ring-default)",
+	"data-[state=checked]:bg-card data-[state=checked]:text-foreground data-[state=checked]:shadow-(--ring-default)",
 );
 
 /** the one-of switch the screens share: the segments, Day · Week, Table · Tree */

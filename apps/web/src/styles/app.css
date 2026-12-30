@@ -268,7 +268,7 @@
 		@apply border-border outline-ring/50;
 	}
 	body {
-		@apply bg-background font-sans text-foreground;
+		@apply bg-background font-sans text-foreground antialiased;
 	}
 	button:not(:disabled),
 	[role="button"]:not(:disabled) {
@@ -281,9 +281,12 @@
 	a {
 		color: var(--text-primary);
 		text-decoration: underline;
-		text-underline-offset: 2px;
+		text-underline-position: from-font;
+		text-decoration-thickness: from-font;
 	}
-	a:hover {
-		color: var(--slate-600);
+	@media (hover: hover) {
+		a:hover {
+			color: var(--slate-600);
+		}
 	}
 }

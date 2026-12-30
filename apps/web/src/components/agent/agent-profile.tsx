@@ -154,7 +154,7 @@ function ProfileHeader({
 				<span>{roleWord[seat.role]}</span>
 				{seat.agentCode === null ? null : (
 					<>
-						<Dot />
+						{" "}
 						<span className="font-mono text-code text-(--slate-600)">
 							{seat.agentCode}
 						</span>
@@ -162,14 +162,6 @@ function ProfileHeader({
 				)}
 			</p>
 		</div>
-	);
-}
-
-function Dot() {
-	return (
-		<span aria-hidden="true" className="text-(--slate-300)">
-			&middot;
-		</span>
 	);
 }
 

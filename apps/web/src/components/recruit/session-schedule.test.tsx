@@ -176,9 +176,10 @@ describe("SessionSchedule", () => {
 			"datetime",
 			"2026-10-02",
 		);
-		expect(row("Exam sitting")).toHaveTextContent(
-			"Fri 2 Oct, 2:00 PM · , Makati",
-		);
+		expect(
+			within(row("Exam sitting")).getByText("Fri 2 Oct").parentElement,
+		).toHaveTextContent("Fri 2 Oct, 2:00 PM");
+		expect(within(row("Exam sitting")).getByText("Makati")).toBeVisible();
 		expect(
 			within(row("Exam sitting")).getByRole("link", {
 				name: "https://meet.example/exam (opens in a new tab)",

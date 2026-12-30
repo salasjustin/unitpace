@@ -791,6 +791,32 @@ describe("ChallengeComposer, groups", () => {
 		expect(props.onRemoveGroup).toHaveBeenCalledWith("g-att");
 	});
 
+	it("confirms row removal with comma-separated details and calls onRemoveRow", async () => {
+		const postRow: ChallengeRowDetail = {
+			...approachRow,
+			id: "row-post",
+			funnelStep: null,
+			activityTypeId: "post",
+			activityName: "Post",
+			variants: [
+				{ id: "post-where-fb-wall", name: "FB wall" },
+				{ id: "post-for-branding", name: "branding" },
+			],
+		};
+		const { user, props } = setup({
+			challenge: { ...kash, groups: [], rows: [postRow] },
+		});
+		const [removePress] = screen.getAllByRole("button", {
+			name: "Remove Post",
+		});
+		await user.click(removePress as HTMLElement);
+		const dialog = screen.getByRole("dialog", {
+			name: "Remove Post, FB wall, branding?",
+		});
+		await user.click(within(dialog).getByRole("button", { name: "Remove" }));
+		expect(props.onRemoveRow).toHaveBeenCalledWith("row-post");
+	});
+
 	it("draws a row's remove press in the danger colour, and a group's plain", () => {
 		setup({ challenge: kash });
 		const rowPresses = screen.getAllByRole("button", {

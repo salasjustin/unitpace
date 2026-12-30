@@ -1,4 +1,4 @@
-import { PlusIcon } from "lucide-react";
+import { PlusIcon, Undo2Icon } from "lucide-react";
 import { type ReactNode, useId, useRef, useState } from "react";
 import {
 	APPROACH_KINDS,
@@ -103,7 +103,9 @@ export function ApproachesCounter({
 							anyone you talked to
 						</span>
 					</span>
-					<span className="font-display text-h1 font-bold">{total}</span>
+					<span className="font-display text-h1 font-bold tabular-nums">
+						{total}
+					</span>
 				</div>
 				{/* every status region stays mounted while empty: one that arrives holding its text is read by nobody */}
 				<div aria-live="polite" role="status">
@@ -141,7 +143,7 @@ export function ApproachesCounter({
 						step={() => add(kind)}
 						variant="outline"
 					>
-						<span aria-hidden="true">+</span>
+						<PlusIcon aria-hidden="true" className="size-3.5" />
 						{TAG_PRESS[kind]}
 					</Press>
 				))}
@@ -152,15 +154,19 @@ export function ApproachesCounter({
 						{phrase}
 					</span>
 				)}
-				{/* 44px to the finger, the word alone to the eye: the padding is the hit area */}
+				{/* 44px to the finger, the icon and word to the eye: the padding is the hit area */}
 				<Press
-					className="-mr-2 ml-auto h-11 min-w-11 rounded-pill px-2 text-muted-foreground underline underline-offset-2"
+					className="-mr-2 ml-auto h-11 min-w-11 gap-1.5 rounded-pill px-2.5 text-foreground"
 					describedBy={describedBy}
 					disabled={locked || !undoable}
 					settle={settle}
 					step={undo}
 					variant="ghost"
 				>
+					<Undo2Icon
+						aria-hidden="true"
+						className="size-3.5 shrink-0 text-muted-foreground"
+					/>
 					<span className="text-note font-medium">Undo</span>
 				</Press>
 			</div>

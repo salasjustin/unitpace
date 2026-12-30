@@ -86,7 +86,7 @@ export function AgentProduction({
 				</div>
 				<section
 					aria-label={custom ? "Issued sales" : "Against target"}
-					className="grid gap-3 lg:grid-cols-4 lg:gap-0 lg:rounded-md lg:bg-card lg:frame"
+					className="grid gap-3 lg:grid-cols-4 lg:gap-0 lg:overflow-clip lg:rounded-md lg:bg-card lg:frame"
 				>
 					<Production
 						className={cn(
@@ -100,7 +100,7 @@ export function AgentProduction({
 					/>
 					{promotion === null ? null : (
 						<PromotionRail
-							className="p-4 max-lg:rounded-md max-lg:bg-card max-lg:shadow-(--ring-default) lg:rounded-r-md lg:border-border lg:border-l lg:bg-(--surface-muted) lg:px-5 lg:py-4.5"
+							className="p-4 max-lg:rounded-md max-lg:bg-card max-lg:shadow-(--ring-default) lg:border-border lg:border-l lg:bg-(--surface-muted) lg:px-5 lg:py-4.5"
 							leadsTeam={leadsTeam}
 							promotion={promotion}
 						/>

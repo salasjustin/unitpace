@@ -92,8 +92,9 @@ describe("SalesActivityScreen, the heading", () => {
 			"sr-only",
 		);
 		expect(
-			inCard("Sales funnel").getByText("3 Nov 2025 – 16 Sep · all agents"),
+			inCard("Sales funnel").getByText("3 Nov 2025 – 16 Sep"),
 		).toBeVisible();
+		expect(inCard("Sales funnel").getByText("all agents")).toBeVisible();
 	});
 });
 describe("SalesActivityScreen, the period", () => {
@@ -108,7 +109,8 @@ describe("SalesActivityScreen, the sales funnel", () => {
 		mount();
 		const funnel = inCard("Sales funnel");
 
-		expect(funnel.getByText("3 Nov 2025 – 16 Sep · all agents")).toBeVisible();
+		expect(funnel.getByText("3 Nov 2025 – 16 Sep")).toBeVisible();
+		expect(funnel.getByText("all agents")).toBeVisible();
 		for (const [label, count] of [
 			["Approached", "412"],
 			["Presented", "118"],
@@ -259,7 +261,8 @@ describe("SalesActivityScreen, a unit on its first day", () => {
 		for (const name of ["Sales funnel", "Cold or warm", "By occupation"]) {
 			expect(screen.getByRole("region", { name })).toBeVisible();
 		}
-		expect(screen.getByText("1 Sep · all agents")).toBeVisible();
+		expect(screen.getByText("1 Sep")).toBeVisible();
+		expect(screen.getByText("all agents")).toBeVisible();
 		expect(screen.getByText("No agents to show yet.")).toBeVisible();
 		expect(
 			inCard("Sales funnel").getAllByText("one bucket: selling or hiring"),
@@ -329,7 +332,8 @@ describe("SalesActivityScreen, the funnel caption", () => {
 	it("names the agent the page is narrowed to in place of all agents", () => {
 		mount({}, { agentName: "Mia Tan" });
 		expect(
-			inCard("Sales funnel").getByText("3 Nov 2025 – 16 Sep · Mia Tan"),
+			inCard("Sales funnel").getByText("3 Nov 2025 – 16 Sep"),
 		).toBeVisible();
+		expect(inCard("Sales funnel").getByText("Mia Tan")).toBeVisible();
 	});
 });

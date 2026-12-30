@@ -241,7 +241,7 @@ function NameButton({
 }) {
 	return (
 		<button
-			className="text-left hover:underline"
+			className="text-left hover:text-(--slate-600)"
 			onClick={() => onOpenAgent(member.agentCode)}
 			type="button"
 		>

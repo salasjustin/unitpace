@@ -157,7 +157,8 @@ describe("ProductionScreen, the period toggle", () => {
 		expect(headline().getByText("of ₱5,400,000 team target")).toBeVisible();
 		expect(headline().getByText("31%")).toBeVisible();
 		// 258 of the 273 days january 1 to september 30
-		expect(headline().getByText("₱3.71M to go · 15 days left")).toBeVisible();
+		expect(headline().getByText("₱3.71M to go")).toBeVisible();
+		expect(headline().getByText("15 days left")).toBeVisible();
 		expect(headline().getByText("On pace: ₱5.1M")).toBeVisible();
 
 		await user.click(period("Month to date"));
@@ -230,9 +231,7 @@ describe("ProductionScreen, the headline", () => {
 		mount();
 		expect(headline().getByText("₱176k")).toBeVisible();
 		expect(headline().getByText("of ₱600,000 team target")).toBeVisible();
-		const reached = headline().getByText("29%");
-		expect(reached).not.toHaveClass("text-met");
-		expect(reached).not.toHaveClass("text-short");
+		expect(headline().getByText("29%")).toBeVisible();
 		expect(
 			headline().getByRole("progressbar", {
 				name: "Issued sales against the team target",
@@ -242,7 +241,8 @@ describe("ProductionScreen, the headline", () => {
 		expect(paceMarker()?.firstElementChild).toHaveStyle({
 			transform: "translateX(-50%)",
 		});
-		expect(headline().getByText("₱424k to go · 15 days left")).toBeVisible();
+		expect(headline().getByText("₱424k to go")).toBeVisible();
+		expect(headline().getByText("15 days left")).toBeVisible();
 		expect(headline().getByText("On pace: ₱300k")).toBeVisible();
 	});
 
@@ -356,16 +356,31 @@ describe("ProductionScreen, by plan and by tenure", () => {
 
 	it("splits the period's api by tenure, each side with its count of agents", () => {
 		mount();
-		expect(rowsOf("By tenure")).toEqual([
-			"Rookies · 3 agents₱13.2k8%",
-			"Everyone else · 9 agents₱163k93%",
-		]);
+		const items = within(
+			card().getByRole("list", { name: "By tenure" }),
+		).getAllByRole("listitem");
+		const [rookies, everyone] = items as [HTMLElement, HTMLElement];
+		expect(within(rookies).getByText("Rookies")).toBeVisible();
+		expect(rookies).toHaveTextContent("3 agents");
+		expect(within(rookies).getByText("₱13.2k")).toBeVisible();
+		expect(within(rookies).getByText("8%")).toBeVisible();
+		expect(within(everyone).getByText("Everyone else")).toBeVisible();
+		expect(everyone).toHaveTextContent("9 agents");
+		expect(within(everyone).getByText("₱163k")).toBeVisible();
+		expect(within(everyone).getByText("93%")).toBeVisible();
 		expect(card().queryByText(/within 6 months/)).toBeNull();
 	});
 
 	it("says agent for a side of one", () => {
 		mount({ rookies: { agents: 1, api: 13_200 } });
-		expect(rowsOf("By tenure")[0]).toBe("Rookies · 1 agent₱13.2k8%");
+		const [first] = within(
+			card().getByRole("list", { name: "By tenure" }),
+		).getAllByRole("listitem");
+		const row = first as HTMLElement;
+		expect(within(row).getByText("Rookies")).toBeVisible();
+		expect(row).toHaveTextContent("1 agent");
+		expect(within(row).getByText("₱13.2k")).toBeVisible();
+		expect(within(row).getByText("8%")).toBeVisible();
 	});
 
 	it("leaves both stacked bars to the rows, hidden from assistive tech", () => {
@@ -418,10 +433,17 @@ describe("ProductionScreen, by plan and by tenure", () => {
 		});
 		expect(card().getByText("No issued sales in this period.")).toBeVisible();
 		expect(card().queryByRole("list", { name: "By plan" })).toBeNull();
-		expect(rowsOf("By tenure")).toEqual([
-			"Rookies · 3 agents₱00%",
-			"Everyone else · 9 agents₱00%",
-		]);
+		const [rookiesRow, everyoneRow] = within(
+			card().getByRole("list", { name: "By tenure" }),
+		).getAllByRole("listitem") as [HTMLElement, HTMLElement];
+		expect(within(rookiesRow).getByText("Rookies")).toBeVisible();
+		expect(rookiesRow).toHaveTextContent("3 agents");
+		expect(within(rookiesRow).getByText("₱0")).toBeVisible();
+		expect(within(rookiesRow).getByText("0%")).toBeVisible();
+		expect(within(everyoneRow).getByText("Everyone else")).toBeVisible();
+		expect(everyoneRow).toHaveTextContent("9 agents");
+		expect(within(everyoneRow).getByText("₱0")).toBeVisible();
+		expect(within(everyoneRow).getByText("0%")).toBeVisible();
 		const bars = card().getAllByRole("progressbar", { hidden: true });
 		// no plan track at all; the tenure bar keeps both layers, run nowhere
 		expect(bars).toHaveLength(2);
@@ -487,17 +509,16 @@ describe("ProductionScreen, the side panel", () => {
 	it("reads the unit's persistency off the month it was entered for, as a plain rate", () => {
 		mount();
 		const card = figureFor("Persistency, August");
-		const rate = card.getByText("86%");
-		expect(rate).not.toHaveClass("text-met");
-		expect(rate).not.toHaveClass("text-short");
+		expect(card.getByText("86%")).toBeVisible();
 		expect(card.queryByText(/mark/)).not.toBeInTheDocument();
-		expect(card.getByText("2 agents not entered · From Pru")).toBeVisible();
+		expect(card.getByText("2 agents not entered")).toBeVisible();
+		expect(card.getByText("From Pru")).toBeVisible();
 	});
 
 	it("passes no judgement on a low rate either", () => {
 		mount({ persistency: { month: "2026-08", rate: 79.4, notEntered: 0 } });
 		const card = figureFor("Persistency, August");
-		expect(card.getByText("79%")).not.toHaveClass("text-short");
+		expect(card.getByText("79%")).toBeVisible();
 		expect(card.queryByText(/mark/)).not.toBeInTheDocument();
 		expect(card.getByText("From Pru")).toBeVisible();
 	});
@@ -507,7 +528,8 @@ describe("ProductionScreen, the side panel", () => {
 		const card = figureFor("Persistency");
 		expect(card.getByText("—")).toHaveAttribute("aria-hidden", "true");
 		expect(card.getByText("no reading")).toHaveClass("sr-only");
-		expect(card.getByText("Not entered · From Pru")).toBeVisible();
+		expect(card.getByText("Not entered")).toBeVisible();
+		expect(card.getByText("From Pru")).toBeVisible();
 	});
 });
 

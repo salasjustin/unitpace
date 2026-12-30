@@ -99,7 +99,8 @@ describe("PromotionCards", () => {
 		// no rate at all is neither nought percent nor a rate of its own (spec/metrics.md §2)
 		expect(screen.queryByText(/^\d+%$/)).toBeNull();
 		expect(screen.getByText("From Pru")).toBeInTheDocument();
-		expect(screen.getByText("Last 12 months · 1 of 4 met")).toBeInTheDocument();
+		expect(screen.getByText("Last 12 months")).toBeInTheDocument();
+		expect(screen.getByText("1 of 4 met")).toBeInTheDocument();
 		expect(fillOf("Personal persistency")).toContain("translateX(-100%)");
 		expect(barOf("Personal persistency")).not.toHaveClass(
 			"[&>[data-slot=progress-indicator]]:bg-met",
@@ -121,17 +122,19 @@ describe("PromotionCards", () => {
 
 	it("names the month an entered rate was typed for", () => {
 		mount();
-		expect(screen.getByText("From Pru · August 2026")).toBeInTheDocument();
+		expect(screen.getByText("From Pru, August 2026")).toBeInTheDocument();
 	});
 
 	it("carries the read's own count of met gates", () => {
 		mount({ met: 4 });
-		expect(screen.getByText("Last 12 months · 4 of 4 met")).toBeInTheDocument();
+		expect(screen.getByText("Last 12 months")).toBeInTheDocument();
+		expect(screen.getByText("4 of 4 met")).toBeInTheDocument();
 	});
 
 	it("says so where the imports do not reach the whole window", () => {
 		mount({ coveredFrom: "2026-01" });
-		expect(screen.getByText("Since January · 2 of 4 met")).toBeInTheDocument();
+		expect(screen.getByText("Since January")).toBeInTheDocument();
+		expect(screen.getByText("2 of 4 met")).toBeInTheDocument();
 	});
 
 	it("leaves the line on whose decision it is to the screen", () => {

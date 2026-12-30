@@ -116,16 +116,18 @@ export function MixRow({
 				aria-hidden="true"
 				className={cn("size-2.5 shrink-0 rounded-xs", part.fill.swatch)}
 			/>
-			<span className="min-w-0 flex-1 truncate">
-				{part.label}
+			<span className="flex min-w-0 flex-1 items-baseline gap-2">
+				<span className="truncate">{part.label}</span>
 				{count === undefined ? null : (
-					<span className="font-regular text-muted-foreground">
+					<>
 						{" "}
-						· {count}
-						<span className="max-lg:sr-only">
-							{count === 1 ? " agent" : " agents"}
+						<span className="shrink-0 font-regular text-muted-foreground tabular-nums">
+							{count}
+							<span className="max-lg:sr-only">
+								{count === 1 ? " agent" : " agents"}
+							</span>
 						</span>
-					</span>
+					</>
 				)}
 			</span>
 			<span className="font-semibold tabular-nums">

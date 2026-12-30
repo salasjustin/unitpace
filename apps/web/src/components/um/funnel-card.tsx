@@ -82,7 +82,12 @@ function StepBox({
 			)}
 		>
 			<span className={cn("text-note font-medium", skin.label)}>{label}</span>
-			<span className={cn("font-display text-h2 font-bold", skin.value)}>
+			<span
+				className={cn(
+					"font-display text-h2 font-bold tabular-nums",
+					skin.value,
+				)}
+			>
 				{count}
 			</span>
 			<span className={cn("min-h-4 text-caption font-regular", skin.note)}>
@@ -96,8 +101,8 @@ export interface FunnelSectionProps {
 	title: string;
 	/** keeps the title as the section's accessible name but draws only the caption, for a page whose tab already names it */
 	hideTitle?: boolean;
-	/** the scope the counts cover: `1–16 Sep · all agents` */
-	caption: string;
+	/** the scope the counts cover: span and agent scope as separate elements */
+	caption: ReactNode;
 	/** the steps, and whatever is drawn above or under them */
 	children: ReactNode;
 	className?: string;
@@ -125,7 +130,7 @@ export function FunnelSection({
 				>
 					{title}
 				</h2>
-				<span className="whitespace-nowrap text-caption text-muted-foreground">
+				<span className="text-right text-caption text-muted-foreground">
 					{caption}
 				</span>
 			</div>
@@ -177,15 +182,13 @@ function HopNote({
 	skin: StepSkin;
 }) {
 	return (
-		<>
-			<span>{hop}</span>
+		<span className="inline-flex flex-wrap gap-x-2">
+			{hop === null ? null : <span>{hop}</span>}
+			{hop !== null && lowest ? " " : null}
 			{lowest ? (
-				<>
-					{hop === null ? null : " · "}
-					<span className={cn("font-semibold", skin.mark)}>lowest step</span>
-				</>
+				<span className={cn("font-semibold", skin.mark)}>lowest step</span>
 			) : null}
-		</>
+		</span>
 	);
 }
 
