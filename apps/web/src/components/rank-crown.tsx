@@ -28,15 +28,20 @@ export interface RankCrownProps {
 
 /** the top-three crown, drawn the same on agent Home and on the unit's boards */
 export function RankCrown({ place, label }: RankCrownProps) {
+	const crown = <CrownIcon aria-hidden="true" className="size-3.5 shrink-0" />;
 	return (
 		// the icon strokes in currentColor, so the metal on the span reaches the crown and the words alike
 		<span
 			className={cn(
-				"flex items-center gap-1 whitespace-nowrap text-caption font-semibold",
+				"flex items-start gap-1 text-caption font-semibold",
 				CROWN_METAL[place],
 			)}
 		>
-			<CrownIcon aria-hidden="true" className="size-3.5" />
+			{label === undefined ? (
+				crown
+			) : (
+				<span className="flex h-[1lh] shrink-0 items-center">{crown}</span>
+			)}
 			{label ?? <span className="sr-only">{PLACE_WORD[place]}</span>}
 		</span>
 	);
