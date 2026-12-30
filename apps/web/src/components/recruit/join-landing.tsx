@@ -47,7 +47,7 @@ type Arrival = "name" | "email" | "sent";
 const refusals = {
 	unknown_agent:
 		"This link no longer works. Ask whoever sent it for a new one.",
-	unavailable: "Too many tries. Wait a minute and try again.",
+	unavailable: "Sign-up didn't work. Wait a minute and try again.",
 	failed: "Sign-up didn't work. Try again.",
 } as const;
 type Refusal = keyof typeof refusals;

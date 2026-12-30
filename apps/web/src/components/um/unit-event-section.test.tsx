@@ -304,7 +304,6 @@ describe("UnitEventSection, a press the sheet turns down itself", () => {
 	it("holds a save with no activity picked at the picker", async () => {
 		const { user, onLog } = mount();
 		await user.click(logPress());
-		// all three LogBody live regions stay mounted while empty before any refusal arrives
 		const alerts = screen.getAllByRole("alert");
 		expect(alerts).toHaveLength(3);
 		for (const alert of alerts) expect(alert).toBeEmptyDOMElement();

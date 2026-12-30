@@ -178,7 +178,7 @@ it.each([
 	[
 		"a refused request",
 		answering({ ok: false, reason: "unavailable" }),
-		"Too many tries. Wait a minute and try again.",
+		"Sign-up didn't work. Wait a minute and try again.",
 	],
 	[
 		"a request that never arrived",
