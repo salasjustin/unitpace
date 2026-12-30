@@ -15,7 +15,7 @@
 		"typecheck": "vp run -r typecheck",
 		"lint": "vp lint",
 		"format": "vp fmt",
-		"check": "vp check && vp run -r typecheck && vp run -r test",
+		"check": "vp run web#cf-typegen && vp check && vp run -r typecheck && vp run -r test",
 		"sync-brand": "vp run web#sync-brand",
 		"cf-typegen": "vp run web#cf-typegen",
 		"first-um": "vp run web#first-um",

@@ -9,12 +9,10 @@
 // vite.config.ts calls mintClaimLink to print a link as the dev server comes up. run on its own:
 //   pnpm dev-sign-in [email]        (no email picks the um seat)
 
-import { execFileSync } from "node:child_process";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
+import { runLocalD1Query } from "./d1.mjs";
 
-// the wrangler.jsonc binding, which is what the other db scripts name
-const BINDING = "DB";
 // claim-token.ts keys the verification row on this prefix plus the token's sha-256
 const PREFIX = "seat-claim:";
 // claim-token.ts's own ttl, restated because this file never imports worker code
@@ -23,22 +21,7 @@ const TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const quote = (value) => `'${String(value).replaceAll("'", "''")}'`;
 
 function d1(sql) {
-	const out = execFileSync(
-		"npx",
-		[
-			"wrangler",
-			"d1",
-			"execute",
-			BINDING,
-			"--local",
-			"--json",
-			"--command",
-			sql,
-		],
-		{ encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-	);
-	// wrangler answers one result object per statement; these are all single statements
-	return JSON.parse(out)[0].results;
+	return runLocalD1Query(sql);
 }
 
 /** every seat in the local database, for naming what a missed email could have meant */

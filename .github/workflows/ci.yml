@@ -11,6 +11,8 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      CF_SEND_TELEMETRY: "false"
     steps:
       - uses: actions/checkout@v7
       - uses: voidzero-dev/setup-vp@v1.23.3
@@ -23,3 +25,4 @@ jobs:
       - run: vp run -r build
       # build regenerates the route tree; a diff means the committed one was stale
       - run: git diff --exit-code -- apps/web/src/routeTree.gen.ts
+      - run: pnpm --filter web exec cf deploy --prebuilt --dry-run

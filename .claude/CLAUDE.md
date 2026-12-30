@@ -6,7 +6,7 @@ Read [README.md](../README.md) for product overview and deployment, and [CONTRIB
 
 - **routes + server functions** — `@tanstack/react-start`, SPA mode (`apps/web/vite.config.ts`); React Email templates in `packages/emails` are prerendered at build time
 - **ui** — React 19; shadcn primitives over `radix-ui` and `cmdk` (`apps/web/components.json`)
-- **platform + data** — Cloudflare Workers, Wrangler, D1 (`apps/web/wrangler.jsonc`), and the `PHOTOS` R2 bucket
+- **platform + data** — Cloudflare Workers, `cf` (`apps/web/cloudflare.config.ts`), D1, and the `PHOTOS` R2 bucket
 - **not a product surface** — `apps/emails-preview` is a `next` + `react-email` harness for previewing templates; nothing ships from it
 - **project skills** — `.claude/skills/reset` (local D1 wipe and re-create), `.claude/skills/verify-unitpace` (the gate, local D1, the dev server and the screens to walk)
 
@@ -72,10 +72,9 @@ drop to 7.
     `.server.ts` function, so they are thin by necessity and go untested.
   - `*-inputs.ts` — the zod validators, as a sibling so a test can import one without dragging the
     endpoint in. A validator declared inline in a `.functions.ts` is unreachable from any test.
-- **Real D1, not a mock:** `src/testing/d1.ts`'s `startD1()` boots the `wrangler.jsonc` `DB` binding
-  as an in-memory workerd D1 via `getPlatformProxy`, then applies every file in `migrations/` in
-  order. Call `dispose` in teardown. vitest-pool-workers only peers on vitest 4, which is why the
-  proxy is reached from node instead.
+- **Real D1, not a mock:** `src/testing/d1.ts`'s `startD1()` boots an in-memory workerd D1 via
+  `Miniflare` for the `DB` binding, then applies every file in `migrations/` in order. Call
+  `dispose` in teardown. Tests reach D1 from node so plain unit tests do not boot workerd.
 - **`apps/web/vitest.config.ts` is deliberately separate from `vite.config.ts`** — the Cloudflare
   plugin in the latter would start workerd for unit tests.
 - **Environment is node by default; a test that renders or touches `document` opts in with `// @vitest-environment jsdom`** at the top of the file.
@@ -91,7 +90,7 @@ drop to 7.
   nothing in the summary counts a file that contributed no tests, so it reads as green. `grep` the
   route's imports for `.functions` and check each is mocked when a route gains a dependency.
 - **`pnpm check` typechecks a stale `routeTree.gen.ts`.** Only `pnpm build` regenerates it, so a slice that adds or renames a route passes the gate against the *old* tree and then fails — or silently misses an error — until the build has run. Run the build, then typecheck again. Related: a flat leaf route gains a `$param` sibling and must become `<name>.index.tsx`, or it turns into a layout wanting an `<Outlet />` (`_um/team.index.tsx` is the precedent); `to="/agent/clients"` keeps typechecking across that rename.
-- **The pre-commit hook typechecks only workspaces with staged TypeScript files** (`vite.config.ts` `staged`: `pnpm --filter <pkg> exec tsc --noEmit`) and skips `wrangler types --check`, so a change in `packages/emails` commits without checking `apps/web`. Run `pnpm typecheck` before claiming a green tree.
+- **The pre-commit hook refreshes Worker types (`vp run web#cf-typegen`) and typechecks only workspaces with staged TypeScript files** (`vite.config.ts` `staged`: `pnpm --filter <pkg> exec tsc --noEmit`), so a change in `packages/emails` commits without checking `apps/web`. Run `pnpm typecheck` before claiming a green tree.
 - **The IDE diagnostics feed goes stale in this repo** — unresolvable `@/` aliases, a missing
   `toBeInTheDocument`, phantom implicit `any`, fixtures reported as missing fields they carry. It has
   contradicted a clean `tsc --noEmit` every time so far, once reporting ten errors in a file that does

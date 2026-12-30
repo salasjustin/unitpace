@@ -4,7 +4,7 @@ packages:
 
 catalog:
   typescript: 7.1.2
-  wrangler: ^4.133.0
+  cf: ^1.4.0
   react: ^19.3.1
   react-dom: ^19.3.1
   "@types/react": ^19.3.4

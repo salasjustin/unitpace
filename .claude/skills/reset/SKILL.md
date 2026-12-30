@@ -21,10 +21,10 @@ Run from `apps/web`, one step at a time; stop and report if a step fails.
    deletes run in any order inside the one batch:
 
    ```bash
-   npx wrangler d1 execute DB --local --json --command "select name from sqlite_master where type='table' and name not like 'sqlite_%' and name not like '_cf_%' and name <> 'd1_migrations'" \
-     | python3 -c "import json,sys; print('PRAGMA defer_foreign_keys = true;'); [print(f'DELETE FROM \"{r[\"name\"]}\";') for r in json.load(sys.stdin)[0]['results']]" \
+   node scripts/d1.mjs query --local "select name from sqlite_master where type='table' and name not like 'sqlite_%' and name not like '_cf_%' and name <> 'd1_migrations'" \
+     | python3 -c "import json,sys; print('PRAGMA defer_foreign_keys = true;'); [print(f'DELETE FROM \"{r[\"name\"]}\";') for r in json.load(sys.stdin)]" \
      > "$TMPDIR/wipe-all.sql"
-   npx wrangler d1 execute DB --local --file="$TMPDIR/wipe-all.sql"
+   node scripts/d1.mjs exec --local "$TMPDIR/wipe-all.sql"
    ```
 
    Use the session scratchpad instead of `$TMPDIR` when one is listed.

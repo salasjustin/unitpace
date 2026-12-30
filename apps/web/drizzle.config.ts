@@ -4,6 +4,6 @@ export default defineConfig({
 	dialect: "sqlite",
 	driver: "d1-http",
 	schema: "./src/db/schema.ts",
-	// wrangler d1 migrations applies from here (wrangler.jsonc migrations_dir)
+	// cf d1 migrations apply --dir migrations reads from here
 	out: "./migrations",
 });

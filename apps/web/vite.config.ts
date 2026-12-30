@@ -1,5 +1,4 @@
 import { defineConfig, lazyPlugins, type Plugin } from "vite-plus";
-import { localSeats, mintClaimLink } from "./scripts/dev-sign-in.mjs";
 
 /**
  * prints a working sign-in link under the dev server's own banner, so local sign-in never waits on
@@ -13,11 +12,11 @@ function devSignIn(): Plugin {
 			const printUrls = server.printUrls.bind(server);
 			server.printUrls = () => {
 				printUrls();
-				// after the banner and off the critical path: minting shells out to wrangler
-				void Promise.resolve().then(() => {
-					const origin = server.resolvedUrls?.local[0];
-					if (!origin) return;
-					try {
+				// after the banner and off the critical path: minting shells out to cf
+				void import("./scripts/dev-sign-in.mjs")
+					.then(({ localSeats, mintClaimLink }) => {
+						const origin = server.resolvedUrls?.local[0];
+						if (!origin) return;
 						const seat = mintClaimLink({ origin, unlessLive: true });
 						if (seat?.link === null) {
 							server.config.logger.info(
@@ -35,12 +34,12 @@ function devSignIn(): Plugin {
 						server.config.logger.info(
 							`\n  ➜  No seat to sign in as. ${empty ? "Run pnpm --filter web seed-demo." : "Run pnpm dev-sign-in <email>."}\n`,
 						);
-					} catch (error) {
+					})
+					.catch((error: unknown) => {
 						server.config.logger.info(
 							`\n  ➜  No sign-in link: ${error instanceof Error ? error.message : String(error)}\n`,
 						);
-					}
-				});
+					});
 			};
 		},
 	};
@@ -75,7 +74,7 @@ export default defineConfig({
 					// assets' single-page-application fallback serves /index.html, not start's default /_shell.html
 					prerender: { outputPath: "/index" },
 				},
-				// pinned, not defaulted: wrangler.jsonc run_worker_first lists the same path, and one missing
+				// pinned, not defaulted: cloudflare.config.ts runWorkerFirst lists the same path, and one missing
 				// there answers every server-function call 200 with index.html
 				serverFns: { base: "/_serverFn" },
 			}),
@@ -109,8 +108,12 @@ export default defineConfig({
 				command: "vp build",
 				dependsOn: [{ task: "build", from: "dependencies" }, "sync-brand"],
 				cache: {
-					env: ["VITE_UNIT_NAME"],
-					output: ["dist/**"],
+					env: [
+						"VITE_UNIT_NAME",
+						"CLOUDFLARE_D1_DATABASE_ID",
+						"CLOUDFLARE_DOMAIN",
+					],
+					output: [".cloudflare/output/v1/**"],
 				},
 			},
 			dev: {
@@ -119,7 +122,7 @@ export default defineConfig({
 				cache: false,
 			},
 			deploy: {
-				command: "wrangler deploy",
+				command: "node scripts/d1.mjs check-remote && cf deploy --prebuilt",
 				dependsOn: ["build"],
 				cache: false,
 			},
@@ -131,25 +134,23 @@ export default defineConfig({
 				},
 			},
 			typecheck: {
-				// checks against the committed .dev.vars.example so a stale
-				// worker-configuration.d.ts fails the gate on any clone
-				command:
-					"wrangler types --check --env-file .dev.vars.example && tsc --noEmit",
-				dependsOn: [{ task: "build", from: "dependencies" }],
+				command: "tsc --noEmit",
+				dependsOn: ["cf-typegen", { task: "build", from: "dependencies" }],
 				cache: {
 					input: [
 						{ auto: true },
-						".dev.vars.example",
 						{ pattern: "tsconfig.base.json", base: "workspace" },
 					],
 					output: [],
 				},
 			},
 			"cf-typegen": {
-				// regenerates worker-configuration.d.ts from wrangler.jsonc; a stale
-				// cache hit would ship an outdated binding surface
-				command: "wrangler types --env-file .dev.vars.example",
-				cache: false,
+				command: "cf workers types",
+				cache: {
+					input: ["cloudflare.config.ts"],
+					output: [".cloudflare/types/index.d.ts"],
+					untrackedEnv: ["CF_SEND_TELEMETRY"],
+				},
 			},
 			"first-um": {
 				// hits a live deployment and sends an email — never cache, never build first.
@@ -168,11 +169,11 @@ export default defineConfig({
 				cache: false,
 			},
 			"db:migrate:local": {
-				command: "wrangler d1 migrations apply DB --local",
+				command: "node scripts/d1.mjs migrate --local",
 				cache: false,
 			},
 			"db:migrate:remote": {
-				command: "wrangler d1 migrations apply DB --remote",
+				command: "node scripts/d1.mjs migrate --remote",
 				cache: false,
 			},
 		},

@@ -5,9 +5,14 @@ import type { AuthEnv } from "./env";
 
 let auth: Auth | undefined;
 
-/** the worker's bindings and vars; worker-configuration.d.ts types the binding only */
+/** the worker's bindings and runtime secrets; generated types cover config bindings only */
 export function authDeps(): AuthDeps {
-	return { env: env as AuthEnv, db: createDb(env.DB), waitUntil };
+	const dbBinding: AuthEnv["DB"] = env.DB;
+	return {
+		env: env as unknown as AuthEnv,
+		db: createDb(dbBinding),
+		waitUntil,
+	};
 }
 
 /** one instance per isolate: better auth builds its context on first use */

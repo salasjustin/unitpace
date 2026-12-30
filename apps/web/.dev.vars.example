@@ -1,4 +1,4 @@
-# copy to .dev.vars for local dev; production values are worker secrets (wrangler secret put)
+# copy to .dev.vars for local dev; production values are worker secrets (cf workers secrets update)
 BETTER_AUTH_SECRET=
 BETTER_AUTH_URL=http://localhost:5128
 

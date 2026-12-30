@@ -78,9 +78,9 @@ pnpm build
 git diff --exit-code -- apps/web/src/routeTree.gen.ts
 ```
 
-- `pnpm check`: Vite+ format, lint, and type-aware checks (`vp check`), Cloudflare Worker type sync
-  (`wrangler types --check --env-file .dev.vars.example`), TypeScript (`tsc --noEmit`), and the
-  full Vitest suite (`vp test`) against real local D1 via `wrangler`'s `getPlatformProxy`.
+- `pnpm check`: Cloudflare Worker type generation (`cf workers types`), Vite+ format, lint, and
+  type-aware checks (`vp check`), TypeScript (`tsc --noEmit`), and the full Vitest suite
+  (`vp test`) against real local D1 via `Miniflare`.
 - `pnpm build`: syncs brand icons, regenerates `apps/web/src/routeTree.gen.ts`, and builds the
   SPA + Worker bundle. If you added or renamed routes, run `pnpm --filter web exec tsc --noEmit`
   again after `pnpm build`.
@@ -88,8 +88,8 @@ git diff --exit-code -- apps/web/src/routeTree.gen.ts
   `apps/web/src/client-privacy.test.ts` whenever you touch `apps/web/src/db/schema.ts`.
 - After editing email templates in `packages/emails/src/`, regenerate the prerendered strings with
   `pnpm --filter emails generate`.
-- After editing `apps/web/wrangler.jsonc` or `apps/web/.dev.vars.example`, regenerate Worker types
-  with `pnpm cf-typegen`.
+- After editing `apps/web/cloudflare.config.ts`, regenerate Worker types with `pnpm cf-typegen`
+  (written to `apps/web/.cloudflare/types/index.d.ts`).
 - For schema changes, generate a named migration with
   `pnpm db:generate --name=<description>` and inspect the generated `.sql` file before
   committing (see [.claude/CLAUDE.md](.claude/CLAUDE.md) for D1 `CHECK` rebuild and `ON DELETE`

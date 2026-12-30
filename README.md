@@ -21,21 +21,24 @@ Fork `salasjustin/unitpace` (or copy it into a private repository for your unit)
 
 ### 2. Create Cloudflare resources
 
-In your Cloudflare account (via dashboard or `wrangler`):
+In your Cloudflare account (via dashboard or `cf`):
 
 ```sh
 pnpm install
-pnpm --filter web exec wrangler d1 create unitpace
-pnpm --filter web exec wrangler r2 bucket create unitpace-photos
+pnpm --filter web exec cf d1 create --name unitpace --primary-location-hint apac
+pnpm --filter web exec cf r2 buckets create --name unitpace-photos --location-hint apac
 ```
 
-Update [apps/web/wrangler.jsonc](apps/web/wrangler.jsonc):
+(Change the location hint if your unit operates outside Asia-Pacific.)
 
-1. Replace `REPLACE_WITH_YOUR_D1_DATABASE_ID` with the `database_id` returned by `wrangler d1 create`.
-2. Uncomment and set `routes` to your own custom domain:
+Update [apps/web/cloudflare.config.ts](apps/web/cloudflare.config.ts) (or set the matching
+repository variables in Step 4):
 
-```jsonc
-"routes": [{ "pattern": "pru.example.com", "custom_domain": true }],
+1. Replace the default UUID in `D1_DATABASE_ID` with the `uuid` returned by `cf d1 create`.
+2. Uncomment and set `domains` to your own custom domain (required because `workersDev` is off):
+
+```ts
+domains: ["pru.example.com"],
 ```
 
 ### 3. Set unit branding (optional)
@@ -45,39 +48,23 @@ Update [apps/web/wrangler.jsonc](apps/web/wrangler.jsonc):
 - **Unit logo:** Replace the icon files in [packages/brand/icons/](packages/brand/icons/).
   `brand-sync` copies them into `apps/web/public/` before every build.
 
-### 4. Configure Worker secrets
+### 4. Deploy
 
-Set the runtime secrets documented in [apps/web/.dev.vars.example](apps/web/.dev.vars.example) on
-your Worker:
-
-```sh
-pnpm --filter web exec wrangler secret put BETTER_AUTH_SECRET
-pnpm --filter web exec wrangler secret put BETTER_AUTH_URL
-```
-
-- `BETTER_AUTH_SECRET`: random 32+ byte secret (`openssl rand -base64 32`).
-- `BETTER_AUTH_URL`: your exact public origin with no trailing slash (for example,
-  `https://pru.example.com`). Must match the custom domain in `wrangler.jsonc`.
-- **Email sign-in & invites (SMTP, port 587 or 465):** set `SMTP_HOST`, `SMTP_PORT` (`587` for
-  STARTTLS or `465` for TLS; Workers block port 25), `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, and
-  optional `SMTP_FROM_NAME`. If `SMTP_HOST` is unset, emails are written to Worker logs instead of
-  sent.
-- **Google sign-in (optional):** set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, and register
-  `https://<your-domain>/api/auth/callback/google` as an authorized redirect URI in Google Cloud.
-  Leave unset to hide the Google button and use emailed links/codes only.
-- **One-time bootstrap token:** set a temporary `SETUP_TOKEN` (`openssl rand -hex 24`) to create
-  the first unit manager seat.
-
-### 5. Deploy
+Deploy first so the Worker exists in your Cloudflare account before attaching secrets in Step 5
+(or pass `--secrets-file <path>` on your first `cf deploy --prebuilt` run).
 
 **With GitHub Actions** ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)):
 
-Add two repository secrets and one optional repository variable, then push to `main` (or trigger the
-`deploy` workflow manually):
+Add two repository secrets and any optional repository variables, then push to `main` (or trigger
+the `deploy` workflow manually):
 
 - Secret `CLOUDFLARE_API_TOKEN`: API token with Workers Scripts, D1, and R2 edit permissions.
 - Secret `CLOUDFLARE_ACCOUNT_ID`: your Cloudflare account ID.
 - Variable `UNIT_NAME` (optional): your unit's display name passed as `VITE_UNIT_NAME`.
+- Variable `CLOUDFLARE_D1_DATABASE_ID` (optional): your D1 database `uuid` if you left the default
+  in `apps/web/cloudflare.config.ts`.
+- Variable `CLOUDFLARE_DOMAIN` (optional): your bare custom domain (for example, `pru.example.com`)
+  if you left `domains` commented out in `apps/web/cloudflare.config.ts`.
 
 **Or from your machine:**
 
@@ -86,7 +73,32 @@ pnpm db:migrate:remote
 VITE_UNIT_NAME="North Unit" pnpm deploy
 ```
 
-`pnpm deploy` runs `sync-brand` and `build` with `VITE_UNIT_NAME` before deploying to Cloudflare.
+If you did not commit your D1 UUID or custom domain in `apps/web/cloudflare.config.ts`, pass
+`CLOUDFLARE_D1_DATABASE_ID` (and `CLOUDFLARE_DOMAIN`) in front of those commands. `pnpm deploy`
+runs `sync-brand` and `build` with `VITE_UNIT_NAME` before deploying to Cloudflare.
+
+### 5. Configure Worker secrets
+
+Set the runtime secrets documented in [apps/web/.dev.vars.example](apps/web/.dev.vars.example) on
+your deployed Worker:
+
+```sh
+pnpm --filter web exec cf workers secrets update BETTER_AUTH_SECRET --worker unitpace
+pnpm --filter web exec cf workers secrets update BETTER_AUTH_URL --worker unitpace
+```
+
+- `BETTER_AUTH_SECRET`: random 32+ byte secret (`openssl rand -base64 32`).
+- `BETTER_AUTH_URL`: your exact public origin with no trailing slash (for example,
+  `https://pru.example.com`). Must match the custom domain in `cloudflare.config.ts`.
+- **Email sign-in & invites (SMTP, port 587 or 465):** set `SMTP_HOST`, `SMTP_PORT` (`587` for
+  STARTTLS or `465` for TLS; Workers block port 25), `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, and
+  optional `SMTP_FROM_NAME`. Always set `SMTP_HOST` in production: when unset, full sign-in links
+  and codes are written to Worker logs instead of sent.
+- **Google sign-in (optional):** set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, and register
+  `https://<your-domain>/api/auth/callback/google` as an authorized redirect URI in Google Cloud.
+  Leave unset to hide the Google button and use emailed links/codes only.
+- **One-time bootstrap token:** set a temporary `SETUP_TOKEN` (`openssl rand -hex 24`) to create
+  the first unit manager seat.
 
 ### 6. Create the first unit manager seat
 
@@ -94,7 +106,7 @@ Run the one-time setup script against your live deployment, then remove `SETUP_T
 
 ```sh
 SETUP_TOKEN="<your-setup-token>" pnpm first-um https://pru.example.com "Your Name" um@example.com 70100001
-pnpm --filter web exec wrangler secret delete SETUP_TOKEN
+pnpm --filter web exec cf workers secrets delete SETUP_TOKEN --worker unitpace
 ```
 
 Open the printed claim link (or the invite email) to attach your sign-in method. From there, invite

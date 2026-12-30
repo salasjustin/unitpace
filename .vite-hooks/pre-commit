@@ -1,1 +1,1 @@
-vp staged --no-concurrent
+vp run web#cf-typegen && vp staged --no-concurrent

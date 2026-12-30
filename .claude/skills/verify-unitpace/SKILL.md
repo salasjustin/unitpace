@@ -37,7 +37,7 @@ read its output for errors.
 
 `DEV_ORIGIN=http://localhost:5128 pnpm dev-sign-in` prints a claim link for the UM
 (`apps/web/scripts/dev-sign-in.mjs`). Open it in the browser. For an agent, pass a seat's email:
-`pnpm dev-sign-in <email>` (the script lists the seats when the email matches none). The agent screens
+`DEV_ORIGIN=http://localhost:5128 pnpm dev-sign-in <email>` (the script lists the seats when the email matches none). The agent screens
 need a seat that has an agent code, so sign in as an agent seat, not the UM. Claiming spends the link
 and the seat's session replaces any earlier one, so mint again when a flow signs out.
 
@@ -67,5 +67,5 @@ At 375 the agent has a tab bar and the UM a drawer; at 1440 both have a sidebar.
 ## 6. Proof
 
 Save screenshots and notes outside the repo, in a fresh directory under `/tmp` (for example
-`/tmp/verify-unitpace/<change>/<screen>-375.png`), or under a gitignored path such as `.wrangler/`.
-Never commit them. Report which flows were walked at which width, and name any left unwalked.
+`/tmp/verify-unitpace/<change>/<screen>-375.png`). Report which flows were walked at which width,
+and name any left unwalked.

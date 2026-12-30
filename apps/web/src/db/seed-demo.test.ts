@@ -55,7 +55,7 @@ function runFailing(
 	throw new Error(`expected a non-zero exit from ${args.join(" ")}`);
 }
 
-/** the executable statements, without the comment lines wrangler ignores */
+/** the executable statements, without the comment lines */
 function sql(output: string): string[] {
 	return output
 		.split("\n")
@@ -263,7 +263,7 @@ describe("seed-demo --remote", () => {
 		const { stderr } = runFailing(["--remote", "--wipe"]);
 
 		expect(stderr).toContain("yyyy-mm-dd");
-		expect(stderr).not.toMatch(/CONFIRM_REMOTE=|pnpm |node |wrangler /);
+		expect(stderr).not.toMatch(/CONFIRM_REMOTE=|pnpm |node |cf /);
 	});
 
 	it("builds the same sql as the local run once today confirms it", () => {

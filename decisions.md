@@ -35,11 +35,11 @@ Every decision still in force, one ledger. Superseded decisions are not here. It
 
 | Decision | Why | Source |
 |---|---|---|
-| Cloudflare Workers free plan, one account per UM. TanStack Start in SPA mode (server functions for the API, prerendered shell as static assets), React, react-hook-form + zod, D1 with Drizzle, Better Auth, Excel read in the browser, pnpm, Vite+ (`vp` for build, Vitest, Oxlint, Oxfmt, tasks, and Git hooks) | — | PM, 2026-09-17; updated 2026-12-30 |
+| Cloudflare Workers free plan, one account per UM. TanStack Start in SPA mode (server functions for the API, prerendered shell as static assets), React, react-hook-form + zod, D1 with Drizzle, Better Auth, Excel read in the browser, pnpm, Cloudflare `cf` (`apps/web/cloudflare.config.ts`), Vite+ (`vp` for build, Vitest, Oxlint, Oxfmt, tasks, and Git hooks) | - | PM, 2026-09-17; updated 2026-12-30 |
 | SPA, not server rendering | static assets are free and unlimited on Workers; Worker calls are 100,000 a day at 10 ms CPU each on the free plan, which server rendering tends to exceed (Cloudflare Workers limits page, checked 2026-09-17) | PM, 2026-09-17 |
 | If a call exceeds the free-plan limit, that UM moves to Workers Paid (5 USD a month); no code change | — | PM, 2026-09-17 |
 | D1 free plan: 5 GB, 5 million rows read and 100,000 rows written a day; Time Travel restore covers 7 days. Backups past 7 days need a scheduled export (open build item) | — | PM, 2026-09-17 |
-| Each deployment is served on the unit's own custom domain configured in `apps/web/wrangler.jsonc` and matching `BETTER_AUTH_URL`; `workers.dev` address off | Better Auth refuses requests from any origin but its own | PM, 2026-09-17; updated 2026-12-30 |
+| Each deployment is served on the unit's own custom domain configured in `apps/web/cloudflare.config.ts` and matching `BETTER_AUTH_URL`; `workers.dev` address off | Better Auth refuses requests from any origin but its own | PM, 2026-09-17; updated 2026-12-30 |
 | Repo is a pnpm workspace run by Vite+ (`vp run`): `apps/web` (the deployed app), `apps/emails-preview`, `packages/brand`, `packages/emails` | clean monorepo layout | PM, 2026-09-18; updated 2026-12-30 |
 | Emails are react-email templates in `packages/emails`, rendered to HTML and plain text, previewed in `apps/emails-preview`. The sender stays the Workers-safe SMTP client (`worker-mailer`); a failed send never breaks sign-in | nodemailer is not relied on inside Workers | PM, 2026-09-18 |
 | No Philippines region: D1 uses an Asia-Pacific location hint, and the UM's privacy notice names where the data is stored | — | PM, 2026-09-17 |

@@ -2,10 +2,7 @@ import { defineConfig } from "vite-plus";
 
 const sharedIgnores = [
 	"apps/web/src/routeTree.gen.ts",
-	"apps/web/worker-configuration.d.ts",
 	"apps/web/migrations/**",
-	"apps/web/dist/**",
-	"apps/web/.wrangler/**",
 	"apps/web/.cloudflare/**",
 	"apps/web/.tanstack/**",
 	"apps/web/src/components/ui/**",
@@ -26,7 +23,6 @@ export default defineConfig({
 		sortPackageJson: false,
 		ignorePatterns: [
 			...sharedIgnores,
-			"apps/web/wrangler.jsonc",
 			"README.md",
 			"decisions.md",
 			"packages/brand/design-system.md",

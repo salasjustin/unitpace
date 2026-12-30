@@ -6,11 +6,11 @@
 		"preview": "vp preview",
 		"lint": "vp lint",
 		"format": "vp fmt",
-		"check": "vp check && vp run typecheck && vp run test",
-		"seed-demo": "node scripts/seed-demo.mjs > .seed-demo.sql && wrangler d1 execute DB --local --file=.seed-demo.sql",
-		"seed-demo:remote": "node scripts/seed-demo.mjs --remote > .seed-demo.sql && wrangler d1 execute DB --remote --yes --file=.seed-demo.sql",
-		"wipe-demo": "node scripts/seed-demo.mjs --wipe > .wipe-demo.sql && wrangler d1 execute DB --local --file=.wipe-demo.sql",
-		"wipe-demo:remote": "node scripts/seed-demo.mjs --wipe --remote > .wipe-demo.sql && wrangler d1 execute DB --remote --yes --file=.wipe-demo.sql"
+		"check": "vp run cf-typegen && vp check && vp run typecheck && vp run test",
+		"seed-demo": "node scripts/seed-demo.mjs > .seed-demo.sql && node scripts/d1.mjs exec --local .seed-demo.sql",
+		"seed-demo:remote": "node scripts/seed-demo.mjs --remote > .seed-demo.sql && node scripts/d1.mjs exec --remote .seed-demo.sql",
+		"wipe-demo": "node scripts/seed-demo.mjs --wipe > .wipe-demo.sql && node scripts/d1.mjs exec --local .wipe-demo.sql",
+		"wipe-demo:remote": "node scripts/seed-demo.mjs --wipe --remote > .wipe-demo.sql && node scripts/d1.mjs exec --remote .wipe-demo.sql"
 	},
 	"dependencies": {
 		"@dnd-kit/core": "^6.3.1",
@@ -46,7 +46,7 @@
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@cloudflare/vite-plugin": "^1.54.11",
+		"@cloudflare/vite-plugin": "^2.2.3",
 		"@tailwindcss/node": "^4.3.5",
 		"@tailwindcss/vite": "^4.3.5",
 		"@testing-library/dom": "^10.4.2",
@@ -58,10 +58,12 @@
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
 		"@vitejs/plugin-react": "^6.1.1",
+		"cf": "catalog:",
 		"drizzle-kit": "^0.31.11",
 		"fake-indexeddb": "^6.2.5",
 		"jsdom": "^30.1.0",
 		"jsqr": "1.4.0",
+		"miniflare": "^5.20261217.1",
 		"shadcn": "^4.21.0",
 		"tailwindcss": "^4.3.5",
 		"tippa": "^0.1.1",
@@ -69,7 +71,6 @@
 		"typescript": "catalog:",
 		"vite": "catalog:",
 		"vite-plus": "catalog:",
-		"vitest": "catalog:",
-		"wrangler": "catalog:"
+		"vitest": "catalog:"
 	}
 }

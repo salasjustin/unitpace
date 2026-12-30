@@ -256,4 +256,4 @@ it. Counts, funnels, History and challenge scores are all read from these rows.
   account (Workers, D1, R2), SMTP credentials, and optional Google OAuth credentials.
 - **Setup:** see [README.md](../README.md) for the step-by-step Cloudflare deployment and
   `pnpm first-um` bootstrap.
-- **Updates:** sync from upstream and redeploy via GitHub Actions or `wrangler`.
+- **Updates:** sync from upstream and redeploy via GitHub Actions or `cf`.

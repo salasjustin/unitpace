@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { getPlatformProxy } from "wrangler";
+import { Miniflare } from "miniflare";
 
 const root = join(import.meta.dirname, "../..");
 const migrationsDir = join(root, "migrations");
@@ -17,20 +17,44 @@ async function applyMigrations(d1: D1Database, files: string[]) {
 }
 
 /**
- * the wrangler.jsonc DB binding as a real local d1 (workerd), in memory, with the repo's
- * migrations applied. vitest-pool-workers peers on vitest 4, so tests reach d1 from node
+ * an in-memory local d1 (workerd via Miniflare) for the DB binding, with the repo's
+ * migrations applied. tests reach d1 from node so plain unit tests do not boot workerd
  */
 export async function startD1() {
-	const proxy = await getPlatformProxy<{ DB: D1Database }>({
-		configPath: join(root, "wrangler.jsonc"),
-		persist: false,
-		remoteBindings: false,
-		envFiles: [],
+	const mf = new Miniflare({
+		enableDevRegistry: false,
+		workers: [
+			{
+				config: {
+					name: "unitpace-d1-test",
+					compatibilityDate: "2026-09-16",
+					compatibilityFlags: ["nodejs_compat"],
+					manifest: {
+						mainModule: "worker.mjs",
+						modules: {
+							"worker.mjs": {
+								type: "esm",
+								contents:
+									"export default { fetch() { return new Response(null, { status: 404 }); } };",
+							},
+						},
+					},
+					env: {
+						DB: { type: "d1", name: "unitpace", id: "unitpace-test" },
+					},
+				},
+			},
+		],
 	});
-	const d1 = proxy.env.DB;
-	const files = (await readdir(migrationsDir))
-		.filter((f) => f.endsWith(".sql"))
-		.sort();
-	await applyMigrations(d1, files);
-	return { d1, dispose: proxy.dispose };
+	try {
+		const d1 = (await mf.getD1Database("DB")) as unknown as D1Database;
+		const files = (await readdir(migrationsDir))
+			.filter((f) => f.endsWith(".sql"))
+			.sort();
+		await applyMigrations(d1, files);
+		return { d1, dispose: () => mf.dispose() };
+	} catch (error) {
+		await mf.dispose();
+		throw error;
+	}
 }

@@ -3,7 +3,7 @@
 # the setup script installs the pinned pnpm under ~/.local/share/pnpm, whose `pnpm` is a wrapper
 # that finds its binary beside its own path — so a symlink to the wrapper breaks, and the binary
 # itself is linked instead. it goes in a dir holding nothing else: /usr/local/bin also carries a
-# node 20 that would shadow the image's 22 ahead of it, and wrangler refuses 20.
+# node 20 that would shadow the image's 24 ahead of it.
 set -uo pipefail
 [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0
 

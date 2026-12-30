@@ -1,7 +1,7 @@
 // prints the sql for the demo unit, for looking at screens before the prism import exists. the
 // people, their clients and every activity here are invented (design/canvas/*.dc.html); no carrier
-// data is ever seeded. pnpm seed-demo / wipe-demo redirect this to a file and hand that to wrangler
-// d1 execute.
+// data is ever seeded. pnpm seed-demo / wipe-demo redirect this to a file and hand that to cf d1
+// raw via scripts/d1.mjs.
 //
 // usage: node scripts/seed-demo.mjs [yyyy-mm-dd] [--wipe] [--remote]
 //   --wipe    the delete block alone, no inserts
