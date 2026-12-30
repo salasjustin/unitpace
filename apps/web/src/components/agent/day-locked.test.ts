@@ -7,9 +7,12 @@ describe("isDayLocked", () => {
 	});
 
 	it("reads the brand, so a throw that crossed a boundary still answers", () => {
-		expect(isDayLocked({ ...new DayLockedError(), dayLocked: true })).toBe(
-			true,
-		);
+		expect(
+			isDayLocked({
+				message: new DayLockedError().message,
+				dayLocked: true,
+			}),
+		).toBe(true);
 	});
 
 	it("does not mistake any other failure for one", () => {

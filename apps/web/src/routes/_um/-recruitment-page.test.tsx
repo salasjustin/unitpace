@@ -109,12 +109,16 @@ it("draws the named agent's recruits, the filter naming them", async () => {
 it("keeps the agent when the month changes", async () => {
 	const { funnel, router } = await mount(`/recruitment?agent=${MIA}`);
 
-	await act(() => funnel.onRecruitMonth("2026-08"));
-
-	expect(router.state.location.search).toEqual({
-		recruitMonth: "2026-08",
-		agent: MIA,
+	act(() => {
+		funnel.onRecruitMonth("2026-08");
 	});
+
+	await waitFor(() =>
+		expect(router.state.location.search).toEqual({
+			recruitMonth: "2026-08",
+			agent: MIA,
+		}),
+	);
 });
 
 it("clears the agent off the address, keeping the month", async () => {

@@ -333,9 +333,10 @@ describe("AgentDetailView", () => {
 
 	it("says why a refused move was refused, with the picker still open", async () => {
 		const user = userEvent.setup();
-		const onMove = vi.fn(
-			async (): Promise<MoveAgentResult> => ({ ok: false, reason: "cycle" }),
-		);
+		const onMove = vi.fn(async (): Promise<MoveAgentResult> => ({
+			ok: false,
+			reason: "cycle",
+		}));
 		mount({}, onMove);
 
 		await openPicker(user);
@@ -353,12 +354,10 @@ describe("AgentDetailView", () => {
 
 	it("reports an upline that has left the team in the words of the refusal", async () => {
 		const user = userEvent.setup();
-		const onMove = vi.fn(
-			async (): Promise<MoveAgentResult> => ({
-				ok: false,
-				reason: "unknown_upline",
-			}),
-		);
+		const onMove = vi.fn(async (): Promise<MoveAgentResult> => ({
+			ok: false,
+			reason: "unknown_upline",
+		}));
 		mount({}, onMove);
 
 		await openPicker(user);
@@ -604,9 +603,10 @@ describe("AgentDetailView, challenges", () => {
 	it("says a picked challenge is gone, with the list still open", async () => {
 		const user = userEvent.setup();
 		mount({}, undefined, null, {
-			onAddToChallenge: vi.fn(
-				async (): Promise<AddOutcome> => ({ ok: false, reason: "gone" }),
-			),
+			onAddToChallenge: vi.fn(async (): Promise<AddOutcome> => ({
+				ok: false,
+				reason: "gone",
+			})),
 		});
 		await user.click(addPress());
 		await user.click(screen.getByRole("option", { name: /Q4 Kickoff/ }));

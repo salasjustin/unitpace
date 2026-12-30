@@ -90,7 +90,9 @@ export interface AddJourneyItem extends ComposeAs {
 }
 
 export type AddJourneyItemResult =
-	{ ok: true; id: string } | SeatRefusal | DuplicateName;
+	| { ok: true; id: string }
+	| SeatRefusal
+	| DuplicateName;
 
 /**
  * a new requirement, last in its group. the name check and the next position are read inside the
@@ -137,7 +139,11 @@ export interface RenameJourneyItem extends ComposeAs {
 }
 
 export type RenameJourneyItemResult =
-	{ ok: true } | SeatRefusal | UnknownItem | FixedItem | DuplicateName;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownItem
+	| FixedItem
+	| DuplicateName;
 
 /** the name and the note; the id, and so every recruit's progress against it, stays */
 export async function renameJourneyItem(
@@ -165,7 +171,11 @@ export interface MoveJourneyItem extends ComposeAs {
 }
 
 export type MoveJourneyItemResult =
-	{ ok: true } | SeatRefusal | UnknownItem | FixedItem | DuplicateName;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownItem
+	| FixedItem
+	| DuplicateName;
 
 /**
  * to the end of another group, under the same id; its name must be free there. a move into the

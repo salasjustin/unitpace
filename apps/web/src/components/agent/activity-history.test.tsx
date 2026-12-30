@@ -364,12 +364,10 @@ describe("ActivityHistory", () => {
 	});
 
 	it("words a refused correction at the press that asked for it", async () => {
-		const onCorrect = vi.fn(
-			async (): Promise<CorrectEventOutcome> => ({
-				ok: false,
-				reason: "already_superseded",
-			}),
-		);
+		const onCorrect = vi.fn(async (): Promise<CorrectEventOutcome> => ({
+			ok: false,
+			reason: "already_superseded",
+		}));
 		mount({ onCorrect });
 		await userEvent.click(screen.getByRole("button", { name: /Post/ }));
 		await userEvent.click(
@@ -403,12 +401,10 @@ describe("ActivityHistory", () => {
 	it("reports a refused removal in the same place, there being no control left", async () => {
 		const { toast } = await import("sonner");
 		mount({
-			onRemove: vi.fn(
-				async (): Promise<RemoveEventOutcome> => ({
-					ok: false,
-					reason: "month_closed",
-				}),
-			),
+			onRemove: vi.fn(async (): Promise<RemoveEventOutcome> => ({
+				ok: false,
+				reason: "month_closed",
+			})),
 		});
 		await userEvent.click(
 			screen.getByRole("button", { name: /12 approaches/ }),

@@ -8,7 +8,8 @@ import {
 
 /** what the sign-up form hears back: the endpoint's own answer, or that it could not be reached */
 export type SignUpOutcome =
-	RecruitSignUpResult | { ok: false; reason: "unavailable" };
+	| RecruitSignUpResult
+	| { ok: false; reason: "unavailable" };
 
 /**
  * the landing's one write. the form hands over only what the visitor typed; the link the page was

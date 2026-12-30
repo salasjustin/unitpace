@@ -117,8 +117,10 @@ const BLOCK_LABELS = {
 } as const;
 
 /** the five-line header block prism opens every report with, kept on the snapshot */
-export interface ReportHeader
-	extends Record<keyof typeof BLOCK_LABELS, string> {
+export interface ReportHeader extends Record<
+	keyof typeof BLOCK_LABELS,
+	string
+> {
 	coverage: CoverageWindow;
 }
 

@@ -500,7 +500,11 @@ async function isGroupComplete(
 export interface UntickRecruitItem extends ComposeAs, RecruitItemRef {}
 
 export type UntickRecruitItemResult =
-	{ ok: true } | SeatRefusal | UnknownRecruit | UnknownItem | CodingRefusal;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownRecruit
+	| UnknownItem
+	| CodingRefusal;
 
 /** a mis-tick corrected: the record goes, and no history is kept. an item not done stays not done */
 export async function untickRecruitItem(
@@ -524,7 +528,9 @@ export interface SetRecruitExamRoute extends ComposeAs {
 }
 
 export type SetRecruitExamRouteResult =
-	{ ok: true } | SeatRefusal | UnknownRecruit;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownRecruit;
 
 export async function setRecruitExamRoute(
 	db: Db,

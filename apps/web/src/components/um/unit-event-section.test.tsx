@@ -140,13 +140,14 @@ function mount(over: Partial<UnitEventSectionProps> = {}) {
 		attendees: ATTENDEES,
 		events: [],
 		today: TODAY,
-		onLog: vi.fn(
-			async (): Promise<UnitEventResult> => ({ ok: true, activities: [] }),
-		),
+		onLog: vi.fn(async (): Promise<UnitEventResult> => ({
+			ok: true,
+			activities: [],
+		})),
 		onUntick: vi.fn(async (): Promise<UnitEventRemoveResult> => ({ ok: true })),
-		onRemoveEvent: vi.fn(
-			async (): Promise<UnitEventRemoveResult> => ({ ok: true }),
-		),
+		onRemoveEvent: vi.fn(async (): Promise<UnitEventRemoveResult> => ({
+			ok: true,
+		})),
 		...over,
 	};
 	const user = userEvent.setup();

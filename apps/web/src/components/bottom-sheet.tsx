@@ -2,11 +2,10 @@ import type { ComponentProps } from "react";
 import { SheetContent } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-export interface BottomSheetContentProps
-	extends Omit<
-		ComponentProps<typeof SheetContent>,
-		"side" | "showCloseButton" | "className"
-	> {
+export interface BottomSheetContentProps extends Omit<
+	ComponentProps<typeof SheetContent>,
+	"side" | "showCloseButton" | "className"
+> {
 	/** a short viewport drops the grab bar and some of the foot, so the room goes to the content */
 	compactWhenShort?: boolean;
 }

@@ -255,7 +255,9 @@ export async function createChallenge(
 export type UnknownChallenge = { ok: false; reason: "unknown_challenge" };
 
 export type ChallengeWriteResult =
-	{ ok: true } | SeatRefusal | UnknownChallenge;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownChallenge;
 
 /** a rename or delete, read back as whether any challenge held the id */
 const toChallengeWrite = (touched: readonly unknown[]): ChallengeWriteResult =>
@@ -873,7 +875,10 @@ export type CreateChallengeGroup = ComposeAs & {
 };
 
 export type CreateChallengeGroupResult =
-	{ ok: true; id: string } | SeatRefusal | UnknownChallenge | DuplicateName;
+	| { ok: true; id: string }
+	| SeatRefusal
+	| UnknownChallenge
+	| DuplicateName;
 
 /** a heading last in the challenge's order, over no rows yet */
 export async function createChallengeGroup(
@@ -903,7 +908,10 @@ export type RenameChallengeGroup = ComposeAs & {
 };
 
 export type RenameChallengeGroupResult =
-	{ ok: true } | SeatRefusal | UnknownGroup | DuplicateName;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownGroup
+	| DuplicateName;
 
 /** the heading only: its rows point at the group, not at the name */
 export async function renameChallengeGroup(
@@ -991,7 +999,9 @@ export async function setChallengeRowGroup(
 export type DeleteChallengeGroup = ComposeAs & { groupId: string };
 
 export type DeleteChallengeGroupResult =
-	{ ok: true } | SeatRefusal | UnknownGroup;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownGroup;
 
 /** the heading goes and its rows stay, ungrouped: `group_id`'s own `set null` does that */
 export async function deleteChallengeGroup(

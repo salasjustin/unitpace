@@ -93,9 +93,10 @@ describe("CloseSeatButton", () => {
 
 describe("a close the write turns down", () => {
 	it("says a seat that is already closed has nothing left to end", async () => {
-		const user = renderButton(
-			async (): Promise<CloseOutcome> => ({ ok: false, reason: "not_found" }),
-		);
+		const user = renderButton(async (): Promise<CloseOutcome> => ({
+			ok: false,
+			reason: "not_found",
+		}));
 		await open(user);
 		await user.click(inDialog(CLOSE));
 
@@ -108,9 +109,10 @@ describe("a close the write turns down", () => {
 	});
 
 	it("says a role above the signed-in seat is not theirs to end", async () => {
-		const user = renderButton(
-			async (): Promise<CloseOutcome> => ({ ok: false, reason: "forbidden" }),
-		);
+		const user = renderButton(async (): Promise<CloseOutcome> => ({
+			ok: false,
+			reason: "forbidden",
+		}));
 		await open(user);
 		await user.click(inDialog(CLOSE));
 

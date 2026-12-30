@@ -84,7 +84,9 @@ export function CloseSeatButton({
 }
 
 type Phase =
-	{ kind: "idle" } | { kind: "closing" } | { kind: "refused"; message: string };
+	| { kind: "idle" }
+	| { kind: "closing" }
+	| { kind: "refused"; message: string };
 
 function CloseSeatConfirm({
 	agentName,

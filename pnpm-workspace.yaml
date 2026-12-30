@@ -9,19 +9,21 @@ catalog:
   react-dom: ^19.3.1
   "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
-  vitest: ^5.1.2
+  vite-plus: 1.12.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vitest: 5.1.2
   # pinned exact: apps/emails-preview must render with the same version
   # that generates packages/emails/src/prerendered.gen.ts.
   react-email: 6.11.23
 
+overrides:
+  "vite@*": npm:@voidzero-dev/vite-plus-core@8.4.5000
+  "vitest@*": 5.1.2
+
 permissions:
-  "@biomejs/biome":
-    build: true
   "@tailwindcss/oxide":
     build: true
   esbuild:
-    build: true
-  lefthook:
     build: true
   # workerd runs from its prebuilt platform package, so its install script stays off
   workerd:

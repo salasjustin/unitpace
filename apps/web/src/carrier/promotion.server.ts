@@ -110,14 +110,15 @@ export async function readPromotion(
 		const index = at.get(row.month);
 		if (index === undefined || !subteam.has(row.agentCode)) continue;
 		const series =
-			buckets.get(row.agentCode) ?? new Array<number>(FETCH_MONTHS).fill(0);
+			buckets.get(row.agentCode) ??
+			Array.from({ length: FETCH_MONTHS }, () => 0);
 		series[index] = row.api;
 		buckets.set(row.agentCode, series);
 	}
 
 	let subteamApi = 0;
 	let personalApi = 0;
-	const activeAt = new Array<number>(WINDOW_MONTHS).fill(0);
+	const activeAt = Array.from({ length: WINDOW_MONTHS }, () => 0);
 	for (const [code, series] of buckets) {
 		let rolling = 0;
 		let windowApi = 0;

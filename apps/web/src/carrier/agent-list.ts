@@ -23,7 +23,8 @@ export interface AgentListRow {
 }
 
 export type AgentListRead =
-	{ ok: true; header: ReportHeader; rows: AgentListRow[] } | ReadFailure;
+	| { ok: true; header: ReportHeader; rows: AgentListRow[] }
+	| ReadFailure;
 
 export function readAgentList(rows: Row[]): AgentListRead {
 	const report = readReport(rows, "AGENT_LIST");

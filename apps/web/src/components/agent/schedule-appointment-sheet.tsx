@@ -42,7 +42,8 @@ export type ScheduleDraft = z.output<typeof startClientInput>;
  * checks against — so one word covers what is left
  */
 export type ScheduleOutcome =
-	{ ok: true } | { ok: false; problem: "unavailable" };
+	| { ok: true }
+	| { ok: false; problem: "unavailable" };
 
 export interface ScheduleAppointmentSheetProps {
 	/** the unit's occupation list, in its own order; the picker is left out entirely while it is empty */

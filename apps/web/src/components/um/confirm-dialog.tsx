@@ -36,7 +36,9 @@ export interface ConfirmDialogProps {
 }
 
 type Phase =
-	{ kind: "idle" } | { kind: "acting" } | { kind: "refused"; message: string };
+	| { kind: "idle" }
+	| { kind: "acting" }
+	| { kind: "refused"; message: string };
 
 export const SAVE_FAILED = "That didn’t save. Try again.";
 

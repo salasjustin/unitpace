@@ -335,8 +335,10 @@ function EventTags({ tags }: { tags: readonly string[] }) {
 	);
 }
 
-interface EventSheetProps
-	extends Omit<EventActions, "loggable" | "clientLink"> {
+interface EventSheetProps extends Omit<
+	EventActions,
+	"loggable" | "clientLink"
+> {
 	event: HistoryEvent;
 	date: string;
 	/** the newest of the line's activities: the one a correction restates and a removal takes off */

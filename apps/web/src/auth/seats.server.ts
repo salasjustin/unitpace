@@ -86,7 +86,8 @@ export async function createInvite(
 }
 
 export type ResendResult =
-	{ ok: true } | { ok: false; reason: "not_invited" | "email_failed" };
+	| { ok: true }
+	| { ok: false; reason: "not_invited" | "email_failed" };
 
 /** a fresh claim link; the one sent before stops working */
 export async function resendInvite(

@@ -219,7 +219,11 @@ export const joinLink = sqliteTable("join_link", {
  * the date coded read from the agent list import, the agent code typed by the admin
  */
 export type JourneyItemKind =
-	"tick" | "dated" | "payment" | "coded-on" | "agent-code";
+	| "tick"
+	| "dated"
+	| "payment"
+	| "coded-on"
+	| "agent-code";
 
 /**
  * one requirement on the admin's recruit journey, inside one of the recruitment funnel's eight

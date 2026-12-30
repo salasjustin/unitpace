@@ -15,7 +15,7 @@ Run from `apps/web`, one step at a time; stop and report if a step fails.
 1. **Dev server up.** Step 4 posts to it. Check `lsof -iTCP:5128 -sTCP:LISTEN`; if nothing listens,
    ask the user to start `pnpm dev` and wait.
 
-2. **Migrations current.** `pnpm db:migrate:local`.
+2. **Migrations current.** `pnpm exec vp run db:migrate:local`.
 
 3. **Empty every table**, keeping the schema and `d1_migrations`. `defer_foreign_keys` lets the
    deletes run in any order inside the one batch:

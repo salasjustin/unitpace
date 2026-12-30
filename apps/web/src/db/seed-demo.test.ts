@@ -602,9 +602,9 @@ describe("a seeded local database", () => {
 	it("records every payment with its date and receipt number", async () => {
 		const payments = (
 			await Promise.all(
-				(
-					await readRecruits(db)
-				).map((r) => readRecruit(db, r.id, manilaDate())),
+				(await readRecruits(db)).map((r) =>
+					readRecruit(db, r.id, manilaDate()),
+				),
 			)
 		)
 			.flatMap((r) => r?.groups ?? [])

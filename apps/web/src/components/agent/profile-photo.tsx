@@ -19,7 +19,8 @@ import { SheetFoot } from "./client-sheet";
 import { type CropArea, exportCrop } from "./photo-export";
 
 export type SavePhotoOutcome =
-	{ ok: true } | { ok: false; reason: PhotoRefusal };
+	| { ok: true }
+	| { ok: false; reason: PhotoRefusal };
 
 export type SavePhoto = (file: File) => Promise<SavePhotoOutcome>;
 

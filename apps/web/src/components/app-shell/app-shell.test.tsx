@@ -14,7 +14,6 @@ const renderLink: RenderLink = ({ to, exact, children, ...props }) => (
 	</a>
 );
 
-// spread rather than written out: biome reads a literal `role=` attribute as an aria role
 const base = {
 	view: "um",
 	role: "um",

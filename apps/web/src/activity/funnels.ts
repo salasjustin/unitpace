@@ -53,9 +53,8 @@ export const approachKindOf = (purpose: ApproachPurpose | null): ApproachKind =>
 	purpose ?? "plain";
 
 /** the tag a kind writes: none at all for the plain approach */
-export const approachPurposeOf = (
-	kind: ApproachKind,
-): ApproachPurpose | null => (kind === "plain" ? null : kind);
+export const approachPurposeOf = (kind: ApproachKind): ApproachPurpose | null =>
+	kind === "plain" ? null : kind;
 
 /**
  * the one activity outside the sales funnel a helper tag hangs off. a slug rather than a column the

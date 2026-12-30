@@ -21,6 +21,7 @@
       "Bash(pnpm typecheck:*)",
       "Bash(pnpm check:*)",
       "Bash(pnpm build:*)",
+      "Bash(pnpm --filter web exec vp test:*)",
       "Bash(pnpm --filter web exec vitest run:*)",
       "Bash(pnpm --filter web exec tsc --noEmit)"
     ]

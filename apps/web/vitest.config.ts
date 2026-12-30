@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig } from "vite-plus";
 
 // kept apart from vite.config.ts: the cloudflare plugin there would start workerd for unit tests
 export default defineConfig({

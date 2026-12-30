@@ -134,9 +134,11 @@ it("draws Production at the site root, over the period the url names", async () 
 it("puts a picked period on the site root's address", async () => {
 	const { props, router } = await mount("/");
 
-	await act(() => props.onPeriodChange({ scope: "year" }));
+	act(() => {
+		props.onPeriodChange({ scope: "year" });
+	});
 
-	expect(router.state.location.href).toBe("/?scope=year");
+	await waitFor(() => expect(router.state.location.href).toBe("/?scope=year"));
 });
 
 it("draws the named agent's own Production in place of the unit's, the filter naming them", async () => {
@@ -148,11 +150,15 @@ it("draws the named agent's own Production in place of the unit's, the filter na
 	expect(screen.props).toBeNull();
 	expect(dom.getByRole("button", { name: "Agent: TAN, MIA" })).toBeTruthy();
 
-	await act(() => props.onPeriodChange({ scope: "month" }));
-	expect(router.state.location.search).toEqual({
-		scope: "month",
-		agent: MIA,
+	act(() => {
+		props.onPeriodChange({ scope: "month" });
 	});
+	await waitFor(() =>
+		expect(router.state.location.search).toEqual({
+			scope: "month",
+			agent: MIA,
+		}),
+	);
 });
 
 it("clears the agent off the address, keeping the period", async () => {

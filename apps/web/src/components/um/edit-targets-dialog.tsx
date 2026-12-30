@@ -31,7 +31,8 @@ export type SalesTargetValues = z.output<typeof salesTargetsInput>;
 
 /** the seat is checked again on the way in, so a save can still come back refused */
 export type SaveTargetsOutcome =
-	{ ok: true } | { ok: false; reason: "forbidden" };
+	| { ok: true }
+	| { ok: false; reason: "forbidden" };
 
 export interface EditTargetsDialogProps {
 	open: boolean;

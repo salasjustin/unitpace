@@ -160,7 +160,9 @@ export interface LeaveTypedOccupation extends ComposeAs {
 }
 
 export type LeaveTypedOccupationResult =
-	{ ok: true } | SeatRefusal | StaleValue;
+	| { ok: true }
+	| SeatRefusal
+	| StaleValue;
 
 /**
  * *Leave*: the um has seen the word and it is not an occupation. the dismissal is the whole write —

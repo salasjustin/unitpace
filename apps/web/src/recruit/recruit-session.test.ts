@@ -257,7 +257,9 @@ describe("writeSchedule", () => {
 	it("lands one session for a double-pressed schedule, refusing the second press", async () => {
 		const presses = await Promise.all([schedule(), schedule()]);
 
-		expect(presses.map((press) => press.ok).sort()).toEqual([false, true]);
+		expect(
+			presses.map((press) => press.ok).sort((a, b) => Number(a) - Number(b)),
+		).toEqual([false, true]);
 		const { upcoming } = await readRecruitSessions(db, TODAY);
 		expect(upcoming).toHaveLength(1);
 	});
@@ -306,7 +308,9 @@ describe("writeSchedule", () => {
 		const { past } = await readRecruitSessions(db, TODAY);
 		// two recorded on one day keep no order between them
 		expect(
-			past.map((one) => one.members.map((member) => member.recruitId)).sort(),
+			past
+				.map((one) => one.members.map((member) => member.recruitId))
+				.sort((a, b) => a.length - b.length),
 		).toEqual([[ELLA], [ELLA, JUN]]);
 	});
 
@@ -526,7 +530,9 @@ describe("writeEdit", () => {
 			edit(maras, { recruitIds: [MARA, ELLA], place: "Makati" }),
 		]);
 
-		expect(edits.map((one) => one.ok).sort()).toEqual([false, true]);
+		expect(
+			edits.map((one) => one.ok).sort((a, b) => Number(a) - Number(b)),
+		).toEqual([false, true]);
 		expect(edits.find((one) => !one.ok)).toMatchObject({
 			reason: "already_scheduled",
 			held: [{ recruitId: ELLA }],
@@ -1005,7 +1011,11 @@ describe("session emails", () => {
 		recruitIds: [ELLA, JUN, ROSA],
 	} as const;
 	const sent = () =>
-		outbox.map((message) => [message.to, message.subject]).sort();
+		outbox
+			.map((message) => [message.to, message.subject] as const)
+			.sort(([aTo, aSub], [bTo, bSub]) =>
+				aTo < bTo ? -1 : aTo > bTo ? 1 : aSub < bSub ? -1 : aSub > bSub ? 1 : 0,
+			);
 
 	it("invites each member signed in to a scheduled career preview, and nobody unproven or added by name", async () => {
 		await ROSA_ADDED();

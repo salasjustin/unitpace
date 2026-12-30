@@ -17,7 +17,7 @@ dist/
 .nitro/
 .wrangler/
 .vite/
-.turbo/
+.vite-hooks/_/
 *.tsbuildinfo
 .env
 

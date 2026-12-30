@@ -20,21 +20,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: voidzero-dev/setup-vp@v1.23.3
         with:
           node-version: "24.24.0"
-          cache: pnpm
+          cache: true
+          run-install: false
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       # builds the app and copies the brand into apps/web/public/
-      - run: pnpm exec turbo run build
+      - run: vp run -r build
         env:
           VITE_UNIT_NAME: ${{ vars.UNIT_NAME }}
       # build regenerates the route tree; a diff means the committed one was stale
       - run: git diff --exit-code -- apps/web/src/routeTree.gen.ts
-      # wrangler runs directly, not through turbo: turbo's strict env mode would strip the token.
-      # the token is set on this step alone so install scripts, biome, tests and the build never see it.
+      # the token is set on this step alone so install scripts, lint, tests and the build never see it.
       # skipped when secrets are unset (for example on the public template repo before self-hosting).
       - name: Apply D1 migrations and deploy
         env:

@@ -70,7 +70,8 @@ type UnitEventRefusal =
 	| WriteRefusal;
 
 export type UnitEventResult =
-	{ ok: true; activities: ActivityRow[] } | UnitEventRefusal;
+	| { ok: true; activities: ActivityRow[] }
+	| UnitEventRefusal;
 
 export type UnitEventRemoveResult =
 	| { ok: true }

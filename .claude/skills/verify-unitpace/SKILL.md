@@ -10,11 +10,11 @@ the remote database.
 
 ## 1. The gate
 
-1. `pnpm check` — Biome, typecheck and the suite (70–95 s; `.claude/CLAUDE.md` → Gates).
+1. `pnpm check` — Vite+ (`vp check`), typecheck and the suite (70–95 s; `.claude/CLAUDE.md` → Gates).
 2. `pnpm build`, then `pnpm --filter web exec tsc --noEmit` again: `pnpm check` typechecks a stale
    `routeTree.gen.ts`, and only the build regenerates it.
 
-Red here is the result. A scoped run is `pnpm --filter web exec vitest run <path>`, and a change to
+Red here is the result. A scoped run is `pnpm --filter web exec vp test <path>`, and a change to
 `schema.ts` needs `src/client-privacy.test.ts` in scope.
 
 ## 2. Local D1

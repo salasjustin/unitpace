@@ -207,12 +207,10 @@ function mount(recruit: RecruitPage = WORKING, sameAs: SameAsChoice[] = []) {
 		onUntick: vi.fn(async () => ({ ok: true as const })),
 		onSetRoute: vi.fn(async () => ({ ok: true as const })),
 		onSetAgentCode: vi.fn(async () => ({ ok: true as const })),
-		onMakeAgent: vi.fn(
-			async (): Promise<ConvertRecruitResult> => ({
-				ok: true,
-				seatId: "u-jun",
-			}),
-		),
+		onMakeAgent: vi.fn(async (): Promise<ConvertRecruitResult> => ({
+			ok: true,
+			seatId: "u-jun",
+		})),
 		onRemove: vi.fn(async (): Promise<RemoveRecruitResult> => ({ ok: true })),
 		onLink: vi.fn(async (): Promise<LinkRecruitResult> => ({ ok: true })),
 	};

@@ -97,7 +97,9 @@ export interface CreateCategory extends ComposeAs {
 }
 
 export type CreateCategoryResult =
-	{ ok: true; id: string } | SeatRefusal | DuplicateName;
+	| { ok: true; id: string }
+	| SeatRefusal
+	| DuplicateName;
 
 /** a new category, last in the unit's own order */
 export async function createCategory(
@@ -120,7 +122,10 @@ export interface RenameCategory extends ComposeAs {
 }
 
 export type RenameCategoryResult =
-	{ ok: true } | SeatRefusal | UnknownCategory | DuplicateName;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownCategory
+	| DuplicateName;
 
 /**
  * the name only: the rows under it are the category's own, and a category's own recapitalisation is
@@ -149,7 +154,10 @@ export interface CreateActivity extends ComposeAs {
 }
 
 export type CreateActivityResult =
-	{ ok: true; id: string } | SeatRefusal | UnknownCategory | DuplicateName;
+	| { ok: true; id: string }
+	| SeatRefusal
+	| UnknownCategory
+	| DuplicateName;
 
 /** a new activity, last in its category's order */
 export async function createActivity(
@@ -255,7 +263,10 @@ export interface RenameActivity extends ComposeAs {
 }
 
 export type RenameActivityResult =
-	{ ok: true } | SeatRefusal | UnknownActivity | DuplicateName;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownActivity
+	| DuplicateName;
 
 /**
  * the name only. who logs the activity is set when it is composed and not edited here: rows are
@@ -334,7 +345,10 @@ export interface AddVariant extends ComposeAs {
 }
 
 export type AddVariantResult =
-	{ ok: true; id: string } | SeatRefusal | UnknownActivity | DuplicateName;
+	| { ok: true; id: string }
+	| SeatRefusal
+	| UnknownActivity
+	| DuplicateName;
 
 /** a new variant on an activity, last in that activity's order */
 export async function addVariant(
@@ -367,7 +381,10 @@ export interface RenameVariant extends ComposeAs {
 }
 
 export type RenameVariantResult =
-	{ ok: true } | SeatRefusal | UnknownVariant | DuplicateName;
+	| { ok: true }
+	| SeatRefusal
+	| UnknownVariant
+	| DuplicateName;
 
 /** the name only: the variant keeps its activity and the question it answers */
 export async function renameVariant(

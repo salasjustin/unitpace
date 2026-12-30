@@ -36,7 +36,8 @@ export interface PolicyIssuedRow {
 }
 
 export type PoliciesIssuedRead =
-	{ ok: true; header: ReportHeader; rows: PolicyIssuedRow[] } | ReadFailure;
+	| { ok: true; header: ReportHeader; rows: PolicyIssuedRow[] }
+	| ReadFailure;
 
 export function readPoliciesIssued(rows: Row[]): PoliciesIssuedRead {
 	const report = readReport(rows, "POLICIES_ISSUED");

@@ -6,8 +6,8 @@
 	"scripts": {
 		"dev": "email dev --dir emails --port 3001",
 		"typecheck": "tsc --noEmit",
-		"lint": "biome check .",
-		"format": "biome check --write ."
+		"lint": "vp lint",
+		"format": "vp fmt"
 	},
 	"dependencies": {
 		"emails": "workspace:*"
@@ -20,6 +20,7 @@
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"react-email": "catalog:",
-		"typescript": "catalog:"
+		"typescript": "catalog:",
+		"vite-plus": "catalog:"
 	}
 }

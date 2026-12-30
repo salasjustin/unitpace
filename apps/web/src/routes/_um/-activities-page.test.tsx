@@ -394,10 +394,14 @@ describe("/recruitment", () => {
 	it("puts the month picked on the address", async () => {
 		const { props, router } = await mountPage("recruitment", "/recruitment");
 
-		await act(() => props.onRecruitMonth("2026-08"));
+		act(() => {
+			props.onRecruitMonth("2026-08");
+		});
 
-		expect(router.state.location.href).toBe(
-			"/recruitment?recruitMonth=2026-08",
+		await waitFor(() =>
+			expect(router.state.location.href).toBe(
+				"/recruitment?recruitMonth=2026-08",
+			),
 		);
 	});
 
@@ -407,8 +411,12 @@ describe("/recruitment", () => {
 			"/recruitment?recruitMonth=2026-08",
 		);
 
-		await act(() => props.onRecruitMonth("2026-09"));
+		act(() => {
+			props.onRecruitMonth("2026-09");
+		});
 
-		expect(router.state.location.href).toBe("/recruitment");
+		await waitFor(() =>
+			expect(router.state.location.href).toBe("/recruitment"),
+		);
 	});
 });

@@ -111,7 +111,8 @@ export interface WindowRow extends ActivityRow {
 
 /** a day still to come was never logged; the open month is the rule the day-lock enforces today */
 export type WriteRefusal =
-	{ ok: false; reason: "future_day" } | { ok: false; reason: "month_closed" };
+	| { ok: false; reason: "future_day" }
+	| { ok: false; reason: "month_closed" };
 
 /**
  * what the row itself cannot be. `client_pairing` is one reason for both directions of one rule —
@@ -149,7 +150,10 @@ export type CorrectResult =
 	| OwnRefusal;
 
 export type RemoveResult =
-	{ ok: true } | WriteRefusal | ShapeRefusal | OwnRefusal;
+	| { ok: true }
+	| WriteRefusal
+	| ShapeRefusal
+	| OwnRefusal;
 
 export interface ActivityCorrection {
 	/** the seat's own code: a correction never moves an activity to another agent */

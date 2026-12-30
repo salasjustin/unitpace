@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 import { renderEmail } from "../render";
 import * as seatInvite from "./seat-invite";
 import * as sessionCancelled from "./session-cancelled";

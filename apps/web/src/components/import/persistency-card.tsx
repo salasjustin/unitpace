@@ -184,18 +184,19 @@ function MonthCard({
 		else onPickMonth(next);
 	};
 
-	const monthPicker = (
-		/*
-		 * the picker is the one control the pending read does not hold: it is what caused the
-		 * read, so holding it would leave a mis-picked month with no way back
-		 */
-		<MonthSelect
-			month={month.month}
-			months={months}
-			onPick={pick}
-			triggerRef={monthTrigger}
-		/>
-	);
+	const monthPicker =
+		(
+			/*
+			 * the picker is the one control the pending read does not hold: it is what caused the
+			 * read, so holding it would leave a mis-picked month with no way back
+			 */
+			<MonthSelect
+				month={month.month}
+				months={months}
+				onPick={pick}
+				triggerRef={monthTrigger}
+			/>
+		);
 
 	return (
 		<section

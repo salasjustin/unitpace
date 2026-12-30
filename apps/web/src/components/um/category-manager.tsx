@@ -160,7 +160,9 @@ export function CategoryManager({
 }
 
 type Phase =
-	{ kind: "idle" } | { kind: "acting" } | { kind: "refused"; message: string };
+	| { kind: "idle" }
+	| { kind: "acting" }
+	| { kind: "refused"; message: string };
 
 const FAILED = "That didn’t delete. Try again.";
 

@@ -18,7 +18,8 @@ export interface ProfilePhotoDeps {
 }
 
 export type SavePhotoResult =
-	{ ok: true; url: string } | { ok: false; reason: PhotoRefusal };
+	| { ok: true; url: string }
+	| { ok: false; reason: PhotoRefusal };
 
 export async function saveProfilePhoto(
 	{ bucket, auth, headers }: ProfilePhotoDeps,

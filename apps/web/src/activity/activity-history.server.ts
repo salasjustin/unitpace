@@ -32,7 +32,8 @@ export interface HistoryColleague {
  * a *helped* event is the tag read from the helper's side, so what caused it is the other agent
  */
 export type HistoryCause =
-	{ by: RecordedBy } | ({ by: "helper" } & HistoryColleague);
+	| { by: RecordedBy }
+	| ({ by: "helper" } & HistoryColleague);
 
 /** what happened, named rather than identified: a funnel step, or one of the unit's activities */
 export type HistoryWhat =

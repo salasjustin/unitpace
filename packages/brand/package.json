@@ -11,7 +11,10 @@
 		"brand-sync": "./sync.mjs"
 	},
 	"scripts": {
-		"lint": "biome check .",
-		"format": "biome check --write ."
+		"lint": "vp lint",
+		"format": "vp fmt"
+	},
+	"devDependencies": {
+		"vite-plus": "catalog:"
 	}
 }

@@ -99,11 +99,10 @@ function ProductionPage() {
 	);
 }
 
-interface UnitProductionProps
-	extends Pick<
-		ProductionScreenProps,
-		"performance" | "scope" | "onPeriodChange" | "filter"
-	> {
+interface UnitProductionProps extends Pick<
+	ProductionScreenProps,
+	"performance" | "scope" | "onPeriodChange" | "filter"
+> {
 	firstPage: RecentSalesPage;
 }
 

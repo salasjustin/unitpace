@@ -774,7 +774,11 @@ it("writes one approach per tap of a burst, tagged with the button pressed", asy
 	expect(
 		written
 			.map((row) => [row.funnelStep, row.purpose, row.recordedBy, row.clientId])
-			.sort(),
+			.sort((a, b) => {
+				const sa = String(a);
+				const sb = String(b);
+				return sa < sb ? -1 : sa > sb ? 1 : 0;
+			}),
 	).toEqual([
 		["approached", null, "agent", null],
 		["approached", null, "agent", null],

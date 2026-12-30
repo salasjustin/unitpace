@@ -37,7 +37,8 @@ export type AgentDetailsValues = z.output<typeof agentDetailsInput>;
 
 /** the seat is checked again on the way in, so a save can still come back refused */
 export type SaveDetailsOutcome =
-	{ ok: true } | { ok: false; reason: "forbidden" };
+	| { ok: true }
+	| { ok: false; reason: "forbidden" };
 
 export interface AgentProfileProps {
 	seat: Seat;
@@ -371,7 +372,9 @@ function Connections({
 }
 
 type ChangePhase =
-	{ kind: "idle" } | { kind: "working" } | { kind: "failed"; message: string };
+	| { kind: "idle" }
+	| { kind: "working" }
+	| { kind: "failed"; message: string };
 
 function ProviderRow({
 	link,

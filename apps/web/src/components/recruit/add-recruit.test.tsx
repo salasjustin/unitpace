@@ -16,12 +16,10 @@ const AGENTS = [
 ];
 
 function show(
-	onAdd = vi.fn(
-		async (): Promise<AddUnitRecruitResult> => ({
-			ok: true,
-			recruitId: "r-new",
-		}),
-	),
+	onAdd = vi.fn(async (): Promise<AddUnitRecruitResult> => ({
+		ok: true,
+		recruitId: "r-new",
+	})),
 ) {
 	const user = userEvent.setup();
 	render(<AddRecruit agents={AGENTS} onAdd={onAdd} />);

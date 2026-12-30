@@ -190,7 +190,13 @@ it("drops an inactive agent from the active roster from the day of the tag, and 
 	await seedLine();
 	await setInactive(db, { agentCode: KARINA, inactive: true }, "2026-12-03");
 	const codes = async (start: string, end: string) =>
-		(await rosterRows(db, { start, end })).map((row) => row.agentCode).sort();
+		(await rosterRows(db, { start, end }))
+			.map((row) => row.agentCode)
+			.sort((a, b) => {
+				const sa = String(a);
+				const sb = String(b);
+				return sa < sb ? -1 : sa > sb ? 1 : 0;
+			});
 
 	// a window reaching back before the tag still carries them: past production stays
 	expect(await codes("2026-12-01", "2026-12-06")).toContain(KARINA);
