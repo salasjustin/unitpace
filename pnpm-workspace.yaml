@@ -14,8 +14,20 @@ catalog:
   # that generates packages/emails/src/prerendered.gen.ts.
   react-email: 6.11.23
 
-onlyBuiltDependencies:
-  - "@biomejs/biome"
-  - "@tailwindcss/oxide"
-  - esbuild
-  - lefthook
+permissions:
+  "@biomejs/biome":
+    build: true
+  "@tailwindcss/oxide":
+    build: true
+  esbuild:
+    build: true
+  lefthook:
+    build: true
+  # workerd runs from its prebuilt platform package, so its install script stays off
+  workerd:
+    build: false
+  # keep bundled package skills unlinked so repo agent skills stay explicit
+  "@tanstack/react-router":
+    skills: false
+  "@tanstack/react-start":
+    skills: false

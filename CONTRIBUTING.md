@@ -5,9 +5,9 @@ For self-hosting and production deployment, see [README.md](README.md) and
 
 ## Prerequisites
 
-- **Node.js** 22 or newer
-- **pnpm** `10.19.0` (pinned by `packageManager` in [package.json](package.json); enable via
-  `corepack enable`)
+- **Node.js** 24.24.0 or newer
+- **pnpm** `12.31.0` (pinned by `packageManager` in [package.json](package.json); install pnpm
+  directly rather than through Corepack)
 
 ## Workspace layout
 
