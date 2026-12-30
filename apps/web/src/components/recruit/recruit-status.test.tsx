@@ -96,7 +96,7 @@ describe("RecruitStatus", () => {
 		);
 	});
 
-	it("weighs a scheduled current item as the step they are on", () => {
+	it("marks the scheduled exam sitting as current after registration", () => {
 		const journey = examSittingScheduled({
 			on: "2026-05-02",
 			startsAt: "09:30",
@@ -111,18 +111,22 @@ describe("RecruitStatus", () => {
 				group === exam
 					? {
 							...exam,
+							done: 4,
 							items: exam.items.map((item) =>
 								item.name === "Exam sitting"
 									? { ...item, state: "current" as const }
-									: item.state === "current"
-										? { ...item, state: "done" as const, doneOn: "2026-04-12" }
-										: item,
+									: item.state === "done"
+										? item
+										: { ...item, state: "done" as const, doneOn: "2026-04-12" },
 							),
 						}
 					: group,
 			),
 		});
-		const when = screen.getByText("Sat 2 May").parentElement;
+		const list = within(screen.getByRole("list", { name: "Exam" }));
+		const current = list.getByRole("listitem", { current: "step" });
+		expect(within(current).getByText("Exam sitting")).toBeVisible();
+		const when = within(current).getByText("Sat 2 May").parentElement;
 		expect(when).toHaveTextContent(/^On Sat 2 May, 9:30 AM$/);
 	});
 

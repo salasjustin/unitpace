@@ -770,7 +770,11 @@ describe("what a finished run leaves behind", () => {
 					ok: true as const,
 					snapshotId: "s2",
 					coverage: COVERAGE,
-					applied: { added: ["10000001"], updated: [], removed: [] },
+					applied: {
+						added: ["10000001"],
+						updated: ["10000002", "10000003"],
+						removed: ["10000004", "10000005", "10000006"],
+					},
 					frozen: [
 						{
 							month: "2026-08",
@@ -802,7 +806,7 @@ describe("what a finished run leaves behind", () => {
 		// the finding is why the card is on screen; the counts are what it is read against
 		expect(screen.getByText("NAP imported")).toBeInTheDocument();
 		const counts = screen.getByText("1 policy added").closest("p");
-		expect(counts).toHaveTextContent("1 policy added 0 changed 0 removed");
+		expect(counts).toHaveTextContent(/^1 policy added 2 changed 3 removed$/);
 		expect(toasted).toHaveBeenCalledTimes(1);
 	});
 
@@ -835,17 +839,25 @@ describe("what a finished run leaves behind", () => {
 		const table = await screen.findByRole("table", {
 			name: "Seats whose dates moved",
 		});
-		const movedAppointed = within(table).getByRole("row", {
-			name: /70180023/,
-		});
-		expect(movedAppointed).toHaveTextContent("10 Jan 2026 to 15 Jan 2026");
-		expect(within(movedAppointed).getByText("unchanged")).toBeVisible();
-
-		const movedTerminated = within(table).getByRole("row", {
-			name: /70180042/,
-		});
-		expect(within(movedTerminated).getByText("unchanged")).toBeVisible();
-		expect(movedTerminated).toHaveTextContent("none to 10 Sep 2026");
+		expect(
+			within(table)
+				.getAllByRole("columnheader")
+				.map((head) => head.textContent),
+		).toEqual(["Agent code", "Appointed", "Terminated"]);
+		const cells = (name: RegExp) =>
+			within(within(table).getByRole("row", { name }))
+				.getAllByRole("cell")
+				.map((cell) => cell.textContent);
+		expect(cells(/70180023/)).toEqual([
+			"70180023",
+			"10 Jan 2026 to 15 Jan 2026",
+			"unchanged",
+		]);
+		expect(cells(/70180042/)).toEqual([
+			"70180042",
+			"unchanged",
+			"none to 10 Sep 2026",
+		]);
 	});
 
 	it("draws no card for an agent list that moved nothing and named no stranger", async () => {

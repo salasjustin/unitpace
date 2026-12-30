@@ -64,7 +64,7 @@ const shareBar = cn(
 	"flex-1 rounded-(--radius-track) max-md:hidden [&>[data-slot=progress-indicator]]:bg-(--slate-700)",
 );
 const aside = cn(
-	"text-caption font-regular text-muted-foreground tabular-nums md:min-w-8 md:text-right",
+	"text-caption font-regular text-muted-foreground tabular-nums md:min-w-8 md:justify-end",
 );
 // the row a Show all press lands focus on is no tab stop, so it takes the focus colour as an outline
 const landing = cn(

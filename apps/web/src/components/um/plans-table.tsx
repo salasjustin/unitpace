@@ -101,80 +101,77 @@ export function PlansTable({
 		void claim(napCode, () => onRetirePlan(napCode));
 	};
 
+	const empty = plans.length === 0;
 	return (
 		<div className={cn("flex flex-col gap-6", className)}>
 			{/* the drawn screens carry no page title; the sidebar names the screen */}
 			<h1 className="sr-only">Plans</h1>
 
-			{plans.length === 0 ? (
-				<Empty>
-					<EmptyHeader>
-						<EmptyTitle>
-							{/* the role sits on a child: the vendored title's cn would drop it */}
-							<span className="text-h4">No plans yet</span>
-						</EmptyTitle>
-						<EmptyDescription>
-							<span className="text-subtle">
-								Plans arrive with your first import. You can add one by hand in
-								the meantime.
-							</span>
-						</EmptyDescription>
-					</EmptyHeader>
-					<Button
-						onClick={() => setEditing({ mode: "add", handover: false })}
-						type="button"
-					>
-						<PlusIcon aria-hidden="true" data-icon="inline-start" />
-						Add a plan
-					</Button>
-				</Empty>
-			) : (
-				<>
-					<div className="flex flex-wrap items-center justify-end gap-4">
-						<Button
-							onClick={() => setEditing({ mode: "add", handover: false })}
-							type="button"
-						>
-							<PlusIcon aria-hidden="true" data-icon="inline-start" />
-							Add a plan
-						</Button>
-					</div>
-					<div className="overflow-hidden rounded-md bg-card frame">
-						<Table aria-label="Plans">
-							<TableHeader className="bg-(--surface-muted) text-caption">
-								<TableRow>
-									<TableHead className={headCell}>Plan</TableHead>
-									<TableHead className={headCell}>Product code</TableHead>
-									<TableHead className={headCell}>Type</TableHead>
-									<TableHead className={headCell}>Currency</TableHead>
-									<TableHead className={headCell}>Status</TableHead>
-									<TableHead className={headCell}>
-										<span className="sr-only">Actions</span>
-									</TableHead>
-								</TableRow>
-							</TableHeader>
-							<TableBody>
-								{plans.map((plan) => (
-									<PlanTableRow
-										key={plan.napCode}
-										onEdit={() =>
-											setEditing({ mode: "edit", plan, handover: false })
-										}
-										onRestore={() =>
-											void claim(plan.napCode, () =>
-												onRestorePlan(plan.napCode),
-											)
-										}
-										plan={plan}
-										refusal={
-											refused?.napCode === plan.napCode ? refused.message : null
-										}
-									/>
-								))}
-							</TableBody>
-						</Table>
-					</div>
-				</>
+			<div
+				className={cn(
+					"flex items-center",
+					empty ? "flex-col gap-4 p-12" : "justify-end",
+				)}
+			>
+				{empty ? (
+					<Empty className="p-0">
+						<EmptyHeader>
+							<EmptyTitle>
+								{/* the role sits on a child: the vendored title's cn would drop it */}
+								<span className="text-h4">No plans yet</span>
+							</EmptyTitle>
+							<EmptyDescription>
+								<span className="text-subtle">
+									Plans arrive with your first import. You can add one by hand
+									in the meantime.
+								</span>
+							</EmptyDescription>
+						</EmptyHeader>
+					</Empty>
+				) : null}
+				<Button
+					onClick={() => setEditing({ mode: "add", handover: false })}
+					type="button"
+				>
+					<PlusIcon aria-hidden="true" data-icon="inline-start" />
+					Add a plan
+				</Button>
+			</div>
+
+			{empty ? null : (
+				<div className="overflow-hidden rounded-md bg-card frame">
+					<Table aria-label="Plans">
+						<TableHeader className="bg-(--surface-muted) text-caption">
+							<TableRow>
+								<TableHead className={headCell}>Plan</TableHead>
+								<TableHead className={headCell}>Product code</TableHead>
+								<TableHead className={headCell}>Type</TableHead>
+								<TableHead className={headCell}>Currency</TableHead>
+								<TableHead className={headCell}>Status</TableHead>
+								<TableHead className={headCell}>
+									<span className="sr-only">Actions</span>
+								</TableHead>
+							</TableRow>
+						</TableHeader>
+						<TableBody>
+							{plans.map((plan) => (
+								<PlanTableRow
+									key={plan.napCode}
+									onEdit={() =>
+										setEditing({ mode: "edit", plan, handover: false })
+									}
+									onRestore={() =>
+										void claim(plan.napCode, () => onRestorePlan(plan.napCode))
+									}
+									plan={plan}
+									refusal={
+										refused?.napCode === plan.napCode ? refused.message : null
+									}
+								/>
+							))}
+						</TableBody>
+					</Table>
+				</div>
 			)}
 
 			{editing === null ? null : (

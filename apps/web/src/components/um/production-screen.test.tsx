@@ -361,11 +361,11 @@ describe("ProductionScreen, by plan and by tenure", () => {
 		).getAllByRole("listitem");
 		const [rookies, everyone] = items as [HTMLElement, HTMLElement];
 		expect(within(rookies).getByText("Rookies")).toBeVisible();
-		expect(rookies).toHaveTextContent("3 agents");
+		expect(within(rookies).getByText("3")).toHaveTextContent(/^3 agents$/);
 		expect(within(rookies).getByText("₱13.2k")).toBeVisible();
 		expect(within(rookies).getByText("8%")).toBeVisible();
 		expect(within(everyone).getByText("Everyone else")).toBeVisible();
-		expect(everyone).toHaveTextContent("9 agents");
+		expect(within(everyone).getByText("9")).toHaveTextContent(/^9 agents$/);
 		expect(within(everyone).getByText("₱163k")).toBeVisible();
 		expect(within(everyone).getByText("93%")).toBeVisible();
 		expect(card().queryByText(/within 6 months/)).toBeNull();
@@ -378,7 +378,7 @@ describe("ProductionScreen, by plan and by tenure", () => {
 		).getAllByRole("listitem");
 		const row = first as HTMLElement;
 		expect(within(row).getByText("Rookies")).toBeVisible();
-		expect(row).toHaveTextContent("1 agent");
+		expect(within(row).getByText("1")).toHaveTextContent(/^1 agent$/);
 		expect(within(row).getByText("₱13.2k")).toBeVisible();
 		expect(within(row).getByText("8%")).toBeVisible();
 	});
@@ -437,11 +437,11 @@ describe("ProductionScreen, by plan and by tenure", () => {
 			card().getByRole("list", { name: "By tenure" }),
 		).getAllByRole("listitem") as [HTMLElement, HTMLElement];
 		expect(within(rookiesRow).getByText("Rookies")).toBeVisible();
-		expect(rookiesRow).toHaveTextContent("3 agents");
+		expect(within(rookiesRow).getByText("3")).toHaveTextContent(/^3 agents$/);
 		expect(within(rookiesRow).getByText("₱0")).toBeVisible();
 		expect(within(rookiesRow).getByText("0%")).toBeVisible();
 		expect(within(everyoneRow).getByText("Everyone else")).toBeVisible();
-		expect(everyoneRow).toHaveTextContent("9 agents");
+		expect(within(everyoneRow).getByText("9")).toHaveTextContent(/^9 agents$/);
 		expect(within(everyoneRow).getByText("₱0")).toBeVisible();
 		expect(within(everyoneRow).getByText("0%")).toBeVisible();
 		const bars = card().getAllByRole("progressbar", { hidden: true });

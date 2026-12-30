@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@/testing/dom";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -80,8 +80,13 @@ function mount(over: Partial<CatalogueComposerProps> = {}) {
 		onAddVariant: vi.fn(async () => ({ ok: true, id: "new" }) as const),
 		...over,
 	};
-	render(<CatalogueComposer {...props} />);
-	return { ...props, user: userEvent.setup() };
+	const view = render(<CatalogueComposer {...props} />);
+	return {
+		...props,
+		user: userEvent.setup(),
+		refresh: (categories: ComposerCategory[]) =>
+			view.rerender(<CatalogueComposer {...props} categories={categories} />),
+	};
 }
 
 type User = ReturnType<typeof userEvent.setup>;
@@ -437,10 +442,22 @@ describe("CatalogueComposer, adding an activity in a new category", () => {
 		expect(chip("Seminar")).toBeChecked();
 	});
 
-	it("opens on a new category when the unit has none, the only choice there is", async () => {
+	it("returns focus to Add activity after creating the first category and activity", async () => {
 		const onAddCategory = created();
-		const { user, onAddActivity } = mount({ categories: [], onAddCategory });
-		await user.click(screen.getByRole("button", { name: "Add activity" }));
+		let saved: () => void = () => {};
+		const pending = new Promise<void>((resolve) => {
+			saved = resolve;
+		});
+		const { user, onAddActivity, refresh } = mount({
+			categories: [],
+			onAddCategory,
+			onAddActivity: vi.fn(async () => {
+				await pending;
+				return { ok: true, id: "radio" } as const;
+			}),
+		});
+		await user.tab();
+		await user.keyboard("{Enter}");
 		expect(
 			screen.getByRole("combobox", { name: "Category" }),
 		).toHaveTextContent("New category…");
@@ -460,6 +477,10 @@ describe("CatalogueComposer, adding an activity in a new category", () => {
 			name: "Radio spot",
 			recordedBy: "unit",
 		});
+		refresh([{ id: "phone", name: "Phone", activityCount: 0, activities: [] }]);
+		await act(async () => saved());
+		expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Add activity" })).toHaveFocus();
 	});
 });
 

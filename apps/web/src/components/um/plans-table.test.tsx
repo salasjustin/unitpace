@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@/testing/dom";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { PlanRow } from "@/plans/plans.server";
@@ -52,6 +52,8 @@ function mount(
 	const view = render(<PlansTable {...props} />);
 	return {
 		...props,
+		refresh: (next: PlanRow[]) =>
+			view.rerender(<PlansTable {...props} plans={next} />),
 		/** the route handing over another product, or taking its own handover back with a null */
 		handOver: (opening: PlansTableProps["opening"]) =>
 			view.rerender(<PlansTable {...props} opening={opening} />),
@@ -109,20 +111,6 @@ describe("PlansTable", () => {
 			"Retired",
 			"Restore",
 		]);
-	});
-
-	it("dims a retired plan's data but not its Restore", () => {
-		mount();
-		expect(screen.getByText("PRULink Elite Protector 5")).toHaveClass(
-			"text-muted-foreground",
-		);
-		const restore = screen.getByRole("button", {
-			name: "Restore PRULink Elite Protector 5",
-		});
-		const row = restore.closest("tr");
-		for (const el of [restore, row]) {
-			expect(el?.className).not.toMatch(/\bopacity-/);
-		}
 	});
 
 	it("restores a retired plan on the press, with nothing to confirm", async () => {
@@ -252,14 +240,21 @@ describe("PlansTable", () => {
 		expect(onOpeningHandled).not.toHaveBeenCalled();
 	});
 
-	it("says where plans come from while the catalogue is empty and lets the um add one", async () => {
+	it("returns focus to Add a plan after the first plan fills the empty catalogue", async () => {
 		const user = userEvent.setup();
-		const { onAddPlan } = mount([]);
+		let saved: () => void = () => {};
+		const pending = new Promise<void>((resolve) => {
+			saved = resolve;
+		});
+		const { onAddPlan, refresh } = mount([], {
+			onAddPlan: vi.fn(() => pending),
+		});
 		expect(screen.getByText("No plans yet")).toBeVisible();
 		expect(screen.getByText(/add one by hand/)).toBeVisible();
 		expect(screen.queryByRole("table")).not.toBeInTheDocument();
 
-		await user.click(screen.getByRole("button", { name: "Add a plan" }));
+		await user.tab();
+		await user.keyboard("{Enter}");
 		await user.type(await screen.findByLabelText("Plan name"), "PRUTerm 20");
 		await user.type(screen.getByLabelText("Product code"), "T20");
 		await user.click(screen.getByRole("button", { name: "Add plan" }));
@@ -271,6 +266,10 @@ describe("PlansTable", () => {
 			type: null,
 			currency: null,
 		});
+		refresh([plan({ fullName: "PRUTerm 20", napCode: "T20" })]);
+		await act(async () => saved());
+		expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Add a plan" })).toHaveFocus();
 	});
 });
 

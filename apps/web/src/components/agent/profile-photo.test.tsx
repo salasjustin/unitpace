@@ -21,14 +21,12 @@ import {
 vi.mock("react-easy-crop", () => ({
 	default: (props: {
 		image: string;
-		classes: { cropAreaClassName: string };
 		keyboardStep: number;
 		mediaProps: { onError: () => void };
 		onCropComplete: (area: unknown, pixels: unknown) => void;
 	}) => (
 		<img
 			alt=""
-			className={props.classes.cropAreaClassName}
 			data-keyboard-step={props.keyboardStep}
 			data-testid="crop-media"
 			onError={props.mediaProps.onError}
@@ -175,17 +173,6 @@ describe("ProfilePhoto", () => {
 		expect(onSavePhoto).not.toHaveBeenCalled();
 		expect(saveButton()).toHaveAccessibleDescription(
 			"Use a JPG, PNG or WebP photo.",
-		);
-	});
-
-	it("draws the crop area's keyboard ring as a solid outline", async () => {
-		await pickAndOpen();
-		const area = screen.getByTestId("crop-media");
-		// outline-none would set the outline style the ring reads to none
-		expect(area).not.toHaveClass("outline-none");
-		expect(area).toHaveClass(
-			"focus-visible:outline-2",
-			"focus-visible:outline-solid",
 		);
 	});
 

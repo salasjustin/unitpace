@@ -123,28 +123,14 @@ export function CatalogueComposer({
 					.find((activity) => activity.id === opened.activityId)
 			: undefined;
 
+	const empty = categories.length === 0;
 	return (
 		<div className={cn("flex flex-col gap-6", className)}>
 			<h1 className="font-display text-h3">Activities</h1>
 
-			{categories.length === 0 ? (
-				<div className="flex flex-col gap-3">
-					<Button
-						className="h-10 self-end border-input px-3.5"
-						onClick={() => setOpened({ kind: "add-activity" })}
-						type="button"
-						variant="outline"
-					>
-						<PlusIcon data-icon="inline-start" />
-						Add activity
-					</Button>
-					<p className="text-subtle text-muted-foreground">
-						No activities yet.
-					</p>
-				</div>
-			) : (
-				<div className="flex flex-col gap-4">
-					<div className="flex flex-wrap items-center gap-2">
+			<div className={cn("flex flex-col", empty ? "gap-3" : "gap-4")}>
+				<div className="flex flex-wrap items-center gap-2">
+					{empty ? null : (
 						<div className="flex flex-wrap items-center gap-1.5">
 							<ToggleGroup.Root
 								aria-label="Category"
@@ -180,17 +166,23 @@ export function CatalogueComposer({
 								),
 							})}
 						</div>
-						<Button
-							className="ml-auto h-10 border-input px-3.5"
-							onClick={() => setOpened({ kind: "add-activity" })}
-							type="button"
-							variant="outline"
-						>
-							<PlusIcon data-icon="inline-start" />
-							Add activity
-						</Button>
-					</div>
+					)}
+					<Button
+						className="ml-auto h-10 border-input px-3.5"
+						onClick={() => setOpened({ kind: "add-activity" })}
+						type="button"
+						variant="outline"
+					>
+						<PlusIcon data-icon="inline-start" />
+						Add activity
+					</Button>
+				</div>
 
+				{empty ? (
+					<p className="text-subtle text-muted-foreground">
+						No activities yet.
+					</p>
+				) : (
 					<section
 						aria-labelledby={listId}
 						className={cn(
@@ -241,8 +233,8 @@ export function CatalogueComposer({
 							</ul>
 						)}
 					</section>
-				</div>
-			)}
+				)}
+			</div>
 
 			{below}
 

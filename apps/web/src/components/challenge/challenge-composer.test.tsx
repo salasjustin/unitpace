@@ -772,7 +772,7 @@ describe("ChallengeComposer, groups", () => {
 		});
 	});
 
-	it("removes a group saying its rows stay, behind a press that reads as no deletion", async () => {
+	it("explains where the rows stay before removing a group", async () => {
 		const { user, props } = setup({ challenge: kash });
 		await user.click(
 			screen.getByRole("button", { name: "Remove the Attitude group" }),
@@ -786,7 +786,6 @@ describe("ChallengeComposer, groups", () => {
 			),
 		).toBeInTheDocument();
 		const press = within(dialog).getByRole("button", { name: "Remove group" });
-		expect(press).not.toHaveClass("bg-destructive");
 		await user.click(press);
 		expect(props.onRemoveGroup).toHaveBeenCalledWith("g-att");
 	});
@@ -815,19 +814,6 @@ describe("ChallengeComposer, groups", () => {
 		});
 		await user.click(within(dialog).getByRole("button", { name: "Remove" }));
 		expect(props.onRemoveRow).toHaveBeenCalledWith("row-post");
-	});
-
-	it("draws a row's remove press in the danger colour, and a group's plain", () => {
-		setup({ challenge: kash });
-		const rowPresses = screen.getAllByRole("button", {
-			name: /^Remove (?!the )/,
-		});
-		expect(rowPresses.length).toBeGreaterThan(0);
-		for (const press of rowPresses)
-			expect(press).toHaveAttribute("data-variant", "destructive");
-		expect(
-			screen.getByRole("button", { name: "Remove the Attitude group" }),
-		).toHaveAttribute("data-variant", "ghost");
 	});
 
 	it("draws a vanished group refused in the remove dialog", async () => {

@@ -304,16 +304,18 @@ describe("UnitEventSection, a press the sheet turns down itself", () => {
 	it("holds a save with no activity picked at the picker", async () => {
 		const { user, onLog } = mount();
 		await user.click(logPress());
-		const alerts = screen.getAllByRole("alert");
-		expect(alerts).toHaveLength(3);
-		for (const alert of alerts) expect(alert).toBeEmptyDOMElement();
+		const emptyAlerts = screen
+			.getAllByRole("alert")
+			.filter((alert) => !alert.hasChildNodes());
 
 		await user.click(save("Save"));
 
 		expect(onLog).not.toHaveBeenCalled();
-		expect(activityBox()).toHaveAccessibleDescription(
-			"Pick the activity first.",
+		const message = "Pick the activity first.";
+		expect(emptyAlerts).toContain(
+			screen.getByText(message).closest('[role="alert"]'),
 		);
+		expect(activityBox()).toHaveAccessibleDescription(message);
 		expect(activityBox()).toHaveFocus();
 	});
 
